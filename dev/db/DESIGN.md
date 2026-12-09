@@ -30,6 +30,7 @@
 | `010_fix_jsonb.sql` | 수정(12/9): 카드 고치기·과제 저장·AI 카드 올리기 함수 3개 — json에 jsonb 연산자를 쓴 오류. 이미 apply_all을 실행한 DB에만 추가 실행 (apply_all.sql에는 이미 반영) |
 | `011_weekly_views.sql` | 추가(12/9): 볼 수 있는 본부·팀 목록(visible_orgs), 팀원 목록(team_members), 요약이 없던 주에도 팀장이 요약을 직접 쓰게 edit_team_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `012_division_summary.sql` | 수정(12/9): 본부 위클리 행이 없던 주에도 본부장이 요약을 직접 쓰게 edit_division_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
+| `013_company_view.sql` | 추가(12/9): 전사 정리 조회에 기록별 팀 이름·정리 시점·요약 요청 가능 여부. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `900_seed_demo.sql` | 가상 조직 2본부 4팀, 데모 계정 12개(비밀번호 demo1234), 가상 KPI·카드 |
 | `test/local-check.mjs` | 로컬 임시 Postgres(PGlite)에서 적용·시나리오 26건 점검 |
 
@@ -85,3 +86,5 @@ Supabase 실제 환경(헤더 전달·CORS·pgcrypto 위치)은 적용 뒤 다�
 ## 8. 위클리 요약 저장 형식(개발 결정, 12/9)
 
 팀·본부 위클리의 `summary`·`summary_original`은 과제별 문장 배열이다: `[{"task_id": 과제 id 또는 null(기타·일상 업무), "text": "요약 문장"}]`. 시연 PC 연결 프로그램도 이 형식으로 돌려준다.
+
+전사 정리 `company_weekly.summary`는 `{"divisions": [{"division_id": 본부 id, "text": "두세 문장"}], "issues": [{"text": "이슈·계획", "note": "관련 본부·기한"}]}` 이다(07 ③⑤).

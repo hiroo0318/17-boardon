@@ -1292,10 +1292,15 @@ begin
                        where i.week_start = ws and dw.confirmed_at is not null and not i.excluded and i.section = 'done'
                        group by i.company_task_id) t),
     'items', (select coalesce(json_agg(json_build_object('division_id', i.division_id, 'section', i.section,
-                'title', i.title, 'division_task_id', i.division_task_id, 'company_task_id', i.company_task_id)), '[]')
+                'title', i.title, 'team_name', coalesce(t.name, '본부장'),
+                'division_task_id', i.division_task_id, 'company_task_id', i.company_task_id)), '[]')
                 from boardon.division_weekly_item i
                 join boardon.division_weekly dw on dw.division_id = i.division_id and dw.week_start = i.week_start
+                left join boardon.org_unit t on t.id = i.team_id
                where i.week_start = ws and dw.confirmed_at is not null and not i.excluded),
+    'close_at', boardon._close_at(ws), 'closed', boardon._is_closed(ws),
+    -- 전사 요약 요청 주체: 기획서에 없음 — 임시로 대표·관리자(DESIGN §5)
+    'can_request', boardon._role(me) in ('ceo','admin'),
     'summary', cw.summary, 'summary_status', coalesce(cw.summary_status, 'none'));
 end $$;
 
