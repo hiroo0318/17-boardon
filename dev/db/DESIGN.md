@@ -28,6 +28,7 @@
 | `005_ai_mcp.sql` | 위클리 AI 요약 작업(시연 PC), MCP 연결 키, MCP 도구 함수 |
 | `009_grants.sql` | 밑줄 없는 함수만 anon에 열기 |
 | `010_fix_jsonb.sql` | 수정(12/9): 카드 고치기·과제 저장·AI 카드 올리기 함수 3개 — json에 jsonb 연산자를 쓴 오류. 이미 apply_all을 실행한 DB에만 추가 실행 (apply_all.sql에는 이미 반영) |
+| `011_weekly_views.sql` | 추가(12/9): 볼 수 있는 본부·팀 목록(visible_orgs), 팀원 목록(team_members), 요약이 없던 주에도 팀장이 요약을 직접 쓰게 edit_team_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `900_seed_demo.sql` | 가상 조직 2본부 4팀, 데모 계정 12개(비밀번호 demo1234), 가상 KPI·카드 |
 | `test/local-check.mjs` | 로컬 임시 Postgres(PGlite)에서 적용·시나리오 26건 점검 |
 
@@ -79,3 +80,7 @@ Supabase 실제 환경(헤더 전달·CORS·pgcrypto 위치)은 적용 뒤 다�
 - **MCP 서버 코드**: 같은 방식, 헤더만 `x-boardon-key`. 서버 키(service_role)는 쓰지 않는다.
 - **REST 직접 호출 시**: GET은 `Accept-Profile: 받은이름`, POST는 `Content-Profile: 받은이름` 헤더(supabase-js가 알아서 붙임).
 - **확인 필요(적용 뒤)**: 직접 만든 헤더(`x-boardon-*`)가 브라우저에서 Supabase로 넘어가는지(CORS). 막히면 세션 토큰을 함수 인자로 넘기는 방식으로 바꾼다 — 함수 구조는 그대로.
+
+## 8. 위클리 요약 저장 형식(개발 결정, 12/9)
+
+팀·본부 위클리의 `summary`·`summary_original`은 과제별 문장 배열이다: `[{"task_id": 과제 id 또는 null(기타·일상 업무), "text": "요약 문장"}]`. 시연 PC 연결 프로그램도 이 형식으로 돌려준다.

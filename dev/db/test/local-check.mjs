@@ -10,7 +10,7 @@ await db.exec(`
   create role anon; create role authenticated; create role service_role;
   create schema extensions; create extension pgcrypto schema extensions;
   create schema boardon;`);
-for (const f of ['001_tables.sql','002_auth.sql','003_cards_kpi.sql','004_weekly.sql','005_ai_mcp.sql','009_grants.sql','900_seed_demo.sql']) {
+for (const f of ['001_tables.sql','002_auth.sql','003_cards_kpi.sql','004_weekly.sql','005_ai_mcp.sql','009_grants.sql','011_weekly_views.sql','900_seed_demo.sql']) {
   try { await db.exec(readFileSync(dir + '/' + f, 'utf8')); console.log('OK', f); }
   catch (e) { console.log('FAIL', f, e.message, e.position ?? ''); process.exit(1); }
 }
