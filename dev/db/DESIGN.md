@@ -29,6 +29,7 @@
 | `009_grants.sql` | 밑줄 없는 함수만 anon에 열기 |
 | `010_fix_jsonb.sql` | 수정(12/9): 카드 고치기·과제 저장·AI 카드 올리기 함수 3개 — json에 jsonb 연산자를 쓴 오류. 이미 apply_all을 실행한 DB에만 추가 실행 (apply_all.sql에는 이미 반영) |
 | `011_weekly_views.sql` | 추가(12/9): 볼 수 있는 본부·팀 목록(visible_orgs), 팀원 목록(team_members), 요약이 없던 주에도 팀장이 요약을 직접 쓰게 edit_team_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
+| `012_division_summary.sql` | 수정(12/9): 본부 위클리 행이 없던 주에도 본부장이 요약을 직접 쓰게 edit_division_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `900_seed_demo.sql` | 가상 조직 2본부 4팀, 데모 계정 12개(비밀번호 demo1234), 가상 KPI·카드 |
 | `test/local-check.mjs` | 로컬 임시 Postgres(PGlite)에서 적용·시나리오 26건 점검 |
 
