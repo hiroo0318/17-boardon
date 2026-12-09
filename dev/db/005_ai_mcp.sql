@@ -174,7 +174,7 @@ begin
             (boardon.my_structure())->>'default_work_group')))::json);
   if jira is not null then
     insert into boardon.card_link(card_id, jira_key, jira_title, jira_status, jira_received_at)
-    values ((c->>'id')::uuid, jira, p->>'jira_title', p->>'jira_status', case when p ? 'jira_status' then now() end);
+    values ((c->>'id')::uuid, jira, p->>'jira_title', p->>'jira_status', case when p::jsonb ? 'jira_status' then now() end);
   end if;
   perform boardon._log_upload('add_card', json_build_object(p->>'kind', 1),
                               json_build_object(coalesce(p->'source'->>'type', 'none'), 1));

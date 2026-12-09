@@ -107,7 +107,7 @@ begin
   end if;
 
   -- 목표일을 직접 바꾸면 기존 목표일 기록(02 ⑮ — 이월 횟수는 늘리지 않음: 미확인, DESIGN §5)
-  if old.kind = 'plan' and (p->>'target_date')::date is distinct from old.target_date and p ? 'target_date' then
+  if old.kind = 'plan' and (p->>'target_date')::date is distinct from old.target_date and p::jsonb ? 'target_date' then
     insert into boardon.card_carry_log(card_id, old_date, new_date, reason, is_carry)
     values (p_id, old.target_date, (p->>'target_date')::date, p->>'date_reason', false);
   end if;
@@ -115,19 +115,19 @@ begin
   update boardon.card set
     work_group     = coalesce(p->>'work_group', work_group),
     -- 업무군을 바꾸면 이전 업무군 항목 값은 버린다(02 ㉓)
-    field_values   = case when p->>'work_group' is distinct from work_group and p ? 'work_group'
+    field_values   = case when p->>'work_group' is distinct from work_group and p::jsonb ? 'work_group'
                           then coalesce(p->'field_values', '{}'::json)::jsonb
                           else coalesce(p->'field_values', field_values::json)::jsonb end,
     title          = btrim(p->>'title'),
-    body           = case when p ? 'body' then p->>'body' else body end,
+    body           = case when p::jsonb ? 'body' then p->>'body' else body end,
     status         = case when kind = 'plan' then coalesce(p->>'status', status) end,
-    target_date    = case when p ? 'target_date' then (p->>'target_date')::date else target_date end,
-    done_date      = case when kind = 'done' and p ? 'done_date' then (p->>'done_date')::date else done_date end,
+    target_date    = case when p::jsonb ? 'target_date' then (p->>'target_date')::date else target_date end,
+    done_date      = case when kind = 'done' and p::jsonb ? 'done_date' then (p->>'done_date')::date else done_date end,
     weekly_include = coalesce((p->>'weekly_include')::boolean, weekly_include),
-    task_id        = case when p ? 'task_id' then v_task else task_id end,
-    action_item_id = case when p ? 'action_item_id' then nullif(p->>'action_item_id', '')::uuid else action_item_id end,
-    project_id     = case when p ? 'project_id' then nullif(p->>'project_id', '')::uuid else project_id end,
-    key_value      = case when p ? 'key_value' then p->>'key_value' else key_value end,
+    task_id        = case when p::jsonb ? 'task_id' then v_task else task_id end,
+    action_item_id = case when p::jsonb ? 'action_item_id' then nullif(p->>'action_item_id', '')::uuid else action_item_id end,
+    project_id     = case when p::jsonb ? 'project_id' then nullif(p->>'project_id', '')::uuid else project_id end,
+    key_value      = case when p::jsonb ? 'key_value' then p->>'key_value' else key_value end,
     updated_at     = now()
   where id = p_id
   returning * into c;
@@ -339,7 +339,7 @@ begin
     where id = p_id returning * into k;
   end if;
 
-  if p ? 'action_items' then
+  if p::jsonb ? 'action_items' then
     delete from boardon.kpi_action_item where task_id = k.id
       and id not in (select (x->>'id')::uuid from json_array_elements(p->'action_items') x where x->>'id' is not null);
     for i in select * from json_array_elements(p->'action_items') loop

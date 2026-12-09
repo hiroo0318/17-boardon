@@ -21,7 +21,8 @@
   function hm(ts) { if (!ts) return ''; var d = new Date(ts); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function weekStart(d) { var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
-  function weekName(ws) { return (ws.getMonth() + 1) + '월 ' + Math.ceil(ws.getDate() / 7) + '주차'; }
+  /* 주차는 그 주 목요일이 속한 달 기준(퍼블 예시: 11/30~12/6 = 12월 1주차) */
+  function weekName(ws) { var th = addDays(ws, 3); return (th.getMonth() + 1) + '월 ' + Math.ceil(th.getDate() / 7) + '주차'; }
   function weekLabel(ws) { return weekName(ws) + ' (' + md(ws) + '~' + md(addDays(ws, 6)) + ')'; }
   function cardDate(c) { return c.kind === 'plan' ? c.target_date : c.done_date; }
 
