@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css">
+<link rel="stylesheet" href="resources/css/base.css">
+<link rel="stylesheet" href="resources/css/app.css">
+<link rel="stylesheet" href="resources/css/login.css">
+<script src="resources/js/common.js" defer></script>
+<script src="resources/js/login.js" defer></script>
+</head>
+<body data-screen-id="SW-WB-01-00">
+<main class="login">
+  <div class="login__card">
+    <div class="login__brand"><span class="gnb__mark" aria-hidden="true">보</span><b>보드온</b></div>
+    <form class="login__form" id="loginForm" novalidate>
+      <div class="field" id="loginIdField" data-m="1"><label class="field__label" for="loginId">아이디</label><input class="input" id="loginId" autocomplete="username"></div>
+      <div class="field" id="loginPwField" data-m="2"><label class="field__label" for="loginPw">비밀번호</label><input class="input" type="password" id="loginPw" autocomplete="current-password"></div>
+      <p class="field__error login__error" id="loginError" role="alert" data-m="5" hidden>아이디 또는 비밀번호가 맞지 않습니다.</p>
+      <button type="submit" class="btn btn--primary login__submit" id="loginSubmit" data-m="3" disabled>로그인</button>
+    </form>
+    <section class="login__demo" id="demoAccounts" data-m="4" aria-labelledby="demoTitle">
+      <h2 class="login__demo-title" id="demoTitle">데모 계정</h2>
+      <div class="login__demo-list">
+        <a class="btn" href="board.html">담당자 · 김하늘</a>
+        <a class="btn" href="team-weekly.html">팀장 · 박도윤</a>
+        <a class="btn" href="division-weekly.html">본부장 · 이서준</a>
+        <a class="btn" href="company.html">대표 · 최민준</a>
+        <a class="btn" href="accounts.html">관리자</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

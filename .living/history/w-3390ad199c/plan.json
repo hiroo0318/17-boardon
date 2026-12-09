@@ -1,0 +1,255 @@
+{
+  "openedAt": "2026-12-09T07:30:00.198Z",
+  "base": "기준선",
+  "screens": [
+    "SW-WB-01-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00",
+    "SW-WB-08-00",
+    "SW-WB-09-00",
+    "SW-WB-10-00",
+    "SW-WB-11-00",
+    "SW-WB-12-00",
+    "SW-WB-13-00",
+    "SW-WB-14-00",
+    "SW-WB-15-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-01-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-01-00",
+      "base": "sha256:bd7f4b41c154a93519cc8bdb3d5f95941521fa93127ae803a69628182bafe823",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-01-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-01-00",
+      "base": "sha256:6b113ace5133fb8b916566ca0b400a466657c7272f19a69e9bd359f8973238fc",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:d3b245652618245bfd030a5a3de25ebbded32b836e51d7ad616dde3f94cb2758",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:2b9ee9a3cb29f7a54d66f694f745cd4930174fceb7e22147bcbb640c4d85f810",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-04-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:d70aa0f44d28ac0d8b9d86a0b72a5728d6971345beff80cecdde674695d654cc",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-04-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:900c084a82bf15fe764fdb28dc6a55555fe779cf0854099d3e4bfa836884ac0e",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-05-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:77adf5783a39a1f1ee01e960f6e18fc963241a3d8d3d285c164db337e20a9c7a",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-05-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:2f5645589a9295b4a91d9467441cbd7dedd1a1131aef6f735f22dc98fb2d3768",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-06-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:cc0bae87b9999ecbc2d028184a0bfd45f4c6c5b30b159f3a32772064c9c0f12c",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-06-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:da28fa2fbc70f0d6ce44cdba92d5a9faeef01e78e0c33202f5c2945257aba9fb",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-07-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:f35532fc50a83208ab62f0054c275eec3a563fb61e7c883809e9bf848be8d770",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-07-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:90e437492f15393a00ecb19c54b3fade274fc57ac8b1234ec8f23a876425fba9",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-08-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-08-00",
+      "base": "sha256:07dc1038d609f0746e7729dd7eb54e1f3c852ad1cd5c0c3cedcafc065bd9a700",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-08-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-08-00",
+      "base": "sha256:88f65f504a23232b4ba877fbb552de544259a83b019134af9609edab3785f010",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-09-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-09-00",
+      "base": "sha256:b5848d81a7a36f5567d1586c10debd6fd468824fa7323300d19257d00d693ea6",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-09-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-09-00",
+      "base": "sha256:570e48049f959d393a1018626001b4f55d3a28f4420d26ceb5225d5535ad5f2f",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-10-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-10-00",
+      "base": "sha256:0628be7202e596314a71c8bfcf34826c65467fb85777247eafba6d98594bb677",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-10-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-10-00",
+      "base": "sha256:0ef41d748e35c4b42c9055e6a5644ef1300db775b7f770857c812406884c902f",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-11-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:08bb9e4da3f828575db8cd6e4a6591b73546b5d8f59523957a9306d618a9ee09",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-11-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:9d0a3c0c775ba44cb99310f070d0a5739bea11cddb58e016cb4c68de6ceb0442",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-12-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:bc47593635e8f55a16d559ae90eab05f1aecf2700900c02f3f8c07217334ac66",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-12-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:5316888026e0bc789768a6648c98183f700dd8419e096511963055fa44da6b72",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-13-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-13-00",
+      "base": "sha256:73f725fe8d58ddd3b10a3e6ec14b36b779319ea4f20dcc6b8c8738f857484061",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-13-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-13-00",
+      "base": "sha256:3a9b817d8a1718c62a193d52ea4f19c7356f5195b5ea3a480e4e8e8cf5e58ae4",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-14-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-14-00",
+      "base": "sha256:c52583a6fe0a01195662206bea637764d016b6e0c458851133d3d2a5f9b22c91",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-14-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-14-00",
+      "base": "sha256:5754c6a6314536df44437d49715c56b4392fe7e22a4d657005232a986c86e311",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-15-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-15-00",
+      "base": "sha256:582250c4fd379f6eeb0f2958310948a2fa70bf117ad5c6658462ee2af7b81d04",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-15-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-15-00",
+      "base": "sha256:af4b70eda2d3a031c24aa6efc7891722d97e51af7d2348ab701cc93eb1f9cc3e",
+      "isNew": false
+    },
+    {
+      "key": "2|channel-assets|*",
+      "item": "2",
+      "component": "channel-assets",
+      "screen": null,
+      "base": "sha256:60e68153abf0129dd48efd7a2bb74ce9abd1157d53ff2926777b6a0514027f91",
+      "isNew": false
+    }
+  ],
+  "results": []
+}

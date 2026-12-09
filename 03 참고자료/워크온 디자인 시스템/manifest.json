@@ -1,0 +1,85 @@
+{
+  "manifestVersion": 3,
+  "name": "워크온 디자인 시스템",
+  "namespace": "Workon",
+  "files": [
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/DataTable/README.md",
+    "components/DevPending/README.md",
+    "components/FilterTabs/README.md",
+    "components/KindChip/README.md",
+    "components/KpiCard/README.md",
+    "components/MonthCalendar/README.md",
+    "components/SideNav/README.md",
+    "components/StatusTag/README.md",
+    "components/TabBar/README.md",
+    "components/TodayCard/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "화면의 행동을 실행하는 버튼입니다. 주요 버튼(wo-btn wo-btn-pri)은 한 화면에 하나만 둡니다(예: \"+ 새 신청\", \"결재함으로\")."
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "summary": "모든 정보를 담는 기본 상자입니다. 흰 바탕(card), 모서리 radius-lg(16px), 아주 옅은 그림자(shadow-card)를 쓰고 테두리 선은 쓰지 않습니다."
+    },
+    {
+      "name": "DataTable",
+      "group": "Data",
+      "summary": "현황·목록을 보여주는 표입니다. 제목은 박스 밖 위쪽, 표는 line 테두리 + radius-md 박스 안에 둡니다."
+    },
+    {
+      "name": "DevPending",
+      "group": "Status",
+      "summary": "아직 개발되지 않은 기능을 시연·기획 화면에서 보여줄 때 쓰는 표시입니다. 실제 기능과 헷갈리지 않게 하는 것이 목적입니다."
+    },
+    {
+      "name": "FilterTabs",
+      "group": "Navigation",
+      "summary": "목록을 상태별로 거르는 알약 모양 탭입니다(예: 신청 목록의 전체 · 승인 대기 · 승인 · 반려 · 회수 · 취소됨)."
+    },
+    {
+      "name": "KindChip",
+      "group": "Status",
+      "summary": "달력·일정에서 근무 종류를 표시하는 칩입니다. 칩은 옅은 배경 + 진한 글자, 점·막대는 원색을 씁니다."
+    },
+    {
+      "name": "KpiCard",
+      "group": "Data",
+      "summary": "현황판 맨 위의 도식화 카드입니다. 숫자만 나열하지 않고 도넛·막대로 비율을 보여줍니다."
+    },
+    {
+      "name": "MonthCalendar",
+      "group": "Data",
+      "summary": "7칸 월간 달력입니다. 일요일부터 시작합니다."
+    },
+    {
+      "name": "SideNav",
+      "group": "Navigation",
+      "summary": "PC(900px 이상) 왼쪽 메뉴입니다. 폭 220px, 흰 바탕."
+    },
+    {
+      "name": "StatusTag",
+      "group": "Status",
+      "summary": "신청·결재의 처리 상태를 보여주는 작은 태그입니다. 상태 단어는 다섯 가지만 씁니다."
+    },
+    {
+      "name": "TabBar",
+      "group": "Navigation",
+      "summary": "폰(430px 이하) 하단 고정 탭입니다. 높이 56px, 흰 바탕, 위쪽 line 선."
+    },
+    {
+      "name": "TodayCard",
+      "group": "Layout",
+      "summary": "홈 맨 앞의 '지금 내 근무 상태' 카드입니다. 워크온에서 유일하게 그라데이션(acc → pri, 135°)을 쓰는 카드로, 사용자가 가장 먼저 보는 곳입니다."
+    }
+  ],
+  "assetGroups": []
+}

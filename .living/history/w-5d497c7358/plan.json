@@ -1,0 +1,268 @@
+{
+  "openedAt": "2026-12-08T08:59:39.092Z",
+  "base": "체크포인트 w-5d497c7358#1",
+  "screens": [
+    "SW-WB-05-00",
+    "SW-WB-01-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00",
+    "SW-WB-08-00",
+    "SW-WB-09-00",
+    "SW-WB-10-00",
+    "SW-WB-11-00",
+    "SW-WB-12-00",
+    "SW-WB-13-00",
+    "SW-WB-14-00",
+    "SW-WB-15-00"
+  ],
+  "entries": [
+    {
+      "key": "3/front|page|SW-WB-05-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-05-00",
+      "base": "99e2fc57e7992919477c1147dc34c0a99a1cd708ce86795ed896abaf94ff69a3",
+      "isNew": false
+    },
+    {
+      "key": "3/front|channel-assets|*",
+      "item": "3/front",
+      "component": "channel-assets",
+      "screen": null,
+      "base": "sha256:f9ae26a31304993f928ffbb6d38c52495c0bd36222daf48ee52e75a87f413dd3",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-01-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-01-00",
+      "base": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-01-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-01-00",
+      "base": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-02-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-02-00",
+      "base": "fab95aaa17f7882aff5fb3b073fb5284bb1505b05580bac5708ae57d96ef5d4e",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-02-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-02-00",
+      "base": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-04-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-04-00",
+      "base": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-04-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-04-00",
+      "base": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-05-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-05-00",
+      "base": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-06-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-06-00",
+      "base": "81b620aed2d14e9c40e10f2f1b2a6b27c851644efc7a4b97e0cdc437e43f0fbd",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-06-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-06-00",
+      "base": "df1e5421fab588a8fdc7258fa4f23cc0c02c69f0b7c4a9506b5ad6ffd4c9fbda",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-07-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-07-00",
+      "base": "a8b9969339d16c86c34a7a82b47c3e645f465396dbabf80060f746f91156ddee",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-07-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-07-00",
+      "base": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-08-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-08-00",
+      "base": "2de9eb73e1cada017690b54e649adc8ab20a7bd51295c20b3c41f74316d50e0c",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-08-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-08-00",
+      "base": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-09-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-09-00",
+      "base": "37e2f29e74b213f423c11711b985d47de6ad9fa4ad584c6e0393fe4b5558d3f9",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-09-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-09-00",
+      "base": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-10-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-10-00",
+      "base": "f7f2cae26384bca38048086c1dbb1495e15402cec5fe5d414d4d295cdcf24373",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-10-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-10-00",
+      "base": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-11-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-11-00",
+      "base": "7b0988cad52ea92f0d18df7d0fba2a42177bdf3daf2dcb892e5a303beff2437f",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-11-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-11-00",
+      "base": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-12-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-12-00",
+      "base": "35712d6a168caf61ca8fda07b85dd11d692efe220422d46620e95eb54e99afcb",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-12-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-12-00",
+      "base": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-13-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-13-00",
+      "base": "4c8d8517064738a3bc8e4d746e501a3969bef13f5b7e15e4a4ab631c1300f97e",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-13-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-13-00",
+      "base": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-14-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-14-00",
+      "base": "2b3237ed8d4579e52d310dc1e706d9b4339611bd7c977a48983013d804bdd5cb",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-14-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-14-00",
+      "base": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-15-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-15-00",
+      "base": "2aae9f780ccab9ed17c3004c68ea272bdebe9c85eee6bb43674e915d6c0483ec",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-15-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-15-00",
+      "base": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf",
+      "isNew": false
+    }
+  ],
+  "results": [
+    {
+      "id": "result:1",
+      "text": "팀 위클리 팀원 필터가 드롭다운에서 전체·여러 명을 골라 보며, 선택된 세그먼트가 흰 바탕에서도 눈에 띈다",
+      "screens": [
+        "SW-WB-05-00"
+      ],
+      "channel": "front",
+      "sections": [
+        3
+      ],
+      "obligation": "ob-016"
+    }
+  ]
+}

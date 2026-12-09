@@ -1,0 +1,183 @@
+{
+  "openedAt": "2026-11-24T13:56:41.990Z",
+  "base": "체크포인트 w-1df8ce2506#1",
+  "screens": [
+    "SW-WB-08-00",
+    "SW-WB-13-00",
+    "SW-WB-14-00",
+    "SW-WB-15-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-08-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-08-00",
+      "base": "sha256:56d5682dec6627aec580e6c5b8d560c8d4fd61a9fbbcbc99e40d2c6400aee4bf",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-08-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-08-00",
+      "base": "sha256:1e48c1ac15fe67fc8cddb029fa59d5b29084eee4d5355d0b56fb08a6d16acf96",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-13-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-13-00",
+      "base": "sha256:87195c1b473a131fd76a5f8b05610dc0aff89d83a8c5688cddb1ffd9bc3f108f",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-13-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-13-00",
+      "base": "sha256:0d0e0e9d906647e0a9e3e543e561c1193cd75137358ffc500aeb1cae693f75f0",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-14-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-14-00",
+      "base": "sha256:1d0409dfefda53fa345a182343bdad5073a43eae00141e6600311273a2f15390",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-14-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-14-00",
+      "base": "sha256:ec52f5edd25796bb8ff73ce236f1a6960ddce886f112566333e153bc3f9fd9be",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-15-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-15-00",
+      "base": "sha256:04e2c43d90da7d24f9e84f138a013f8f1c35819224550b584d37b9f61fa328c4",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-15-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-15-00",
+      "base": "sha256:7da35e639d99792d57ecceca41c1732ffefd396bacf5bd31cff4cf96c097bed8",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:82564e41b7975922bd889174167e05a76e301457798ed81ecb018347968c1194",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:d0888080c4da45ff0700e0cb09cfaf4ff8112b34c20799bae75e4b285735d855",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-04-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:2cd254d4cea1c1bb6cdf1859391f7308f870458ecf9af0c571762f1d090dd541",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-04-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:31e690d96f729584ded592c5c7e7ba4f8127b18c19907d87d9e0fcf6ce857578",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-05-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:82c9ce21e4b187a6a2ed9874a22d0b91a4a3e56eee24ce39d786870a28f55f58",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-05-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:ce4f93b372a9d6e9912a8d215b41b979ae1d8afb5b5e75c4030134721173b371",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-06-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:57466345878fd8907f269112de20dd8768765e0456ee8c2a63c12faaaa6adc99",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-06-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:cfdd05580e5777e9ee1dd2fe3d809db0457e02d8a6f251b123370e9c4046eec3",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-07-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:ac4b8113d5a5b22abd32cccd84c0eae9b255a4c0599be3fd52fd3a08b86a960b",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-07-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:3040213a76c7372742f50d4c2971793ca2b3ae6238676dea708274c914aebfac",
+      "isNew": false
+    }
+  ],
+  "results": [
+    {
+      "id": "result:1",
+      "text": "KPI 화면 4개가 회사 개인 KPI 양식(과제·가중치·Target·설정근거·Action plan, 과제 유형, 기한 없음)으로 바뀌고, 매핑이 과제 → 상위 과제 단위이며, 보드·위클리의 과제 표기가 서로 맞다",
+      "screens": [
+        "SW-WB-08-00",
+        "SW-WB-13-00",
+        "SW-WB-14-00",
+        "SW-WB-15-00",
+        "SW-WB-02-00",
+        "SW-WB-04-00",
+        "SW-WB-05-00",
+        "SW-WB-06-00",
+        "SW-WB-07-00"
+      ],
+      "channel": "front",
+      "sections": [
+        2
+      ],
+      "obligation": "ob-003"
+    }
+  ]
+}

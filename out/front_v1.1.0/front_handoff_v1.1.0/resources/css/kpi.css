@@ -1,0 +1,57 @@
+/* KPI · 과제 (개인·팀·본부·전사) 전용 */
+.kpi { display: flex; flex-direction: column; gap: var(--sp-4); }
+.kpi .tabs { align-self: flex-start; }
+.k-rule b { color: var(--c-primary-text); }
+
+.tasks { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.task { border-radius: var(--radius-lg); background: var(--c-bg); }
+.task__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 8px 6px; }
+.task__no { font-size: var(--fs-sm); font-weight: var(--fw-heavy); color: var(--c-primary-text); }
+.task__t { flex: 1 1 180px; min-width: 0; padding: 2px 4px; border: 0; background: none; text-align: left; font: inherit; font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--c-text); cursor: pointer; }
+.task__t:hover { color: var(--c-primary-text); }
+.task__w, .task__cnt { font-size: var(--fs-sm); color: var(--c-muted); }
+.task__cnt b { color: var(--c-text); }
+.task__up { font-size: var(--fs-sm); color: var(--c-primary-text); font-weight: var(--fw-medium); }
+.task__up.is-none { color: var(--c-faint); font-weight: 400; }
+.task__body { display: flex; flex-direction: column; gap: var(--sp-2); padding: 2px 16px 14px 40px; }
+.task__target, .task__sub { margin: 0; font-size: var(--fs-md); }
+.task__target b { margin-right: 4px; }
+.task__sub .muted { margin-right: 6px; }
+
+.ap { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--radius); background: var(--c-surface); }
+.ap__label { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--c-muted); }
+.ap__list { margin: 0; padding-left: 20px; list-style: decimal; font-size: var(--fs-md); }
+.ap__list li { padding: 1px 0; }
+.ap__list .input { height: var(--h-control-sm); }
+.ap__add { align-self: flex-start; }
+
+.map-tbl td { vertical-align: middle; }
+.select--sm { width: auto; height: var(--h-control-sm); font-size: var(--fs-md); }
+.team-x__list { margin: 6px 0 0; padding-left: 16px; font-size: var(--fs-sm); color: var(--c-muted); }
+
+/* 과제 편집 패널 */
+.k-weight { display: flex; align-items: center; gap: 6px; }
+.k-weight .input { width: 120px; }
+.k-fin { display: flex; gap: var(--sp-2); margin-top: 6px; font-size: var(--fs-sm); color: var(--c-muted); }
+.k-fin label { display: flex; align-items: center; gap: 6px; }
+.k-fin .input { width: 80px; }
+.field .input + .input { margin-top: 6px; }
+.ap-edit { display: flex; flex-direction: column; gap: 6px; margin: 0 0 6px; padding-left: 20px; list-style: decimal; }
+.ap-edit li { display: list-item; }
+.ap-edit li > * { vertical-align: middle; }
+.ap-edit .input { width: calc(100% - 112px); }
+.field > .btn { align-self: flex-start; }
+
+/* Action plan 순서 · 삭제 · 규칙 차이 */
+.ap-edit__ord { display: inline-flex; gap: 2px; }
+.panel__foot .k-del, .panel__foot .k-del-note { margin-right: auto; }
+.k-del-note { font-size: var(--fs-sm); }
+.k-diff { margin-left: 6px; }
+/* CHG v1.1.0: 팀원 가중치 규칙은 예시이고 재무실적이 있는 팀원의 가중치도 예시라는 안내 추가 */
+.k-ex { font-size: var(--fs-sm); color: var(--c-muted); }
+.k-fin { flex-wrap: wrap; }
+.k-fin .k-ex { flex: 1 1 100%; }
+/* CHG v1.1.0: 모바일에서 과제 안쪽 들여쓰기를 줄여 본문 폭을 넓힘 */
+@media (max-width: 900px) {
+  .task__body { padding: 2px 10px 12px 14px; }
+}

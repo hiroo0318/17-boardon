@@ -1,0 +1,140 @@
+/* 워크온 디자인 시스템 — generated from tokens.json */
+:root, [data-theme="light"] {
+  --pri: #1a78e0; /* 주 색(브랜드 파랑). 주요 버튼, 선택된 메뉴·탭, 링크, 진행 막대, 오늘 표시. 흰 배경 위 글자는 4.37:1로 기준(4.5:1)에 약간 못 미쳐 14px 굵게 이상에만 쓴다. */
+  --pri-soft: #e6f2fb; /* pri의 옅은 배경. 선택된 왼쪽 메뉴 배경, '승인 대기' 태그 배경. 그 위 pri 글자는 3.84:1이라 12px 태그는 굵게 쓴다. */
+  --acc: #2d9cff; /* 보조 파랑. '근무중' 카드 그라데이션의 시작 색(acc → pri)에만 쓴다. 흰 글자는 2.87:1이라 이 색 단독 위에 작은 글자를 두지 않는다. */
+  --bg: #f4f5f7; /* 화면 바탕. 카드 사이 여백, 표 머리 행(폰), 쉬는 날 칸. 그 위 mute 글자는 4.43:1(작은 설명문만). */
+  --card: #ffffff; /* 카드·표·메뉴 바탕. */
+  --ink: #1f2329; /* 본문 글자. card·bg 위 15.8:1. */
+  --mute: #6b7280; /* 보조 글자(날짜, 설명, 단위). card 위 4.83:1. */
+  --line: #eef0f3; /* 카드 안 구분선, 표 테두리, 기본 버튼 테두리, 막대 빈 부분. */
+  --edge: #cfd4da; /* 폰에서 버튼·탭 테두리(더 진한 선). */
+  --side: #2f3033; /* 상단 헤더 바탕, 메뉴 건수 배지 바탕. 흰 글자 13.2:1. */
+  --ok: #17754f; /* '승인'·'달성'·정상 상태 글자. ok-soft 위 5.11:1. */
+  --ok-soft: #e6f7ec; /* ok 상태 배경. */
+  --warn: #b45309; /* 주의 상태(52시간 위험, 결재 밀림, 주의 KPI) 글자·막대. warn-soft 위 4.58:1. */
+  --warn-soft: #fef3e2; /* warn 상태 배경. */
+  --bad: #be123c; /* 반려·삭제 등 위험 상태, 알림 건수 배지. bad-soft 위 5.37:1, 흰 글자 6.29:1. */
+  --bad-soft: #fde8ec; /* bad 상태 배경. */
+  --sun: #c93a3a; /* 달력의 일요일·공휴일 날짜 글자. card 위 5.06:1. */
+  --teal: #2bb5a6; /* 연차 잔여 도넛 등 보조 강조(장식용, 글자에 쓰지 않음). */
+  --k-leave: #34c38f; /* 일정 종류 '휴가' 점·막대·도넛(장식). 글자는 k-leave-ink. */
+  --k-leave-soft: #e6f7ec; /* 휴가 칩 배경. */
+  --k-leave-ink: #17754f; /* 휴가 칩 글자. k-leave-soft 위 5.11:1. */
+  --k-ot: #7b6fe0; /* 일정 종류 '초과·휴일근무' 점·막대(장식). */
+  --k-ot-soft: #efedfc; /* 초과근무 칩 배경. */
+  --k-ot-ink: #5b4fc4; /* 초과근무 칩 글자. k-ot-soft 위 5.41:1. */
+  --k-out: #7e22ce; /* 일정 종류 '출장·외근' 칩 글자·점, 인원 도넛의 '휴가·외근' 부분. k-out-soft 위 5.91:1. */
+  --k-out-soft: #f3e8fd; /* 출장·외근 칩 배경. */
+  --k-adj: #a15c00; /* 일정 종류 '선택·단축(시차)' 칩 글자. k-adj-soft 위 4.76:1. */
+  --k-adj-soft: #fff4e0; /* 선택·단축 칩 배경. */
+  --k-std: #b0b5bd; /* 기본 근무 막대(장식). */
+  --assume: #fff7c2; /* '가정(임시 값)' 태그 배경. 글자는 #6B5A00. */
+  --fx: #8b7cf6; /* 개발 예정 표시: 점선 테두리, '개발 예정' 배지 바탕. 흰 배지 글자는 3.33:1이라 11px 굵게만 쓴다. */
+  --fx-soft: #f6f4ff; /* 개발 예정 영역 바탕. */
+  --fx-ink: #4b3fb8; /* 개발 예정 영역 글자. fx-soft 위 7.14:1. */
+  --fx-ink-2: #6d5de0; /* 개발 예정 보조 글자(묶음 제목, 경로). card 위 4.89:1. */
+  --shadow-card: 0 1px 3px rgba(31,35,41,.05); /* 카드 그림자. 아주 옅게, 테두리 대신 쓴다. */
+}
+:root {
+  --space-1: 4px; /* 칩·태그 안쪽 세로 여백, 아이콘과 글자 사이 최소 간격. */
+  --space-2: 8px; /* 버튼끼리, 태그끼리 간격. 상태 버튼 묶음 간격. */
+  --space-3: 12px; /* 카드 안 요소 간격, 폰 카드 간격. */
+  --space-4: 16px; /* 카드 사이 간격(홈 격자 gap), 화면 안쪽 여백. */
+  --space-5: 20px; /* 폰 카드 안쪽 여백. */
+  --space-6: 24px; /* PC 카드 안쪽 여백. */
+  --radius-xs: 6px; /* 달력 날짜 칸, 일정 칩. */
+  --radius-sm: 8px; /* 버튼, 폰 달력 칸. */
+  --radius-md: 10px; /* 표 테두리 박스, 왼쪽 메뉴 항목, 개발 예정 메뉴. */
+  --radius-lg: 16px; /* 카드. */
+  --radius-pill: 999px; /* 상태 버튼(근무중·외근…), 필터 탭, 배지. */
+  --font-sans: Pretendard, "Noto Sans KR", "Malgun Gothic", sans-serif;
+  --text-display-now: 700 26px/32px var(--font-sans);
+  --text-page-title-home: 700 26px/34px var(--font-sans);
+  --text-page-title: 700 20px/28px var(--font-sans);
+  --text-section-title: 700 16px/24px var(--font-sans);
+  --text-body: 400 15px/22px var(--font-sans);
+  --text-menu: 400 14px/20px var(--font-sans);
+  --text-small: 400 13px/19px var(--font-sans);
+  --text-tag: 400 12px/18px var(--font-sans);
+  --text-caption: 400 11px/16px var(--font-sans);
+  --text-kpi-number: 700 20px/26px var(--font-sans);
+  --text-donut-center: 700 18px/22px var(--font-sans);
+}
+.display-now {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.page-title-home {
+  font-family: var(--font-sans);
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.page-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.section-title {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.menu {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.tag {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.kpi-number {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.donut-center {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: 0;
+}

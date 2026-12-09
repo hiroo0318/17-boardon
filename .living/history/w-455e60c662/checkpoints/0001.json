@@ -1,0 +1,396 @@
+{
+  "id": "w-455e60c662#1",
+  "n": 1,
+  "kind": "apply",
+  "at": "2026-12-09T07:46:50.874Z",
+  "operation": "db1e5e67-e89c-45cb-b526-219d74b4db8c",
+  "targetRooms": [
+    "3"
+  ],
+  "approvedScreens": [
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00",
+    "SW-WB-08-00",
+    "SW-WB-09-00",
+    "SW-WB-10-00",
+    "SW-WB-11-00",
+    "SW-WB-12-00",
+    "SW-WB-13-00",
+    "SW-WB-14-00",
+    "SW-WB-15-00"
+  ],
+  "inheritedFrom": null,
+  "declaration": {
+    "openedAt": "2026-12-09T07:41:15.914Z",
+    "base": "기준선",
+    "screens": [
+      "SW-WB-02-00",
+      "SW-WB-04-00",
+      "SW-WB-05-00",
+      "SW-WB-06-00",
+      "SW-WB-07-00",
+      "SW-WB-08-00",
+      "SW-WB-09-00",
+      "SW-WB-10-00",
+      "SW-WB-11-00",
+      "SW-WB-12-00",
+      "SW-WB-13-00",
+      "SW-WB-14-00",
+      "SW-WB-15-00"
+    ],
+    "entries": [
+      {
+        "key": "3/front|page|SW-WB-02-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-02-00",
+        "base": "c43c66cbd51c879e109d00a1edde8632e18af21f8257a4eafd03aa4243304c01",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-04-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-04-00",
+        "base": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-05-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-05-00",
+        "base": "179adc61fc516c10184f7b9ff6ad342e8a51036247ba0de23e523a19501a5de7",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-06-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-06-00",
+        "base": "2e4ad23876555402784e10e82b743c7fb2b5bfd295a9e35dcd457da4e4511806",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-07-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-07-00",
+        "base": "a589007be85327b2b4184795b01cd784a22ac56df11478adb87bac727f8b83a6",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-08-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-08-00",
+        "base": "cc552d57977a2327f88fa10d48db8de828bc9b7b387603977c10608ecf0265d2",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-09-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-09-00",
+        "base": "230430b6ad29c07bb326cc900827eb03eea90a0557cf242cc3896ac4c2d53c2f",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-10-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-10-00",
+        "base": "fe89ab62278e78ae8a9cc5cde43d70cd563b7a9d9297e1d6a4e742f1f39f6543",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-11-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-11-00",
+        "base": "62f234a35368f91834fd85e07eb40f605da8696c2624706fba1f736d93f595c6",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-12-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-12-00",
+        "base": "6faa9d0666548139a92c0f8acc915179b4d30d07a4230c7f42be16f3787638a8",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-13-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-13-00",
+        "base": "655c8bdeaf3fd4bb2c4c3601997e6d55de5c99103cc3730e6a0b2bd5e813f199",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-14-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-14-00",
+        "base": "ba473c3294546edd15e6e3ca928a85763b3ae5e816be932f8a4f31419c8dee31",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-15-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-15-00",
+        "base": "f95095961db9f9e275b9e53c00fadd43ef4c9b482dc14d63de1739ea31371709",
+        "isNew": false
+      },
+      {
+        "key": "3/front|channel-assets|*",
+        "item": "3/front",
+        "component": "channel-assets",
+        "screen": null,
+        "base": "sha256:6ef477bb1e94ea67b99ed63b5dfe47d2f192bc3f107c82062a829ee405b7fa3e",
+        "isNew": false
+      },
+      {
+        "key": "3/front|map|SW-WB-12-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-12-00",
+        "base": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b",
+        "isNew": false
+      }
+    ],
+    "results": [],
+    "closedAt": "2026-12-09T07:46:50.874Z"
+  },
+  "items": [
+    {
+      "id": "3/front|page|SW-WB-02-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "c43c66cbd51c879e109d00a1edde8632e18af21f8257a4eafd03aa4243304c01",
+      "current": "56818126df0408f5f0f1e13a730695bba132acc53d76c4d2182134a225350d9f"
+    },
+    {
+      "id": "3/front|page|SW-WB-04-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f",
+      "current": "3aa214302856c07df465989d964b434b3b6d2e506bfe81ea916469a9c906ea27"
+    },
+    {
+      "id": "3/front|page|SW-WB-05-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "179adc61fc516c10184f7b9ff6ad342e8a51036247ba0de23e523a19501a5de7",
+      "current": "2082b5b30b245969bdd308a1fe07d70ed759575f8728f962983585d2c491855c"
+    },
+    {
+      "id": "3/front|page|SW-WB-06-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "2e4ad23876555402784e10e82b743c7fb2b5bfd295a9e35dcd457da4e4511806",
+      "current": "934a37c6afa215728ec805584098e7d8ff3d74d23b98f5f1470390ab8d8c9eab"
+    },
+    {
+      "id": "3/front|page|SW-WB-07-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "a589007be85327b2b4184795b01cd784a22ac56df11478adb87bac727f8b83a6",
+      "current": "362f5c56d0df05cbeacc833215066593bce91031082f39e80d948e2ba41afb97"
+    },
+    {
+      "id": "3/front|page|SW-WB-08-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "cc552d57977a2327f88fa10d48db8de828bc9b7b387603977c10608ecf0265d2",
+      "current": "8114cd307d594f02e4e56b534b1f062ea06b22099d03085fc54376dcbc05f671"
+    },
+    {
+      "id": "3/front|page|SW-WB-09-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "230430b6ad29c07bb326cc900827eb03eea90a0557cf242cc3896ac4c2d53c2f",
+      "current": "6475923e7d0e6e4a325a147841cdae31fc23dfd55c3d1ebe367f4ea7ccbd7609"
+    },
+    {
+      "id": "3/front|page|SW-WB-10-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "fe89ab62278e78ae8a9cc5cde43d70cd563b7a9d9297e1d6a4e742f1f39f6543",
+      "current": "188ad75fce60feedaa50cdc00a6b0612728ee8a1f40226ee00bffce4b876a7ff"
+    },
+    {
+      "id": "3/front|page|SW-WB-11-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "62f234a35368f91834fd85e07eb40f605da8696c2624706fba1f736d93f595c6",
+      "current": "c533996c4980dd215d1c59a0d38268f7b200b180bffe66ff9706a76de4f198fb"
+    },
+    {
+      "id": "3/front|page|SW-WB-12-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "6faa9d0666548139a92c0f8acc915179b4d30d07a4230c7f42be16f3787638a8",
+      "current": "e570c581ca4427d1a02af5523945e790b87ca8ce0160248c928b8a9bddac256d"
+    },
+    {
+      "id": "3/front|page|SW-WB-13-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "655c8bdeaf3fd4bb2c4c3601997e6d55de5c99103cc3730e6a0b2bd5e813f199",
+      "current": "d559debc2747a89ae31f11850afdd8017d8dc4bb733ef5f04f8299ee16273327"
+    },
+    {
+      "id": "3/front|page|SW-WB-14-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "ba473c3294546edd15e6e3ca928a85763b3ae5e816be932f8a4f31419c8dee31",
+      "current": "96474f61ede2923e82b0486138f2a85b46045863173bb230e40ded72ba87316e"
+    },
+    {
+      "id": "3/front|page|SW-WB-15-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "f95095961db9f9e275b9e53c00fadd43ef4c9b482dc14d63de1739ea31371709",
+      "current": "07a60e8d33b3b18a6d1b08e59bbb004cbbf58cd328d26c191b936dc9a78aecbd"
+    },
+    {
+      "id": "3/front|channel-assets|*",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "sha256:6ef477bb1e94ea67b99ed63b5dfe47d2f192bc3f107c82062a829ee405b7fa3e",
+      "current": "sha256:6b1809479e7f8b5e5f7909e13ba8a8667866132c4ff2f6676b768ecdf1d1808d"
+    },
+    {
+      "id": "3/front|map|SW-WB-12-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b",
+      "current": "885b60fe2a38641f24a5e4764853c783c3ee55ba2f1b369aa848ba41cdd8e2a0"
+    },
+    {
+      "id": "verify:3/front",
+      "kind": "auto",
+      "check": "형식 검증 — pub-verify check front --binding --operation"
+    }
+  ],
+  "counts": {
+    "auto": 16,
+    "manual": 0,
+    "unverified": 0
+  },
+  "snapshot": {
+    "items": [
+      "3/front"
+    ],
+    "inputs": [
+      {
+        "item": "3/front",
+        "rel": "front",
+        "kind": "3"
+      }
+    ],
+    "files": {
+      "front/accounts.html": "188ad75fce60feedaa50cdc00a6b0612728ee8a1f40226ee00bffce4b876a7ff",
+      "front/ai-connect.html": "c533996c4980dd215d1c59a0d38268f7b200b180bffe66ff9706a76de4f198fb",
+      "front/board.html": "56818126df0408f5f0f1e13a730695bba132acc53d76c4d2182134a225350d9f",
+      "front/company.html": "362f5c56d0df05cbeacc833215066593bce91031082f39e80d948e2ba41afb97",
+      "front/division-weekly.html": "934a37c6afa215728ec805584098e7d8ff3d74d23b98f5f1470390ab8d8c9eab",
+      "front/import.html": "e570c581ca4427d1a02af5523945e790b87ca8ce0160248c928b8a9bddac256d",
+      "front/kpi-company.html": "07a60e8d33b3b18a6d1b08e59bbb004cbbf58cd328d26c191b936dc9a78aecbd",
+      "front/kpi-division.html": "96474f61ede2923e82b0486138f2a85b46045863173bb230e40ded72ba87316e",
+      "front/kpi-personal.html": "d559debc2747a89ae31f11850afdd8017d8dc4bb733ef5f04f8299ee16273327",
+      "front/kpi-team.html": "8114cd307d594f02e4e56b534b1f062ea06b22099d03085fc54376dcbc05f671",
+      "front/login.html": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "front/my-weekly.html": "3aa214302856c07df465989d964b434b3b6d2e506bfe81ea916469a9c906ea27",
+      "front/resources/css/app.css": "ace44e68235cc8a60410ce2ee48107677503ae1ef9864ff792c7ae5746b79a14",
+      "front/resources/css/base.css": "7660bb97065bb0bce8aa966738c10829131e765a260cb30ea371fe8e73d8b129",
+      "front/resources/css/board.css": "9a4b5d7ea6158fbce22ac7cca982f87a67db0b33f36477e6636a5a2d3e2918e8",
+      "front/resources/css/kpi.css": "e9364b6aff30a86b37a0244336d313e4f0f033f306235ade9c315651205b4310",
+      "front/resources/css/login.css": "3ae37c28178ed647db6ca7c79945b63bfe307136d8774f9cf6d5346a926e63b1",
+      "front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
+      "front/resources/css/settings.css": "f5a0f6aa3083e9987dd56ca375713fccf40c52b7532e5055a1313c907758b8fd",
+      "front/resources/css/weekly.css": "727e23666645e4433fa2c876751d9e0f785d7b4790c4115151b8667c1e4499b9",
+      "front/resources/js/board.js": "37a67a99680f03570363ed56232aba5d4546ebe6f2e5681aeaf66aea9cafe89c",
+      "front/resources/js/common.js": "5b7cf04cbd6802e71caabb2ffbef81ab5424930076c751f89f96d86f9eda363f",
+      "front/resources/js/import.js": "a521cdb19541668d993a57bff2ba28720232826e32b19c0d382d44c35737ed06",
+      "front/resources/js/kpi.js": "29adfabee4ad8f79036d1fdabba48560b3a335240f9b3ab23e01541fde9056bc",
+      "front/resources/js/login.js": "0264be442126376f7e825d8a80657c5612d97e85abe684e647e0999e16597110",
+      "front/resources/js/settings.js": "0ffeb719db9ad5d494f49c17a72d20724e533a9e62beec29bf2d4cda3daa174b",
+      "front/resources/js/weekly.js": "6874cf465fc6448eac84b112b27f67b8267458f391712917c6c87e2ebbaad395",
+      "front/spec/accounts.map.yml": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8",
+      "front/spec/ai-connect.map.yml": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd",
+      "front/spec/board.map.yml": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d",
+      "front/spec/company.map.yml": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
+      "front/spec/components.md": "723babdf972ac6058cf7407be20f31f1547dd6d85dbc79673fdc94820b026cf8",
+      "front/spec/division-weekly.map.yml": "a1db815e25b29c03f941eac2d82d48d0a69f331adb22aeb47834c3f7c6e314e4",
+      "front/spec/import.map.yml": "885b60fe2a38641f24a5e4764853c783c3ee55ba2f1b369aa848ba41cdd8e2a0",
+      "front/spec/kpi-company.map.yml": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf",
+      "front/spec/kpi-division.map.yml": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
+      "front/spec/kpi-personal.map.yml": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
+      "front/spec/kpi-team.map.yml": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
+      "front/spec/login.map.yml": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "front/spec/my-weekly.map.yml": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
+      "front/spec/structure.map.yml": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
+      "front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e",
+      "front/spec/team-weekly.map.yml": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
+      "front/structure.html": "6475923e7d0e6e4a325a147841cdae31fc23dfd55c3d1ebe367f4ea7ccbd7609",
+      "front/team-weekly.html": "2082b5b30b245969bdd308a1fe07d70ed759575f8728f962983585d2c491855c"
+    },
+    "components": {
+      "3/front|page|SW-WB-10-00": "188ad75fce60feedaa50cdc00a6b0612728ee8a1f40226ee00bffce4b876a7ff",
+      "3/front|page|SW-WB-11-00": "c533996c4980dd215d1c59a0d38268f7b200b180bffe66ff9706a76de4f198fb",
+      "3/front|page|SW-WB-02-00": "56818126df0408f5f0f1e13a730695bba132acc53d76c4d2182134a225350d9f",
+      "3/front|page|SW-WB-07-00": "362f5c56d0df05cbeacc833215066593bce91031082f39e80d948e2ba41afb97",
+      "3/front|page|SW-WB-06-00": "934a37c6afa215728ec805584098e7d8ff3d74d23b98f5f1470390ab8d8c9eab",
+      "3/front|page|SW-WB-12-00": "e570c581ca4427d1a02af5523945e790b87ca8ce0160248c928b8a9bddac256d",
+      "3/front|page|SW-WB-15-00": "07a60e8d33b3b18a6d1b08e59bbb004cbbf58cd328d26c191b936dc9a78aecbd",
+      "3/front|page|SW-WB-14-00": "96474f61ede2923e82b0486138f2a85b46045863173bb230e40ded72ba87316e",
+      "3/front|page|SW-WB-13-00": "d559debc2747a89ae31f11850afdd8017d8dc4bb733ef5f04f8299ee16273327",
+      "3/front|page|SW-WB-08-00": "8114cd307d594f02e4e56b534b1f062ea06b22099d03085fc54376dcbc05f671",
+      "3/front|page|SW-WB-01-00": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "3/front|page|SW-WB-04-00": "3aa214302856c07df465989d964b434b3b6d2e506bfe81ea916469a9c906ea27",
+      "3/front|map|SW-WB-10-00": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8",
+      "3/front|map|SW-WB-11-00": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd",
+      "3/front|map|SW-WB-02-00": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d",
+      "3/front|map|SW-WB-07-00": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
+      "3/front|map|SW-WB-06-00": "a1db815e25b29c03f941eac2d82d48d0a69f331adb22aeb47834c3f7c6e314e4",
+      "3/front|map|SW-WB-12-00": "885b60fe2a38641f24a5e4764853c783c3ee55ba2f1b369aa848ba41cdd8e2a0",
+      "3/front|map|SW-WB-15-00": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf",
+      "3/front|map|SW-WB-14-00": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
+      "3/front|map|SW-WB-13-00": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
+      "3/front|map|SW-WB-08-00": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
+      "3/front|map|SW-WB-01-00": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "3/front|map|SW-WB-04-00": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
+      "3/front|map|SW-WB-09-00": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
+      "3/front|map|SW-WB-05-00": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
+      "3/front|page|SW-WB-09-00": "6475923e7d0e6e4a325a147841cdae31fc23dfd55c3d1ebe367f4ea7ccbd7609",
+      "3/front|page|SW-WB-05-00": "2082b5b30b245969bdd308a1fe07d70ed759575f8728f962983585d2c491855c",
+      "3/front|channel-assets|*": "sha256:6b1809479e7f8b5e5f7909e13ba8a8667866132c4ff2f6676b768ecdf1d1808d"
+    },
+    "exports": {},
+    "parts": {},
+    "binding": {
+      "log": {
+        "size": 423818,
+        "sha256": "sha256:2b447569edc5a78fb91ce24ef39e5aabb8d4fc1195fe588e30d67e9bc458e70e"
+      },
+      "registry": "sha256:e9169e026f096822c77a8a34918a7a26b7bb1bc0ed58b996a0b6add0c37ecdf6",
+      "manifests": {
+        "db1e5e67-e89c-45cb-b526-219d74b4db8c.json": "sha256:235e9ffe7853778fc23e19b2b25c9242591b97047402a3059525a61858e7dce3"
+      },
+      "operation": "db1e5e67-e89c-45cb-b526-219d74b4db8c"
+    }
+  },
+  "queue": {
+    "ready": [],
+    "resolved": [],
+    "failed": [],
+    "unchanged": [],
+    "left": []
+  }
+}

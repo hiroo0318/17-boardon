@@ -1,0 +1,300 @@
+{
+  "schema": 2,
+  "state": "ready",
+  "versions": {
+    "harness": "1.0",
+    "tools": {
+      "binding": "1.0.0",
+      "spec-verify": "1.0.0",
+      "desc-verify": "1.0.0",
+      "pub-common": "1.0.0",
+      "pub-verify": "1.0.0",
+      "pub-build": "1.0.0",
+      "sync-diff": "1.0.0",
+      "sync-subst": "1.0.0",
+      "living": "1.0.0"
+    },
+    "skills": {
+      "lv-spec": {
+        "version": "1.0",
+        "original": "living-spec",
+        "sha256": "sha256:ec1ea5d46fcfdba08467f6becbe2f1dd8f5b02fcb270fabf11cb69261ea42dc5"
+      },
+      "lv-publish": {
+        "version": "1.0",
+        "original": "living-publish",
+        "sha256": "sha256:5048c2329a139b3a721229c1ab196710d01a90ac9728740a1422695cf24a59c1"
+      },
+      "lv-sync": {
+        "version": "1.0",
+        "original": "living-sync",
+        "sha256": "sha256:f24bcf100f68f1ea3aa45bb61e845b79ed3127ba3eb9b4cc863c1399ca3b6c31"
+      }
+    },
+    "templates": {
+      "version": "1.0",
+      "sha256": "sha256:5c257f4db8e8ab5ae1227a82c3729ea963df1d7d5756703b36e10f6818553019"
+    },
+    "contract": {
+      "sha256": null
+    }
+  },
+  "compat": {
+    "expect": [
+      "1.0"
+    ]
+  },
+  "flow": "A",
+  "binding": "binding",
+  "plan": "SB/spec.html",
+  "publish": {
+    "front": {
+      "dir": "front",
+      "prefixes": [
+        "SW-WB"
+      ]
+    }
+  },
+  "agents": [
+    "claude"
+  ],
+  "rules": {
+    "specVersion": "N.N.N"
+  },
+  "commandPath": ".living/bin/living",
+  "base": {
+    "source": "~/.codex/skills/planning-harness-generator/SKILL.md",
+    "checkedAt": "2026-10-04",
+    "sha256": "sha256:0f17130389a1f5f523844d9fd188591276f35721b324c22b0316501f877777cc",
+    "copies": [
+      "AGENTS.md(관리 구간 밖 본문)",
+      ".codex/PROJECT_CONTEXT.md",
+      ".codex/DECISIONS.md"
+    ]
+  },
+  "install": {
+    "nonce": "2e44bb60a684769b",
+    "mode": "first",
+    "installer": {
+      "path": "/Users/wsnoh/.living/product/tools/living/bin/living.js",
+      "version": "1.0"
+    },
+    "startedAt": "2026-11-24T13:35:38.855Z",
+    "settings": {
+      "flow": "A",
+      "plan": "SB/spec.html",
+      "publish": {
+        "front": {
+          "dir": "front",
+          "prefixes": [
+            "SW-WB"
+          ]
+        }
+      }
+    },
+    "intent": {
+      ".living/tools/binding": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:9817520d0683345247be425dea15a439042d06e253b89e94623f77bb2d211b30",
+        "hashLoose": "sha256:aa77708085fb32389192b7696b08e8bdf6588f595cac54dafb2a32add90978fa"
+      },
+      ".living/tools/spec-verify": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:e549f1484b9f48d946a1ad17607fc4117db0cf70805d82ffa4addda9584d84aa",
+        "hashLoose": "sha256:64507aaa0f4195f405965a7db1fb030cb699fb56f8aa1c1d3deef741e0eaf559"
+      },
+      ".living/tools/desc-verify": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:6813e5d38ca04d48ad893efb9f8097bbfcef045aa4c03c5953548ecc164ce9da",
+        "hashLoose": "sha256:01bf19457583497c8e7f1bcadd55057925ea3ef2d0d7cce9b5b75d592ccb5b17"
+      },
+      ".living/tools/pub-common": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:2a9c57b830558c524056fc0654ab2fa9fe60566c5a81c39f67bfcc24fec3e738",
+        "hashLoose": "sha256:866b7ffdecebf9468f3ac1532fa015af8e3252f100cb4a44f5956cb72b7729d8"
+      },
+      ".living/tools/pub-verify": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:cabfeed8d439f542ae0a1df5ba72a2c3297e1b785eebc5eedf9a59fecbc15f75",
+        "hashLoose": "sha256:4b1a61c889fa16133b76ebbc8d28e3657cbdc36ce8a5e54fed2e243c48298023"
+      },
+      ".living/tools/pub-build": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:698ae5a429eb13ba90edfdbad9c3fd0a8889571eba448321c67856bb5ee64107",
+        "hashLoose": "sha256:864f7c8fdf09f36d84dd9175231d8fe96e34b559b508ac99f141ab3c3dbb7f8f"
+      },
+      ".living/tools/sync-diff": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:86533f7a4f6832c07558266d495a73cb1ed507520cc7c300bc8097a4b8395237",
+        "hashLoose": "sha256:86533f7a4f6832c07558266d495a73cb1ed507520cc7c300bc8097a4b8395237"
+      },
+      ".living/tools/sync-subst": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:82931a0836404554dcd36740c5197bcf2cdb6b5004e751e597a31f5802f5925e",
+        "hashLoose": "sha256:82931a0836404554dcd36740c5197bcf2cdb6b5004e751e597a31f5802f5925e"
+      },
+      ".living/tools/living": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:bc51d85a6eb8f0d0fa1286702d9376b60937c7275038fca829295ded20261ac6",
+        "hashLoose": "sha256:b5a81b044ed5b7ef130cd5ee7ede82473d3fd3251d29a8da8ffb67a23a50469f"
+      },
+      ".living/bin/living": {
+        "kind": "file",
+        "cls": "immutable",
+        "hash": "sha256:f8c50e327890c19f0e79461464aa8c871a979898aa8cf9b307eef5fd4b38889f",
+        "hashLoose": "sha256:6b1f9728d6ef9cc7503386aa884b761bd442e515a137b71c2afaebc4f1bbf71c"
+      },
+      ".living/bin/living.cmd": {
+        "kind": "file",
+        "cls": "immutable",
+        "hash": "sha256:fe37f6dac01a80fa92b41da059ba5c4b2b610035ab2b8cdcea0592ee041179cb",
+        "hashLoose": "sha256:fe37f6dac01a80fa92b41da059ba5c4b2b610035ab2b8cdcea0592ee041179cb"
+      },
+      ".living/skills/lv-spec": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:f267f13c7a658a8dd9593936fc6164f5c31a418916f3d7c7190de951fc399b39",
+        "hashLoose": "sha256:f267f13c7a658a8dd9593936fc6164f5c31a418916f3d7c7190de951fc399b39"
+      },
+      ".claude/skills/lv-spec": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:f267f13c7a658a8dd9593936fc6164f5c31a418916f3d7c7190de951fc399b39",
+        "hashLoose": "sha256:f267f13c7a658a8dd9593936fc6164f5c31a418916f3d7c7190de951fc399b39"
+      },
+      ".living/skills/lv-publish": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:ce364fb25e8adb8cd4250c9eb0f5fb04f9867e2696d41e85cfdf1394695fd54d",
+        "hashLoose": "sha256:ce364fb25e8adb8cd4250c9eb0f5fb04f9867e2696d41e85cfdf1394695fd54d"
+      },
+      ".claude/skills/lv-publish": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:ce364fb25e8adb8cd4250c9eb0f5fb04f9867e2696d41e85cfdf1394695fd54d",
+        "hashLoose": "sha256:ce364fb25e8adb8cd4250c9eb0f5fb04f9867e2696d41e85cfdf1394695fd54d"
+      },
+      ".living/skills/lv-sync": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:be19a7824c592e3d28794926b310c294f790cc684a6ee39a18934500c563390d",
+        "hashLoose": "sha256:be19a7824c592e3d28794926b310c294f790cc684a6ee39a18934500c563390d"
+      },
+      ".claude/skills/lv-sync": {
+        "kind": "tree",
+        "cls": "immutable",
+        "hash": "sha256:be19a7824c592e3d28794926b310c294f790cc684a6ee39a18934500c563390d",
+        "hashLoose": "sha256:be19a7824c592e3d28794926b310c294f790cc684a6ee39a18934500c563390d"
+      },
+      "AGENTS.md": {
+        "kind": "block",
+        "cls": "managed",
+        "hash": "sha256:015af9b17fb51c0fe69df08e771bc0f15040c0e5d16f1b510670eb1e9aa02d0e",
+        "hashLoose": "sha256:015af9b17fb51c0fe69df08e771bc0f15040c0e5d16f1b510670eb1e9aa02d0e"
+      },
+      "CLAUDE.md": {
+        "kind": "block",
+        "cls": "managed",
+        "hash": "sha256:1d9756b0176d608d613f208692bb656071b7f354f59b366729bb17795b8ee586",
+        "hashLoose": "sha256:1d9756b0176d608d613f208692bb656071b7f354f59b366729bb17795b8ee586"
+      },
+      ".gitignore": {
+        "kind": "block",
+        "cls": "managed",
+        "hash": "sha256:ff413250c2cb93abeba421320e94cbd0b613f27247c526923cc8bd1e2e755708",
+        "hashLoose": "sha256:ff413250c2cb93abeba421320e94cbd0b613f27247c526923cc8bd1e2e755708"
+      },
+      ".gitattributes": {
+        "kind": "block",
+        "cls": "managed",
+        "hash": "sha256:fa227c3c22c97a1b1978fb2e68359397e8f5a555ce668b228a343717f2704489",
+        "hashLoose": "sha256:fa227c3c22c97a1b1978fb2e68359397e8f5a555ce668b228a343717f2704489"
+      },
+      ".codex/PROJECT_CONTEXT.md": {
+        "kind": "user",
+        "cls": "user",
+        "hash": "sha256:0e83f6b3b7fae6aca6275227996aa40407a07587af6f74a4640bf6c25c285520",
+        "hashLoose": "sha256:0e83f6b3b7fae6aca6275227996aa40407a07587af6f74a4640bf6c25c285520"
+      },
+      ".codex/DECISIONS.md": {
+        "kind": "user",
+        "cls": "user",
+        "hash": "sha256:e24167e3bfd7e3a8e58a73d16ecbc8f42c8bd46ccdd8e6f6fe9253f097c19f0a",
+        "hashLoose": "sha256:e24167e3bfd7e3a8e58a73d16ecbc8f42c8bd46ccdd8e6f6fe9253f097c19f0a"
+      },
+      "requirements.md": {
+        "kind": "user",
+        "cls": "user",
+        "hash": "sha256:5ae4c9b6c761d3f36155a24803bad5e75620c5376dc7d2d3aac3f1971a0212bb",
+        "hashLoose": "sha256:5ae4c9b6c761d3f36155a24803bad5e75620c5376dc7d2d3aac3f1971a0212bb"
+      },
+      ".sync-backup": {
+        "kind": "dir",
+        "cls": "user",
+        "hash": "dir",
+        "hashLoose": "dir"
+      },
+      "binding": {
+        "kind": "binding",
+        "cls": "binding",
+        "hash": "sha256:6b232ad37873dbff1c6f55607a510a34933344a6da31dddfca250cb64cbf88e2",
+        "hashLoose": "sha256:6b232ad37873dbff1c6f55607a510a34933344a6da31dddfca250cb64cbf88e2"
+      },
+      "binding/pending/.gitkeep": {
+        "kind": "file",
+        "cls": "immutable",
+        "hash": "sha256:4df5fe06f0626b02d33cd7a2aae520532a0523f9ac4ece985b657d133475aaed",
+        "hashLoose": "sha256:4df5fe06f0626b02d33cd7a2aae520532a0523f9ac4ece985b657d133475aaed"
+      }
+    },
+    "bindingExisted": false,
+    "completed": [
+      ".living/tools/binding",
+      ".living/tools/spec-verify",
+      ".living/tools/desc-verify",
+      ".living/tools/pub-common",
+      ".living/tools/pub-verify",
+      ".living/tools/pub-build",
+      ".living/tools/sync-diff",
+      ".living/tools/sync-subst",
+      ".living/tools/living",
+      ".living/bin/living",
+      ".living/bin/living.cmd",
+      ".living/skills/lv-spec",
+      ".claude/skills/lv-spec",
+      ".living/skills/lv-publish",
+      ".claude/skills/lv-publish",
+      ".living/skills/lv-sync",
+      ".claude/skills/lv-sync",
+      "AGENTS.md",
+      "CLAUDE.md",
+      ".gitignore",
+      ".gitattributes",
+      ".codex/PROJECT_CONTEXT.md",
+      ".codex/DECISIONS.md",
+      "requirements.md",
+      ".sync-backup",
+      "binding",
+      "binding/pending/.gitkeep",
+      ".living/obligations.json"
+    ],
+    "conflicts": [],
+    "completedAt": "2026-11-24T13:35:39.026Z",
+    "bindingCheck": {
+      "revision": 0,
+      "events": 0
+    }
+  },
+  "obligations": {
+    "introducedAt": "2026-11-24T13:35:38.856Z"
+  }
+}

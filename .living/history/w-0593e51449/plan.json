@@ -1,0 +1,111 @@
+{
+  "openedAt": "2026-11-25T02:51:30.530Z",
+  "base": "기준선",
+  "screens": [
+    "SW-WB-12-00",
+    "SW-WB-11-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-12-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:a940e029bb77967f8915005ad38905c0ac3044056f5a8a2d9215028fcdc702d0",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-12-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:fef5b022b57c5e6b06cb633dfeebfbf3ff5e42d611b87a3ce8c309b02be23a8c",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-11-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:fcae44f0abd8d6b1cb1415894a590bed44dcdf3fd8138875970670963df6c5cb",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-11-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:f3a43633183f901c2d40cbf804d880ae9f68812d2c92f2ecb79b03f09664584e",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:e1449ad46eb17a8edccc63586997d1dd0da81abcdb7e2630e7b4d8a9c287ce22",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:eb2a97dc032fca6a2023f05beb5e5a3a210f53b449216ae8051495ae00542973",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-04-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:799d5ead92a151d79d3e9a95f0d38e6155da9711c832b256f82c14b8590ea5e4",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-05-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:02015e06c828d2c2af7428bf5beeeb02cba1a245ba634e5c14520d20d8ed2bf3",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-06-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:a50b03a385993cbbbc69c0c8a41582ff08550956b740c80f16047c41cbb3cd34",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-07-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:f0a69e2d9c3f328c071e5efa6952c493a336a6a035bba4b4adf2ede0bc071d2f",
+      "isNew": false
+    }
+  ],
+  "results": [
+    {
+      "id": "result:1",
+      "text": "12번이 사이트에서 요청하는 '업무 가져오기'(내 PC 연결 프로그램 + 공식 CLI, 후보 확인 후 선택 저장, 실패 상태 구분)로 바뀌고, 11번에 가 경로와의 차이·계정별 사용 범위가, 02번에 진입 버튼이 보인다 — 모두 검토안 표시",
+      "screens": [
+        "SW-WB-12-00",
+        "SW-WB-11-00",
+        "SW-WB-02-00"
+      ],
+      "channel": "front",
+      "sections": [
+        2
+      ],
+      "obligation": "ob-012"
+    }
+  ]
+}

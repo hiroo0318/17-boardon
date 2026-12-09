@@ -1,0 +1,11 @@
+# spec/structure.yml — 퍼블 구조 설정(계약 §4-5 최소 스키마)
+channel: front
+css: [reset.css, base.css, app.css]
+js: [common.js]
+pageCss: { login.html: [login.css], board.html: [board.css], my-weekly.html: [weekly.css], team-weekly.html: [weekly.css], division-weekly.html: [weekly.css], company.html: [weekly.css], kpi-team.html: [kpi.css], kpi-personal.html: [kpi.css], kpi-division.html: [kpi.css], kpi-company.html: [kpi.css], structure.html: [settings.css], accounts.html: [settings.css], ai-connect.html: [settings.css], import.html: [settings.css] }
+pageJs: { login.html: [login.js], board.html: [board.js], team-weekly.html: [weekly.js], division-weekly.html: [weekly.js], company.html: [weekly.js], kpi-team.html: [kpi.js], kpi-personal.html: [kpi.js], kpi-division.html: [kpi.js], kpi-company.html: [kpi.js], structure.html: [settings.js], accounts.html: [settings.js], ai-connect.html: [settings.js], import.html: [import.js] }
+previewPages: []
+screenPrefixes: [SW-WB]
+cacheBusting: query
+# 운영 규칙: 디자인 시안 B(카드형) — 옅은 회녹 바탕, 흰 둥근 카드, 삼구 CI 녹색 강조, 왼쪽 세로 메뉴(3영역)
+# 접근성 최소 기준: 대체 텍스트·레이블·포커스 표시·대비 4.5:1

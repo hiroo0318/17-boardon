@@ -1,0 +1,30 @@
+screenId: "SW-WB-14-00"
+page: "kpi-division.html"
+markers:
+  1: "#yearPick"
+  2: "#levelTabs"
+  3: "#taskList"
+  4: "#taskUpper"
+  5: "#taskSub"
+  6: "#mapTable"
+  7: "#mapUnlinked"
+  8: "#addTask"
+  9: "#virtualTag"
+  10: "#kNameField"
+  11: "#kUpperField"
+  12: "#kWttField"
+  13: "#kApField"
+  14: "#kpiActions"
+  15: "#mapChange"
+  16: "#taskTarget"
+  17: "#taskAp"
+  18: "#taskType"
+  19: "#weightRule"
+  20: "#kTypeField"
+overlays:
+  SW-WB-14-00--kpi-edit:
+    selector: "#kpiPanel"
+    open:
+      - click "#addTask"
+    close:
+      - click "#kpiCancel"

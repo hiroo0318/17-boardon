@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-07T10:59:38.821Z",
+  "items": [
+    "3/front"
+  ],
+  "files": {},
+  "components": {},
+  "parts": {},
+  "binding": {
+    "log": {
+      "size": 208257,
+      "sha256": "sha256:6b7d0f4a219933c70276f66fa7a08a5138cb0631ea7e1245536c056f3a6e2bc5"
+    },
+    "registry": "sha256:611e519017a029160ab57cd781b5e0323f799e5916eb62dded688eabffc0d025",
+    "manifests": {},
+    "operation": null
+  }
+}

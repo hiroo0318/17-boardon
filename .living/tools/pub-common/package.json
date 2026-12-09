@@ -1,0 +1,9 @@
+{
+  "name": "pub-common",
+  "version": "1.0.0",
+  "private": true,
+  "description": "퍼블리싱섹션 채널 폴더 공통 파서 — pub-verify·pub-build가 상대경로로 import한다(CLI 없음, 계약 §4-1·§4-4·§4-5)",
+  "engines": { "node": ">=20" },
+  "dependencies": { "node-html-parser": "^6.1.13", "yaml": "^2.5.0" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

@@ -1,0 +1,45 @@
+screenId: "SW-WB-12-00"
+page: "import.html"
+markers:
+  1: "#aiTabs"
+  7: "#rules"
+  8: "#importLog"
+  10: "#setup"
+  12: "#noProgram"
+  13: "#instruction"
+  14: "#useMode"
+  15: "#pcStatus"
+  16: "#importReq"
+  17: "#progress"
+  18: "#candidates"
+  19: "#candDup"
+  20: "#saveWrap"
+  21: "#cliLogout"
+  22: "#limitReached"
+  23: "#netFail"
+  24: "#noCand"
+  25: "#usePolicy"
+  26: "#candDone"
+  27: "#pcOnly"
+states:
+  running:
+    apply:
+      - call importState("running")
+  not-installed:
+    apply:
+      - call importState("not-installed")
+  mobile:
+    apply:
+      - call importState("mobile")
+  cli-logout:
+    apply:
+      - call importState("cli-logout")
+  limit-reached:
+    apply:
+      - call importState("limit-reached")
+  network-fail:
+    apply:
+      - call importState("network-fail")
+  no-candidates:
+    apply:
+      - call importState("no-candidates")

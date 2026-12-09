@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 위클리 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.0.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.0.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.0.0">
+<link rel="stylesheet" href="resources/css/weekly.css?v=1.0.0">
+<script src="resources/js/common.js?v=1.0.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="work">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <div class="gnb__areas" role="tablist" aria-label="영역">
+    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="true">업무</button>
+    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="false">업무 구조</button>
+    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="false">관리</button>
+  </div>
+  <button type="button" class="gnb__back" hidden>지금 화면: 업무 › 내 위클리 — 돌아가기</button>
+  <div class="gnb__menu" data-area="work">
+    <a class="gnb__link" href="board.html">내 업무</a>
+    <a class="gnb__link" href="my-weekly.html" aria-current="page">내 위클리</a>
+    <a class="gnb__link" href="team-weekly.html">팀 위클리</a>
+    <a class="gnb__link" href="division-weekly.html">본부 위클리</a>
+    <a class="gnb__link" href="company.html">전사 정리</a>
+  </div>
+  <div class="gnb__menu" data-area="struct" hidden>
+    <a class="gnb__link" href="kpi-personal.html">KPI · 과제</a>
+    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
+  </div>
+  <div class="gnb__menu" data-area="admin" hidden>
+    <a class="gnb__link" href="accounts.html">계정 · 조직</a>
+    <a class="gnb__link" href="ai-connect.html">AI 연동</a>
+  </div>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">김</span>
+    <span class="gnb__who"><b>김하늘</b><span>서비스기획팀</span></span>
+    <a class="gnb__logout" href="login.html">로그아웃</a>
+  </div>
+</nav>
+<main class="page">
+  <header class="page-head">
+    <h1 class="page-title">내 위클리</h1>
+    <div class="week" id="weekNav">
+      <button type="button" class="btn btn--icon" aria-label="이전 주">‹</button>
+      <span class="week__label">11월 4주차 (11/23~11/29)</span>
+      <button type="button" class="btn btn--icon" aria-label="다음 주">›</button>
+    </div>
+    <div class="page-head__end">
+      <a class="btn" href="board.html" id="fixOnBoard">내 업무 보드에서 고치기</a>
+    </div>
+  </header>
+
+  <section class="stats">
+    <span class="phase" id="closeAt"><span class="chip chip--ok">정리됨</span> 11/27(금) 17:00</span>
+    <span class="phase" id="teamPhase">팀 위클리 <span class="chip chip--warn">팀장 확인 중</span></span>
+  </section>
+
+  <div class="wk-grid">
+    <section class="box" id="doneSec" aria-labelledby="doneSecT">
+      <div class="box__head"><h2 class="box__title" id="doneSecT">이번 주 한 일</h2><span class="box__sub">주간 반영을 체크한 한 일 · 과제별</span></div>
+      <div class="grp">
+        <h3 class="grp__t"><span class="chip chip--kpi">과제 1</span>구독 상품 B 출시 기획</h3>
+        <ul class="items"><li class="item"><span class="item__t">개선 요건 메일 회신</span><span class="item__d">11/24</span></li></ul>
+      </div>
+      <div class="grp">
+        <h3 class="grp__t"><span class="chip chip--kpi">과제 2</span>업무관리 PoC 시연</h3>
+        <ul class="items"><li class="item"><span class="item__t">PoC 기획서 초안 작성·공유</span><span class="item__d">11/24</span></li></ul>
+      </div>
+      <div class="grp grp--late">
+        <h3 class="grp__t"><span class="chip chip--warn">지난 주 추가분</span></h3>
+        <ul class="items"><li class="item"><span class="item__t">PoC 요건 정리 위키 수정</span><span class="item__d">11/22(일)</span></li></ul>
+      </div>
+      <div class="grp grp--etc" id="etcGroup">
+        <h3 class="grp__t"><span class="chip chip--empty">기타·일상 업무</span></h3>
+        <ul class="items"><li class="item"><span class="item__t">주간 회의(화 16시) 참석</span><span class="item__d">11/24</span></li></ul>
+      </div>
+    </section>
+
+    <section class="box" id="planSec" aria-labelledby="planSecT">
+      <div class="box__head"><h2 class="box__title" id="planSecT">다음 주 계획</h2><span class="box__sub">주간 반영을 체크한 계획만</span></div>
+      <div class="grp">
+        <h3 class="grp__t"><span class="chip chip--kpi">과제 1</span>구독 상품 B 출시 기획</h3>
+        <ul class="items"><li class="item"><span class="item__t">요금제 정책 초안 작성</span><span class="item__d">목표 11/25</span></li></ul>
+      </div>
+      <div class="grp">
+        <h3 class="grp__t"><span class="chip chip--kpi">과제 2</span>업무관리 PoC 시연</h3>
+        <ul class="items"><li class="item"><span class="item__t">PoC 기획서 리뷰 반영</span><span class="item__d">목표 11/26</span></li></ul>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+</body>
+</html>

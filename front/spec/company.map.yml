@@ -1,0 +1,15 @@
+screenId: "SW-WB-07-00"
+page: "company.html"
+markers:
+  1: "#weekPick"
+  2: "#kpiRollup"
+  3: "#aiSummary"
+  4: "#divGo"
+  5: "#issues"
+  6: "#divConfirm"
+  7: "#byTask"
+  8: "#noSummary"
+states:
+  no-summary:
+    apply:
+      - call weeklyState("no-summary")

@@ -1,0 +1,10 @@
+screenId: "SW-WB-04-00"
+page: "my-weekly.html"
+markers:
+  1: "#weekNav"
+  2: "#closeAt"
+  3: "#doneSec"
+  4: "#planSec"
+  5: "#etcGroup"
+  6: "#fixOnBoard"
+  7: "#teamPhase"

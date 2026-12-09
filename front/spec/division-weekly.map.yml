@@ -1,0 +1,32 @@
+screenId: "SW-WB-06-00"
+page: "division-weekly.html"
+markers:
+  1: "#divPick"
+  2: "#teamStat"
+  3: "#aiSummary"
+  4: "#teamGo"
+  5: "#basis"
+  6: "#confirmBtn"
+  7: "#notReady"
+  8: "#noSummary"
+  9: "#byTask"
+  10: "#editBtn"
+  11: "#sumEdit"
+  12: "#recEdit"
+  13: "#removedBox"
+  14: "#editActions"
+  15: "#editedMark"
+  19: "#confirmInfo"
+states:
+  no-summary:
+    apply:
+      - call weeklyState("no-summary")
+  not-ready:
+    apply:
+      - call weeklyState("not-ready")
+  editing:
+    apply:
+      - call weeklyState("editing")
+  confirmed:
+    apply:
+      - call weeklyState("confirmed")

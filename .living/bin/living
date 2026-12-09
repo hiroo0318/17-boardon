@@ -1,0 +1,4 @@
+#!/bin/sh
+":" //; n="$HOME/.living/product/node/node"; [ -x "$n" ] || n="$n.exe"; if [ ! -x "$n" ]; then echo "Living Plan이 이 PC에 설치되지 않았다 — 공유받은 묶음의 설치를 실행하세요." >&2; exit 2; fi; exec "$n" "$0" "$@"
+// Living 통합 명령(프로젝트 고정 사본 — 하네스 1.0). macOS는 .living/bin/living, Windows는 .living/bin/living.cmd로 부른다(PATH에 기대지 않는다) — 둘 다 이 PC에 설치된 제품의 Node로 이 프로젝트의 도구 사본을 실행한다.
+require('../tools/living/bin/living.js');

@@ -1,0 +1,11 @@
+{
+  "events": [
+    { "eventId": "p3-a-{{SOURCE_EVENT_ID}}", "op": "apply", "actorRoom": 3, "versionId": "{{CHANNEL}}-{{VERSION}}",
+      "payload": { "sourceEventId": "{{SOURCE_EVENT_ID}}" } },
+    { "eventId": "p3-{{NEW}}", "op": "issue", "actorRoom": 3, "versionId": "{{CHANNEL}}-{{VERSION}}",
+      "kind": "marker", "screenId": "{{SCREEN_ID}}", "id": "temp-marker-1",
+      "payload": { "title": "{{TITLE}}", "target": "{{SELECTOR}}" } },
+    { "eventId": "p3-{{NEW}}-a", "op": "apply", "actorRoom": 3, "versionId": "{{CHANNEL}}-{{VERSION}}",
+      "payload": { "sourceEventId": "p3-{{NEW}}" } }
+  ]
+}

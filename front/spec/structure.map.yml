@@ -1,0 +1,22 @@
+screenId: "SW-WB-09-00"
+page: "structure.html"
+markers:
+  1: "#wgPick"
+  2: "#fieldSet"
+  3: "#fieldAdd"
+  4: "#applyTarget"
+  5: "#recurring"
+  6: "#addRecurring"
+  7: "#recNameField"
+  8: "#recCycleField"
+  9: "#recModeField"
+  10: "#recActions"
+  11: "#fieldGrip"
+  12: "#fieldDel"
+overlays:
+  SW-WB-09-00--recurring-add:
+    selector: "#recPanel"
+    open:
+      - click "#addRecurring"
+    close:
+      - click "#recCancel"

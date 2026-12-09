@@ -1,0 +1,190 @@
+/* 리뷰 문서 뷰어(§4-9). 페이지는 srcdoc iframe 안이라 이 CSS의 영향을 받지 않는다. */
+:root{--lsr-mobile-w:393px;--lsr-mobile-h:852px;--lsr-head:54px;--lsr-nav:248px;--lsr-desc:360px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:'Pretendard','Noto Sans KR','Malgun Gothic',-apple-system,sans-serif;color:#1f2328;background:#eef0f3;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+
+/* 헤더 */
+.lsr-header{position:fixed;top:0;left:0;right:0;height:var(--lsr-head);z-index:600;display:flex;align-items:center;gap:12px;padding:0 20px;background:#fff;border-bottom:1px solid #e2e4e8}
+.lsr-title{font-size:17px;margin:0;white-space:nowrap}
+.lsr-title small{font-weight:500;color:#6b7280;margin-left:6px;font-size:13px}
+.lsr-tag{background:#eff6ff;color:#2563eb;padding:2px 8px;border-radius:99px;font-weight:600;white-space:nowrap}
+.lsr-meta{margin-left:auto;display:flex;align-items:center;gap:14px;color:#6b7280;font-size:12.5px}
+.lsr-switch{display:flex;border:1px solid #e2e4e8;border-radius:8px;overflow:hidden}
+.lsr-switch button{padding:5px 12px;border:0;background:#fff;color:#6b7280;font-size:12.5px;font-weight:600;white-space:nowrap}
+.lsr-switch button.on{background:#eff6ff;color:#2563eb}
+.lsr-icon-btn{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #d8dbe0;border-radius:6px;background:#fff;color:#4b5563;margin-right:2px}
+.lsr-icon-btn:hover{background:#f3f4f6;color:#1f2328}
+body.lsr-nav-collapsed .lsr-nav-btn,body.lsr-desc-collapsed .lsr-desc-btn{background:#eff6ff;border-color:#bfdbfe;color:#2563eb}
+.lsr-search{width:150px;padding:4px 10px;border:1px solid #e2e4e8;border-radius:99px;font-size:12px}
+.lsr-srch{display:inline-flex;align-items:center;gap:5px}
+/* 마커 표시(2026-10-22 — 기획서 뷰어와 같은 체크, 기본 켜짐): 끄면 문서 마커 배지만 숨는다(화면목록·디스크립션은 그대로) */
+.lsr-mk-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap}
+body.lsr-mk-off .lsr-badges{display:none}
+.lsr-srch button{border:1px solid #e2e4e8;background:#fff;color:#6b7280;border-radius:99px;padding:3px 10px;font-size:12px;white-space:nowrap}
+.lsr-srch button:hover{background:#f3f4f6}
+.lsr-srch [hidden]{display:none}
+.lsr-srch-info{font-size:12px;font-weight:700;color:#2563eb;min-width:34px;text-align:center;white-space:nowrap}
+mark.lsr-sr-hit{background:#fde68a;color:inherit;border-radius:2px}
+mark.lsr-sr-hit.cur{background:#f59e0b;color:#fff}
+.lsr-warn-btn{border:1px solid #fcd34d;background:#fffbeb;color:#92400e;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+
+/* 불일치 목록 */
+.lsr-mismatch{position:fixed;top:calc(var(--lsr-head) + 6px);right:16px;z-index:700;width:460px;max-height:60vh;overflow:auto;background:#fff;border:1px solid #fcd34d;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.15);padding:14px 16px;font-size:12.5px}
+.lsr-mismatch[hidden]{display:none}
+.lsr-mismatch h2{font-size:13px;margin:0 0 8px}
+.lsr-mismatch ul{margin:0 0 6px;padding-left:18px;line-height:1.7}
+.lsr-mismatch .lsr-note{color:#6b7280;margin:6px 0 0}
+
+/* 본문 3단 */
+.lsr-body{position:fixed;top:var(--lsr-head);left:0;right:0;bottom:0;display:flex}
+.lsr-nav{flex:none;width:var(--lsr-nav);overflow:auto;background:#fff;border-right:1px solid #e2e4e8;padding:14px 10px;transition:width .15s,padding .15s}
+body.lsr-nav-collapsed .lsr-nav{width:0;padding:14px 0;overflow:hidden;border-right:0}
+.lsr-nav a{display:block;padding:7px 10px;border-radius:7px;color:#1f2328;text-decoration:none;font-size:13.5px;cursor:pointer}
+.lsr-nav a:hover{background:#f3f4f6}
+.lsr-nav a.on{background:#eff6ff;color:#2563eb;font-weight:600}
+.lsr-nav a .sid{display:block;color:#6b7280;font-size:10.5px;font-family:ui-monospace,monospace}
+.lsr-nav a.sub{display:flex;gap:7px;align-items:center;margin-left:14px;font-size:12.5px;padding:5px 10px}
+.lsr-nav a.sub .kind{flex:none;width:46px;white-space:nowrap;text-align:center;border-radius:99px;background:#f3f4f6;color:#4b5563;font-size:10.5px;font-weight:700;padding:2px 4px}
+.lsr-nav a.sub[data-kind="state"] .kind{background:#eff6ff;color:#2563eb}
+.lsr-nav a.sub.on .kind{background:#2563eb;color:#fff}
+.lsr-nav [hidden]{display:none}
+.lsr-nav a.srch-cur{outline:2px solid #f59e0b;outline-offset:-2px}
+.lsr-nav-grp{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:#6b7280;margin:14px 0 4px;padding:10px 8px 0;border-top:1px solid #e2e4e8}
+.lsr-nav-total + .lsr-nav-grp{border-top:0;padding-top:4px;margin-top:6px}
+.lsr-nav-grp-n{font-size:10.5px;font-weight:700;color:#6b7280;background:#f3f4f6;padding:1px 7px;border-radius:99px}
+/* 화면목록 전체 수·하위 항목 번호(§4A-5 뷰어 표현 기능) */
+.lsr-nav-total{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;padding:2px 8px 12px;margin:0 0 4px;border-bottom:1px solid #e2e4e8}
+.lsr-nav-total b{background:#1f2328;color:#fff;font-size:11px;padding:1px 8px;border-radius:99px}
+.lsr-nav a.sub{flex-wrap:wrap}
+.lsr-nav a.sub .lbl{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.lsr-nav a.sub .sid{display:block;flex:0 0 100%;margin:-1px 0 0 75px;overflow-wrap:anywhere}
+.lsr-nav a.sub .no{flex:none;width:18px;height:18px;border-radius:99px;background:#eef0f3;color:#6b7280;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.lsr-nav a.sub.on .no{background:#2563eb;color:#fff}
+
+.lsr-stage{position:relative;flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;padding:14px 8px 14px 24px}
+/* 화면 머리(ID·이름·경로) + 창(크롬 + 화면 영역) — 크롬은 페이지 iframe 밖이라 내용 영역(§4-10)에 들지 않는다 */
+.lsr-screen-head{flex:none;display:flex;align-items:baseline;gap:10px;margin:2px 0 12px;min-width:0;white-space:nowrap;overflow:hidden}
+.lsr-sh-id{font-family:ui-monospace,monospace;font-size:12.5px;color:#2563eb;background:#eff6ff;padding:2px 8px;border-radius:6px;font-weight:700}
+.lsr-sh-name{margin:0;font-size:18px;overflow:hidden;text-overflow:ellipsis}
+.lsr-sh-path{color:#6b7280;font-size:12.5px;font-family:ui-monospace,monospace}
+.lsr-sh-where{font-size:11.5px;color:#2563eb;background:#eff6ff;border-radius:99px;padding:2px 9px;font-weight:600}
+.lsr-sh-where:empty{display:none}
+.lsr-window{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e4e8;border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.lsr-chrome-top{flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#f6f7f9;border-bottom:1px solid #e2e4e8}
+.lsr-dots{display:flex;gap:6px;flex:none}
+.lsr-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.lsr-dots i:nth-child(2){background:#febc2e}
+.lsr-dots i:nth-child(3){background:#28c840}
+.lsr-back{flex:none;width:28px;height:26px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:#374151;padding:0}
+.lsr-back:hover:not([disabled]){background:#e5e7eb}
+.lsr-back[disabled]{color:#c4c8ce;cursor:default}
+.lsr-addr{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;height:26px;padding:0 12px;background:#fff;border:1px solid #e2e4e8;border-radius:7px;font-size:12px;color:#4b5563;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lsr-chrome-top .lsr-addr{max-width:520px;margin:0 auto}
+.lsr-chrome-bottom{display:none}
+.lsr-frame-wrap{position:relative;flex:1;min-height:0;min-width:0;background:#fff}
+/* 모바일: 창이 폰이 된다 — 둥근 모서리가 페이지 iframe(스크롤바 포함)을 잘라 베젤 안에 둔다. 하단은 iPhone Safari 바 */
+body.lsr-mobile .lsr-window{flex:0 1 var(--lsr-mobile-h);min-height:0;max-height:min(var(--lsr-mobile-h),calc(100vh - var(--lsr-head) - 100px));align-self:center;width:var(--lsr-mobile-w);max-width:100%;margin:12px 0 0;border:0;border-radius:44px;box-shadow:0 0 0 11px #1f2328,0 22px 44px rgba(0,0,0,.28)}
+body.lsr-mobile .lsr-chrome-top{display:none}
+body.lsr-mobile .lsr-chrome-bottom{flex:none;display:flex;align-items:center;gap:8px;height:58px;padding:6px 14px 14px;background:#f7f7f8;border-top:1px solid #e2e4e8}
+body.lsr-mobile .lsr-chrome-bottom .lsr-back{width:32px;height:32px;color:#2563eb}
+body.lsr-mobile .lsr-chrome-bottom .lsr-back[disabled]{color:#c4c8ce}
+body.lsr-mobile .lsr-chrome-bottom .lsr-addr{height:34px;border-radius:12px;background:#e9e9ec;border:0;font-family:inherit;font-size:13px;color:#1f2328}
+.lsr-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff;display:none}
+.lsr-frame.on{display:block}
+.lsr-badges{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.lsr-badge{position:absolute;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#f59e0b;color:#fff;font-size:11px;font-weight:800;line-height:20px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translate(-40%,-40%)}
+/* 마커 색(§4A-5 "마커 색 통일", 기획서 뷰어 규칙): 일반(주황) → 마우스 올림(반투명 + 테두리) → 선택(붉은색 + 붉은 테두리) */
+.lsr-badge{pointer-events:auto;cursor:pointer}
+.lsr-badge.hl{outline:2px solid #f59e0b;background:rgba(245,158,11,.55)}
+.lsr-badge.sel{outline:3px solid rgba(220,38,38,.55);background:#dc2626;color:#fff}
+.lsr-hl-box{position:absolute;border:2px solid #f59e0b;background:rgba(245,158,11,.12);border-radius:4px}
+
+.lsr-desc{flex:none;width:var(--lsr-desc);overflow:auto;background:#fff;border:1px solid #e2e4e8;border-radius:10px;margin:14px 16px 16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:width .15s,padding .15s,margin .15s,opacity .1s}
+.lsr-desc h3{font-size:13px;margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid #1f2328}
+.lsr-desc h3:first-child{margin-top:0}
+.lsr-item{padding:9px 10px;border:1px solid transparent;border-radius:8px;margin-bottom:2px;cursor:pointer}
+.lsr-item[hidden]{display:none}
+.lsr-item:hover,.lsr-item.hl{background:rgba(245,158,11,.18);border-color:#f59e0b}
+.lsr-item.sel{background:rgba(220,38,38,.10);border-color:#dc2626;box-shadow:inset 3px 0 0 #dc2626}
+.lsr-item.miss{opacity:.6}
+.lsr-item>b{display:flex;gap:7px;font-size:13px;margin-bottom:3px}
+.lsr-item>b .no{color:#f59e0b;font-weight:800}
+.lsr-item p{margin:0;color:#3a4048;font-size:12.5px;line-height:1.65}
+.lsr-desc .ls-info-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.lsr-desc .ls-info-table th{width:76px;text-align:left;color:#6b7280;font-weight:600;padding:4px 6px 4px 0;vertical-align:top}
+.lsr-desc .ls-info-table td{padding:4px 0}
+.lsr-desc .ls-policy,.lsr-desc .ls-history{margin:0;padding-left:18px;color:#3a4048;font-size:12.5px;line-height:1.8}
+.lsr-desc .ls-info-table tbody.ls-state-info{border-top:1px dashed #e2e4e8}
+.lsr-desc [hidden]{display:none}
+.lsr-desc .ls-hist-table{width:100%;border-collapse:collapse;font-size:12px}
+.lsr-desc .ls-hist-table th,.lsr-desc .ls-hist-table td{border:1px solid #e2e4e8;padding:5px 7px;text-align:left;vertical-align:top;line-height:1.55}
+.lsr-desc .ls-hist-table th{background:#f6f7f9;color:#4b5563}
+.lsr-desc .ls-hist-table td:first-child,.lsr-desc .ls-hist-table td:nth-child(2){white-space:nowrap}
+.lsr-desc .ls-case-table{width:100%;border-collapse:collapse;font-size:12px}
+.lsr-desc .ls-case-table th,.lsr-desc .ls-case-table td{border:1px solid #e2e4e8;padding:5px 7px;text-align:left;vertical-align:top}
+.lsr-desc .ls-case-table th{background:#f6f7f9;color:#4b5563}
+/* 흐름 B(.desc.md → 클래스 없는 문단·목록·표): 화면 정보·정책·케이스·히스토리(.lsr-part)와 요소 설명 본문(.lsr-item .body).
+   흐름 A 디스크립션은 클래스가 있는 요소(.ls-policy·.ls-info-table·.ls-hist-table…)라 :not([class])로 건드리지 않는다 */
+.lsr-desc .lsr-part,.lsr-item .body{color:#3a4048;font-size:12.5px;line-height:1.65}
+.lsr-desc .lsr-part p:not([class]),.lsr-item .body p:not([class]){margin:0 0 6px}
+.lsr-desc .lsr-part p:not([class]):last-child,.lsr-item .body p:not([class]):last-child{margin-bottom:0}
+.lsr-desc .lsr-part ul:not([class]),.lsr-desc .lsr-part ol:not([class]),.lsr-item .body ul:not([class]),.lsr-item .body ol:not([class]){margin:0 0 6px;padding-left:18px}
+.lsr-desc .lsr-part ul:not([class]):last-child,.lsr-desc .lsr-part ol:not([class]):last-child,.lsr-item .body ul:not([class]):last-child,.lsr-item .body ol:not([class]):last-child{margin-bottom:0}
+.lsr-desc .lsr-part li ul,.lsr-desc .lsr-part li ol,.lsr-item .body li ul,.lsr-item .body li ol{margin:2px 0 0}
+.lsr-desc .lsr-part table:not([class]),.lsr-item .body table:not([class]){width:100%;border-collapse:collapse;font-size:12px;margin:0 0 6px}
+.lsr-desc .lsr-part table:not([class]) th,.lsr-desc .lsr-part table:not([class]) td,.lsr-item .body table:not([class]) th,.lsr-item .body table:not([class]) td{border:1px solid #e2e4e8;padding:5px 7px;text-align:left;vertical-align:top;line-height:1.55}
+.lsr-desc .lsr-part table:not([class]) th,.lsr-item .body table:not([class]) th{background:#f6f7f9;color:#4b5563}
+.lsr-desc .lsr-part[data-part="history"] table:not([class]) td:nth-child(-n+2){white-space:nowrap}
+.lsr-desc .lsr-info-b{margin-bottom:8px}
+.lsr-desc .lsr-part code,.lsr-item .body code{font-size:11.5px;background:#f3f4f6;border-radius:4px;padding:0 4px}
+.lsr-desc [data-goto],.lsr-desc [data-open-overlay]{color:#2563eb;cursor:pointer;text-decoration:underline}
+
+/* 기본 모드: 선택한 페이지만 전체 화면 */
+body.lsr-mode-basic .lsr-nav,body.lsr-mode-basic .lsr-desc,body.lsr-mode-basic .lsr-badges,body.lsr-mode-basic .lsr-spec-only-ctl,
+body.lsr-mode-basic .lsr-screen-head,body.lsr-mode-basic .lsr-chrome-top,body.lsr-mode-basic .lsr-chrome-bottom{display:none}
+body.lsr-mode-basic .lsr-stage{padding:0}
+body.lsr-mode-basic:not(.lsr-mobile) .lsr-window{border:0;border-radius:0;box-shadow:none}
+body.lsr-mode-basic.lsr-mobile .lsr-stage{padding:16px 0}
+
+.lsr-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1000;background:#1f2328;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.lsr-toast[hidden]{display:none}
+.lsr-dialog{position:fixed;inset:0;z-index:1100;display:flex;align-items:center;justify-content:center;background:rgba(15,23,42,.45)}
+.lsr-dialog[hidden]{display:none}
+.lsr-dialog-box{background:#fff;color:#1f2328;border-radius:12px;padding:20px 22px;max-width:420px;box-shadow:0 16px 48px rgba(0,0,0,.3);font-size:14px;line-height:1.5}
+.lsr-dialog-msg{margin:0 0 16px}
+.lsr-dialog-btns{display:flex;gap:8px;justify-content:flex-end}
+.lsr-dialog-btns button{border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+.lsr-dialog-btns button[data-act="cancel"]{background:#2563eb;border-color:#2563eb;color:#fff}
+mark.lsr-hit{background:#fff3bf;padding:0;border-radius:2px}
+
+/* 디스크립션 접기(2026-10-29): 화면목록 접기와 같은 틀 — 넓은 화면에서만. 좁은 창(≤1100px)에서는 버튼을 숨기고 접힘 클래스는 영향이 없다 */
+@media (min-width:1101px){
+  body.lsr-desc-collapsed .lsr-desc{width:0;padding:18px 0;margin-left:0;margin-right:0;opacity:0;overflow:hidden;border-width:0}
+}
+
+/* 좁은 창(플랫폼 안 iframe 등): 화면목록·디스크립션 폭과 여백을 줄여 페이지 영역을 확보한다 */
+@media (max-width:1100px){
+  :root{--lsr-nav:210px;--lsr-desc:300px}
+  .lsr-stage{padding:8px}
+  .lsr-desc{margin:8px 8px 8px 0;padding:14px}
+  .lsr-desc-btn{display:none}
+  .lsr-screen-head{margin-bottom:6px}
+}
+
+/* 인쇄: 헤더 컨트롤·화면목록·크롬·배지를 빼고 지금 화면(머리 + 페이지 + 디스크립션)을 싣는다.
+   페이지 iframe 높이는 인쇄 직전에 뷰어가 내용 높이로 맞춘다. */
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff}
+  .lsr-header{position:static;border:0}
+  .lsr-meta,.lsr-nav-btn,.lsr-desc-btn,.lsr-nav,.lsr-chrome-top,.lsr-chrome-bottom,.lsr-badges,.lsr-mismatch,.lsr-toast,.lsr-dialog{display:none !important}
+  .lsr-item.sel,.lsr-item.hl{background:none !important;border-color:transparent !important;box-shadow:none !important}
+  .lsr-body{position:static;display:block}
+  .lsr-stage{overflow:visible;padding:0;display:block}
+  .lsr-window{border:1px solid #e2e4e8;border-radius:0;box-shadow:none;width:auto !important;height:auto !important;overflow:visible;display:block}
+  .lsr-frame-wrap{display:block}
+  .lsr-frame{position:static}
+  .lsr-frame.on{display:block}
+  .lsr-desc{width:auto;margin:12px 0 0;border:0;box-shadow:none;padding:0;overflow:visible}
+}

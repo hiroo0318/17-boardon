@@ -1,0 +1,9 @@
+{
+  "name": "sync-subst",
+  "version": "1.0.0",
+  "private": true,
+  "description": "동기화 스킬의 식별자 치환 보조 도구 — 자리 유일성·백업·해시 확인 복원·네 칸 판정 (계약 §4B-5 \"치환 — 실패 시 복구 가능한 치환\"). 바인딩 로그를 쓰지 않는다",
+  "bin": { "sync-subst": "bin/sync-subst.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

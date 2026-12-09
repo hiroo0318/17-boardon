@@ -1,0 +1,9 @@
+{
+  "name": "pub-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "퍼블리싱섹션 채널 폴더 검증기 — 구조·map.yml·금지 흔적·경로 검사와 binding verify --room 3 호출(계약 §4-4·§4-5·§4-8). 의존성은 ../pub-common이 소유한다",
+  "bin": { "pub-verify": "bin/pub-verify.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

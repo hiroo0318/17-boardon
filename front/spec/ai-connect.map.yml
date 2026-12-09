@@ -1,0 +1,11 @@
+screenId: "SW-WB-11-00"
+page: "ai-connect.html"
+markers:
+  1: "#keyReissue"
+  2: "#keyShow"
+  3: "#howTo"
+  4: "#toolList"
+  5: "#uploadLog"
+  6: "#keyRevoke"
+  7: "#aiTabs"
+  8: "#usePolicy"

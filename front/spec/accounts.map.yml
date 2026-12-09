@@ -1,0 +1,19 @@
+screenId: "SW-WB-10-00"
+page: "accounts.html"
+markers:
+  1: "#orgTree"
+  2: "#accountList"
+  3: "#roleCol"
+  4: "#addAccount"
+  5: "#closeTime"
+  6: "#accNameField"
+  7: "#accOrgField"
+  8: "#accRoleField"
+  9: "#accActions"
+overlays:
+  SW-WB-10-00--account-edit:
+    selector: "#accPanel"
+    open:
+      - click "#addAccount"
+    close:
+      - click "#accCancel"

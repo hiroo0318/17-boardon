@@ -1,0 +1,85 @@
+{
+  "openedAt": "2026-12-08T08:09:55.831Z",
+  "base": "기준선",
+  "screens": [
+    "SW-WB-02-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:d38a8ae75e5ff42c5b96359146803c8647c544e0a918132555dff73f766ea4d1",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:71327ef3a98c8acd019cffa3113f976d9249fbd01db68ce38d9453b2e13cbbf9",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-05-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:30fe8f261e004070c075063a07d584bfece2468b435ea3badb83fe7a8f242c2d",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-05-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:f31d6179d9280f782c9c5afd9634e83311812230ba0a4b9ba5ce124eb41a4f55",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-06-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:3ca666cb2b2c84fc807eec30c93904ff38247fbc8082049c9521f5eb85db3e2d",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-06-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:82f7ec20fe93bd847862ce9b455cc3ee8eac881e6815c2e4d4829d4068558095",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-07-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:1018b9099a0c309bd5a57fc6d8829bc90875be74b2475871c3e8e05dae5fc937",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-07-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:666c0f29e42979924345f2262bf153c2e976d3747ba321518b2c32606b32ede8",
+      "isNew": false
+    },
+    {
+      "key": "2|channel-assets|*",
+      "item": "2",
+      "component": "channel-assets",
+      "screen": null,
+      "base": "sha256:1db32df88d4ed8c6fda365eee1e6e215fa9c081ecc889ed605a9bbc05aa180cb",
+      "isNew": false
+    }
+  ],
+  "results": []
+}

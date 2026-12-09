@@ -1,0 +1,134 @@
+{
+  "openedAt": "2026-11-25T02:46:29.490Z",
+  "base": "기준선",
+  "screens": [
+    "SW-WB-12-00",
+    "SW-WB-11-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-12-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:706dc9ba29d45bb20e261be1a599fb8790cf65e15266da21ef3be64869751ed6",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-12-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:a2132ad2a07b92f2a0cd2585aaacb646adf094a256d989b87734d000169ef98d",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-11-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:e99117fa132469e0f30858d5a52592a7c47d348b0aecd906d03b34590760f022",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-11-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:d19c42d989e8e42c9ff868404b1822c2a858a37b6425fea0ecaffa178473df29",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:3b324d6b0da16f2b4543e1d25dbe2434e2772514c8b1a3d2cba86bd6dec861ab",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:a5fba815e446bfced6388f5acdbb4f4949ce98ba1b5207297882c1b5eeaa0cb8",
+      "isNew": false
+    },
+    {
+      "key": "2|channel-assets|*",
+      "item": "2",
+      "component": "channel-assets",
+      "screen": null,
+      "base": "sha256:887564986ecf70408a18a6fbb84faeba6e9e054d29a62736e2e8be741bb8e977",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-04-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:434c4a65afdd50ace84b446cf13136b5e4e446693014acf4b5d45ad0b728d84c",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-05-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-05-00",
+      "base": "sha256:471c243aa44c635cbd0a447d221774f377ed5a87780e3453c1ce9b899e316f49",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-06-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-06-00",
+      "base": "sha256:b73007ab6ecbf9a85625b4122c81c1f765871551b75dc8caab52085fb5d885d7",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-07-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-07-00",
+      "base": "sha256:f43e3cdd568e02f7add9d2ac47351c3040c09c4130da9b7a1ff47143b0293aee",
+      "isNew": false
+    }
+  ],
+  "results": [
+    {
+      "id": "result:1",
+      "text": "12번이 사이트에서 요청하는 '업무 가져오기'(내 PC 연결 프로그램 + 공식 CLI, 후보 확인 후 선택 저장, 실패 상태 구분)로 바뀌고, 11번에 가 경로(AI 앱 직접 올리기)와의 차이·계정별 사용 범위가, 02번에 진입 버튼이 보인다 — 모두 검토안 표시",
+      "screens": [
+        "SW-WB-12-00",
+        "SW-WB-11-00",
+        "SW-WB-02-00"
+      ],
+      "channel": "front",
+      "sections": [
+        2
+      ],
+      "obligation": "ob-010"
+    },
+    {
+      "id": "result:2",
+      "text": "위클리 AI 요약을 요청자 계정으로 실행하는 검토안과 기존 '정리 시점 1회 생성'과의 충돌, 본부·전사 처리 계정이 미정으로 드러난다",
+      "screens": [
+        "SW-WB-04-00",
+        "SW-WB-05-00",
+        "SW-WB-06-00",
+        "SW-WB-07-00"
+      ],
+      "channel": "front",
+      "sections": [
+        2
+      ],
+      "obligation": "ob-011"
+    }
+  ]
+}

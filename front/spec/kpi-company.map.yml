@@ -1,0 +1,29 @@
+screenId: "SW-WB-15-00"
+page: "kpi-company.html"
+markers:
+  1: "#yearPick"
+  2: "#levelTabs"
+  3: "#taskList"
+  4: "#taskSub"
+  5: "#mapTable"
+  6: "#teamExpand"
+  7: "#mapUnlinked"
+  8: "#addTask"
+  9: "#virtualTag"
+  10: "#mapChange"
+  11: "#kNameField"
+  12: "#kWttField"
+  13: "#kApField"
+  14: "#kpiActions"
+  15: "#taskTarget"
+  16: "#taskAp"
+  17: "#taskType"
+  18: "#weightRule"
+  19: "#kTypeField"
+overlays:
+  SW-WB-15-00--kpi-edit:
+    selector: "#kpiPanel"
+    open:
+      - click "#addTask"
+    close:
+      - click "#kpiCancel"

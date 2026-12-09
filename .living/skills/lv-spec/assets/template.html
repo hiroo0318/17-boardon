@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ================================================================
+  기획섹션 기획서 템플릿 (Living Plan 계약 §4A)
+  - 이 파일을 복사한 뒤 {{...}} 자리와 샘플 화면 2개(+상태 2개, 오버레이 1개)를
+    실제 프로젝트 내용으로 교체한다. 샘플은 반드시 삭제/교체할 것.
+  - 이 문서는 그 자체로 리뷰 문서다. 모드 토글·캡슐화·추출 기능은 없다(§4A-1).
+  - 문서 구성: 목업 스타일(<style>, 프로젝트 소유) · 뷰어 구간(경계 주석 ls:viewer-begin {버전} ~
+    ls:viewer-end 사이의 뷰어 스타일·스크립트 — 고치지 않는다) · 헤더 · 화면목록 ·
+    화면(main#ls-screens 안 article) · 디스크립션(aside.ls-desc 안 패널).
+    화면 머리(ID·이름·경로)·창 틀(PC 위쪽 바 / 모바일 하단 바: 뒤로가기·경로)·화면 수는
+    뷰어가 실행 시 만든다 — 목업(article) 안에 넣지 않는다(§4A-5).
+  - 페이지 DOM (§4A-2): 페이지 래퍼 article[data-screen-id] 안에
+      · 기본 섹션 section — 속성 없음
+      · 상태 섹션 section[data-state] — 상태마다 하나, 기본을 복제해 변형
+      · 오버레이 영역 div.ls-overlays — 오버레이는 페이지당 한 번만 여기에
+    화면 ID는 래퍼에만 붙이고 섹션에는 붙이지 않는다. 아래 샘플 화면 참고.
+    경로(data-spec-path)는 화면 머리와 창 틀의 주소 자리에 그대로 보인다.
+  - 식별자: 화면 AA-BB-11-00(마지막 00은 예약) · 오버레이 {pageId}--{feature} ·
+    상태 {pageId}:{state}는 딥링크 표기 전용(DOM·레지스트리에 없음).
+  - 규칙 요약:
+    · 마커: data-m="번호"를 감싸는 컨테이너에. 번호 유일성은 페이지 단위이며
+      기본·상태 섹션에 함께 있는 요소는 같은 번호를 재사용한다(§4A-2).
+    · 화면·상태 이동: data-goto="{pageId}" (+ data-goto-state="{state}")
+      오버레이 열기: data-open-overlay="{overlayId}" — 한 요소에 섞어 쓰지 않는다.
+      디스크립션 안 연결 링크(연결 화면·기준 화면)도 같은 속성을 쓴다(§4A-3).
+    · default는 디스크립션 필터 전용 예약어다. data-state="default" 섹션을 만들지 않고,
+      기본 상태로 가는 트리거는 data-goto-state를 생략한다(§4A-5).
+    · 없는 상태를 요청하면 이동하지 않고 오류를 알린다(조용한 기본 섹션 폴백 금지).
+    · 마커 배지·하이라이트·rect는 활성 섹션 + 열린 오버레이 안에서만,
+      오버레이 조회는 페이지 래퍼 안에서 한다(§4A-5 스코핑).
+    · 오버레이 닫기는 data-close-overlay="{overlayId}" — 인라인 onclick 금지(§4A-2).
+    · 모바일 미리보기는 기본 393×852(iPhone 15 Pro). 프로젝트별 조정은 head에
+      <meta name="ls-mobile-viewport" content="360x800"> 한 줄로 한다(§4A-5).
+      모바일에서 article 기준 절대 위치 오버레이(.ov)는 폰 화면 영역 전체를 덮는다.
+    · 디스크립션 화면 정보(§4A-3): 화면 ID·경로·그룹·핵심 기능 + 선택 접근 권한·연결 화면·
+      상태 정보(<tbody class="ls-state-info" data-for-state="{state}"> — 기준 화면 링크·발생 조건·
+      해제 조건, 그 상태를 고르면 보인다)·"표현 영역". 히스토리는 표(일자·버전·내용·작성자).
+    · 버전 라벨: {{VERSION}}은 헤더 표시 태그·<meta name="living-spec-version">·히스토리 표. 세 자리 N.N.N(예 1.0.0).
+  - 뷰어 구간 버전 1.5.6(경계 주석 ls:viewer-begin 1.5.6): 넓은 화면(>1100px)은 앱형 배치 — 페이지 전체 세로 스크롤 없이
+    화면목록·무대(화면 영역)·디스크립션이 각자 스크롤한다(리뷰 문서 뷰어와 같음). 좁은 화면·인쇄는 문서 흐름 그대로.
+    1.5.6: 마커 배지를 누르면 디스크립션도 그 항목으로 스크롤한다(퍼블 리뷰 뷰어와 같음) · 항목 제목 줄의 상태·오버레이 칩(.ls-tagline)을 보이지 않는다.
+    1.5.5: 디스크립션 폭 400 → 360 · 디스크립션 접기 토글(헤더 묶음 끝, 기억하지 않음, 접힌 동안 마커를 고르면 펼침) ·
+    넓은 화면의 무대는 가로 스크롤하지 않고 목업은 무대 폭에 묶인다(열이 많은 표는 유틸 클래스 ls-scroll-x 래퍼 안에서 표만 스크롤).
+    1.5.2: 플랫폼 연동 `ls:location`이 리뷰 화면 어댑터와 같은 필드를 낸다 — 마커 rect는 {x,y,width,height}, 화면 내용 영역 content {rect,scroll,size} 추가(③-1).
+    1.5.0: 마커 배지를 눌러도 항목과 함께 선택된다(다시 누르면 해제, F-22 양방향) ·
+    리뷰 문서 뷰어와 마커 색·화면목록 접기 아이콘 규칙이 같다(일반 주황 → 마우스 올림 반투명+테두리 → 선택 붉은색).
+    1.4.0: 화면목록 상태·오버레이를 표시명(data-state-label·data-overlay-label) 앞에,
+    ID는 보조로 보인다(F-12) · 디스크립션 항목을 누르면 항목과 배지가 함께 강조된다(F-22) · 화면목록 열기·닫기·폭 전환 도중에도
+    배지가 따라간다(F-19) · 히스토리 표는 보일 때만 최신순(버전 내림차순 → 일자 내림차순, 읽을 수 없는 행은 맨 아래)으로 정렬한다 —
+    파일의 행 순서는 그대로다(H-01). 1.3.0: 디자인 이후 표시, 1.2.0: 팝업 열림 감지·닫기·배지 가림.
+================================================================ -->
+<title>{{PROJECT_NAME}} 화면기획서</title>
+<meta name="living-spec-version" content="{{VERSION}}">
+<style>
+/* ── 목업(와이어프레임) 공통 — 프로젝트 소유. 뷰어 스타일은 아래 뷰어 구간에 있다 ── */
+.app-shell{max-width:960px;margin:0 auto;padding:40px 20px}
+.login-view{max-width:360px;margin:48px auto}
+.login-view h1{font-size:20px;text-align:center;margin:0 0 24px}
+.field{margin-bottom:12px}
+.field input{width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
+.field input.err{border-color:#dc2626}
+.err-msg{color:#dc2626;font-size:12px;margin:2px 0 12px}
+.btn-primary{width:100%;padding:12px;background:#4b5563;color:#fff;border:0;border-radius:8px;font-weight:600;font-size:14px}
+.btn-primary[disabled]{background:#9ca3af}
+.sub-link{display:block;text-align:center;margin-top:14px;font-size:12.5px;color:#4b5563}
+.search-row{margin-bottom:12px}
+.search-row input{padding:8px 12px;border:1px solid #d1d5db;border-radius:8px;width:240px}
+.members-view table{width:100%;border-collapse:collapse;font-size:13px}
+.members-view th,.members-view td{border:1px solid #e2e4e8;padding:8px;text-align:left}
+.members-view th{background:#f6f7f9}
+/* 오버레이(모달) 공통 */
+.ls-overlays{position:static}
+.ov{position:absolute;inset:0;z-index:200;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center}
+.ov[hidden]{display:none}
+.ov-panel{background:#fff;border-radius:12px;padding:24px;min-width:280px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+.ov-actions{display:flex;gap:8px;margin-top:16px;justify-content:flex-end}
+.ov-actions button{padding:8px 16px;border-radius:8px;border:1px solid #d1d5db;background:#fff}
+.ov-actions .btn-danger{background:#4b5563;color:#fff;border-color:#4b5563}
+</style>
+<!-- ls:viewer-begin 1.5.6 -->
+<style>
+/* ================================================================
+   기획서 뷰어 스타일 (§4A-5) — 이 구간은 뷰어 소유다. 목업 스타일은 위의 별도 <style>에 둔다.
+   화면(article)·디스크립션 패널과 섞지 않는다(뷰어 구간 경계 — 나중에 뷰어만 바꿀 수 있게).
+   ================================================================ */
+:root{
+  --ls-mobile-w:393px;--ls-mobile-h:852px; /* 기본 iPhone 15 Pro, <meta name="ls-mobile-viewport">로 조정 */
+  --ls-head-h:54px;--ls-nav-w:248px;--ls-desc-w:360px;--ls-gap:16px;
+  --ls-bg:#eef0f3;--ls-paper:#fff;--ls-line:#e2e4e8;--ls-ink:#1f2328;--ls-sub:#6b7280;--ls-accent:#2563eb;--ls-accent-soft:#eff6ff;
+  --ls-mk:#f59e0b;--ls-mk-hl:rgba(245,158,11,.18)
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:'Pretendard','Noto Sans KR','Malgun Gothic',-apple-system,sans-serif;color:var(--ls-ink);padding-top:var(--ls-head-h);background:var(--ls-bg)}
+button{font-family:inherit;cursor:pointer}
+
+/* ── 문서 헤더 ── */
+.ls-doc-header{position:fixed;top:0;left:0;right:0;height:var(--ls-head-h);z-index:600;display:flex;align-items:center;gap:16px;padding:0 20px;background:var(--ls-paper);border-bottom:1px solid var(--ls-line)}
+.ls-title{font-size:17px;margin:0;white-space:nowrap}
+.ls-title small{font-weight:500;color:var(--ls-sub);margin-left:6px;font-size:13px}
+.ls-meta{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--ls-sub);font-size:12.5px}
+.ls-tag{background:var(--ls-accent-soft);color:var(--ls-accent);padding:2px 8px;border-radius:99px;font-weight:600}
+.ls-mk-toggle{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ls-device-switch{display:flex;border:1px solid var(--ls-line);border-radius:8px;overflow:hidden}
+.ls-device-btn{padding:5px 12px;border:0;background:#fff;color:var(--ls-sub);font-size:12.5px;font-weight:600}
+.ls-device-btn.on{background:var(--ls-accent-soft);color:var(--ls-accent)}
+.ls-nav-toggle-btn{flex:none;width:30px;height:30px;display:flex;align-items:center;justify-content:center;border:1px solid #d8dbe0;border-radius:6px;background:#fff;color:#4b5563;margin-right:2px}
+.ls-nav-toggle-btn:hover{background:#f3f4f6;color:var(--ls-ink)}
+body.ls-nav-collapsed #ls-nav-toggle,body.ls-desc-collapsed #ls-desc-toggle{background:var(--ls-accent-soft);border-color:#bfdbfe;color:var(--ls-accent)}
+.ls-scroll-x{overflow-x:auto;max-width:100%}
+.ls-srch{display:flex;align-items:center;gap:5px}
+.ls-srch input{width:150px;padding:4px 10px;border:1px solid var(--ls-line);border-radius:99px;font-size:12px}
+.ls-srch button{border:1px solid var(--ls-line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px;color:var(--ls-sub)}
+.ls-srch-info{font-size:11.5px;color:var(--ls-sub);font-family:ui-monospace,monospace;min-width:34px;text-align:center}
+mark.ls-sr-hit{background:#fff3bf;padding:0;border-radius:2px}
+mark.ls-sr-hit.cur{background:#ffb703;box-shadow:0 0 0 2px #ffb703}
+
+/* ── 화면목록: 전체·그룹별 화면 수, 하위 항목(상태·오버레이) 번호 ── */
+#ls-sidebar{position:fixed;top:var(--ls-head-h);left:0;bottom:0;width:var(--ls-nav-w);overflow:auto;background:var(--ls-paper);border-right:1px solid var(--ls-line);padding:14px 10px;z-index:500;transition:width .15s,padding .15s,opacity .1s}
+body.ls-nav-collapsed #ls-sidebar{width:0;padding:14px 0;opacity:0;overflow:hidden;border-right:0}
+#ls-sidebar .ls-nav-total{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:700;padding:2px 8px 12px;margin:0 0 4px;border-bottom:1px solid var(--ls-line)}
+#ls-sidebar .ls-nav-total-n{background:var(--ls-ink);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+#ls-sidebar .grp{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;font-weight:700;color:var(--ls-sub);margin:14px 0 4px;padding:10px 8px 0;border-top:1px solid var(--ls-line);text-transform:uppercase}
+#ls-sidebar .grp.first{border-top:0;padding-top:4px;margin-top:6px}
+#ls-sidebar .grp-count{font-size:10.5px;font-weight:700;color:var(--ls-sub);background:var(--ls-bg);padding:1px 7px;border-radius:99px;text-transform:none}
+#ls-sidebar a{display:block;padding:7px 10px;border-radius:7px;color:var(--ls-ink);text-decoration:none;font-size:13.5px;cursor:pointer}
+#ls-sidebar a:hover{background:#f3f4f6}
+#ls-sidebar a.on{background:var(--ls-accent-soft);color:var(--ls-accent);font-weight:600}
+#ls-sidebar a .sid{display:block;color:var(--ls-sub);font-size:10.5px;font-family:ui-monospace,monospace}
+#ls-sidebar a.sub-item{display:flex;gap:7px;align-items:center;margin-left:14px;font-size:12.5px;padding:5px 10px}
+#ls-sidebar a.sub-item{flex-wrap:wrap}
+#ls-sidebar a.sub-item .lbl{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+#ls-sidebar a.sub-item .sid{flex:0 0 100%;margin:-1px 0 0 75px;overflow-wrap:anywhere;color:var(--ls-sub);font-size:10.5px;font-family:ui-monospace,monospace} /* 표시명 아래 줄에 보조 ID(F-12) — 좁은 화면목록에서 표시명이 세로로 쪼개지지 않게 */
+#ls-sidebar a.sub-item .no{flex:none;width:18px;height:18px;border-radius:99px;background:var(--ls-bg);color:var(--ls-sub);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+#ls-sidebar a.sub-item.on .no{background:var(--ls-accent);color:#fff}
+#ls-sidebar a.sub-item .kind{flex:none;width:46px;white-space:nowrap;text-align:center;border-radius:99px;background:#f3f4f6;color:#4b5563;font-size:10.5px;font-weight:700;padding:2px 4px}
+#ls-sidebar a.sub-item[data-kind="state"] .kind{background:var(--ls-accent-soft);color:var(--ls-accent)}
+#ls-sidebar a.sub-item.on .kind{background:var(--ls-accent);color:#fff}
+
+/* ── 무대: 화면 머리 + 창(크롬 + 화면 영역). 크롬은 article 밖 뷰어 요소다(§4A-5 ①) ── */
+.ls-stage{margin-left:var(--ls-nav-w);margin-right:calc(var(--ls-desc-w) + var(--ls-gap) * 2);padding:14px 8px 40px 24px;transition:margin .15s}
+body.ls-nav-collapsed .ls-stage{margin-left:0}
+.ls-screen-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:2px 0 12px}
+.ls-sh-id{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--ls-accent);background:var(--ls-accent-soft);padding:2px 8px;border-radius:6px;font-weight:700}
+.ls-sh-name{margin:0;font-size:18px}
+.ls-sh-path{color:var(--ls-sub);font-size:12.5px;font-family:ui-monospace,monospace}
+.ls-sh-where{font-size:11.5px;color:var(--ls-accent);background:var(--ls-accent-soft);border-radius:99px;padding:2px 9px;font-weight:600}
+.ls-sh-where:empty{display:none}
+.ls-window{background:var(--ls-paper);border:1px solid var(--ls-line);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.ls-chrome-top{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;background:#f6f7f9;border-bottom:1px solid var(--ls-line)}
+.ls-dots{display:flex;gap:6px;flex:none}
+.ls-dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.ls-dots i:nth-child(2){background:#febc2e}
+.ls-dots i:nth-child(3){background:#28c840}
+.ls-back{flex:none;width:28px;height:26px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:transparent;color:#374151}
+.ls-back:hover:not([disabled]){background:#e5e7eb}
+.ls-back[disabled]{color:#c4c8ce;cursor:default}
+.ls-addr{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;height:26px;padding:0 12px;background:#fff;border:1px solid var(--ls-line);border-radius:7px;font-size:12px;color:#4b5563;font-family:ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ls-chrome-top .ls-addr{max-width:520px;margin:0 auto}
+.ls-chrome-bottom{display:none}
+.ls-viewport{position:relative}
+
+/* ── 목업 영역 ── */
+#ls-screens{min-height:calc(100vh - var(--ls-head-h) - 140px)}
+#ls-screens article{display:none;position:relative}
+#ls-screens article.on{display:block}
+#ls-screens article > section{display:none}
+#ls-screens article > section.on{display:block;min-height:calc(100vh - var(--ls-head-h) - 140px)}
+
+/* ── 디스크립션(흰색 박스) ── */
+.ls-desc{position:fixed;top:calc(var(--ls-head-h) + 14px);right:var(--ls-gap);bottom:var(--ls-gap);width:var(--ls-desc-w);overflow:auto;background:var(--ls-paper);border:1px solid var(--ls-line);border-radius:10px;padding:18px;z-index:500;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:width .15s,padding .15s,opacity .1s}
+.ls-desc-panel{display:none}
+.ls-desc-panel.on{display:block}
+.ls-desc-panel h3{font-size:13px;margin:20px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ls-ink)}
+.ls-desc-panel h3:first-child{margin-top:0}
+.ls-info-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.ls-info-table th{width:76px;text-align:left;color:var(--ls-sub);font-weight:600;padding:4px 6px 4px 0;vertical-align:top}
+.ls-info-table td{padding:4px 0}
+.ls-info-table tbody.ls-state-info{border-top:1px dashed var(--ls-line)}
+.ls-info-table [hidden]{display:none}
+.ls-desc-item{padding:9px 10px;border:1px solid transparent;border-radius:8px;margin-bottom:2px;cursor:pointer}
+.ls-desc-item[hidden]{display:none}
+.ls-desc-item:hover,.ls-desc-item.hl{background:var(--ls-mk-hl);border-color:var(--ls-mk)}
+.ls-desc-item.sel{background:rgba(220,38,38,.10);border-color:#dc2626;box-shadow:inset 3px 0 0 #dc2626}
+.ls-desc-item>b{display:flex;gap:7px;font-size:13px;margin-bottom:3px}
+.ls-desc-item>b .no{color:var(--ls-mk);font-weight:800}
+.ls-desc-item>b .ls-tagline{display:none} /* 1.5.6: 상태·오버레이 칩은 보이지 않는다 — 항목은 번호·제목 + 본문(상태는 data-state·data-overlay 속성으로만) */
+.ls-desc-item p{margin:0;color:#3a4048;font-size:12.5px;line-height:1.65}
+.ls-policy,.ls-history{margin:0;padding-left:18px;color:#3a4048;font-size:12.5px;line-height:1.8}
+.ls-case-table,.ls-hist-table{width:100%;border-collapse:collapse;font-size:12px}
+.ls-case-table th,.ls-case-table td,.ls-hist-table th,.ls-hist-table td{border:1px solid var(--ls-line);padding:5px 7px;text-align:left;vertical-align:top;line-height:1.55}
+.ls-case-table th,.ls-hist-table th{background:#f6f7f9;color:#4b5563}
+.ls-hist-table td:first-child,.ls-hist-table td:nth-child(2){white-space:nowrap}
+.ls-goto-link{color:var(--ls-accent);cursor:pointer;text-decoration:underline}
+
+/* ── 마커 배지 ── */
+.ls-mk-badges{position:fixed;inset:0;z-index:900;pointer-events:none}
+body:not(.ls-show-mk) .ls-mk-badges{display:none}
+.ls-mk-badge{position:fixed;width:20px;height:20px;margin-top:-8px;margin-left:-8px;border-radius:50%;background:var(--ls-mk);color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25);pointer-events:auto;cursor:pointer}
+.ls-mk-badge.ls-mk-badge-hl{outline:2px solid var(--ls-mk);background:rgba(245,158,11,.55)}
+.ls-mk-badge.ls-mk-badge-sel{outline:3px solid rgba(220,38,38,.55);background:#dc2626;color:#fff}
+.ls-hl-el{outline:2px solid var(--ls-mk) !important;background:var(--ls-mk-hl) !important;border-radius:4px}
+
+/* ── 토스트(없는 상태 요청 등) ── */
+.ls-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1200;background:var(--ls-ink);color:#fff;font-size:13px;padding:10px 16px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.ls-toast[hidden]{display:none}
+
+/* ── 모바일 미리보기(§4A-5): 창이 폰이 된다. 폭은 항상 유지하고 높이는 창에 맞춰 줄인다.
+   스크롤은 폰 안 화면 영역(#ls-screens)에서만 일어난다 — 폰(창)이 둥근 모서리로 잘라내므로
+   스크롤바가 베젤 밖으로 나오지 않는다. 오버레이(.ov 등 article 기준 절대 위치)는 화면 영역 전체
+   (.ls-viewport)를 기준으로 덮어, 스크롤바 줄이 어두운 배경 밖에 남지 않는다. 하단에 iPhone Safari 바. ── */
+body.ls-device-mobile .ls-window{display:flex;flex-direction:column;width:var(--ls-mobile-w);max-width:100%;height:min(var(--ls-mobile-h),calc(100vh - var(--ls-head-h) - 100px));margin:12px auto 0;border:0;border-radius:44px;box-shadow:0 0 0 11px #1f2328,0 22px 44px rgba(0,0,0,.28)}
+body.ls-device-mobile .ls-chrome-top{display:none}
+body.ls-device-mobile .ls-viewport{flex:1;min-height:0;display:flex;flex-direction:column}
+body.ls-device-mobile #ls-screens{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+body.ls-device-mobile #ls-screens article.on{position:static}
+body.ls-device-mobile #ls-screens article.on > section.on{min-height:0}
+body.ls-device-mobile .ls-chrome-bottom{flex:none;display:flex;align-items:center;gap:8px;height:58px;padding:6px 14px 14px;background:#f7f7f8;border-top:1px solid var(--ls-line)}
+body.ls-device-mobile .ls-chrome-bottom .ls-back{width:32px;height:32px;color:var(--ls-accent)}
+body.ls-device-mobile .ls-chrome-bottom .ls-back[disabled]{color:#c4c8ce}
+body.ls-device-mobile .ls-chrome-bottom .ls-addr{height:34px;border-radius:12px;background:#e9e9ec;border:0;font-family:inherit;font-size:13px;color:var(--ls-ink)}
+
+/* ── 앱형 배치(넓은 화면): 페이지 전체는 스크롤하지 않고 화면목록·무대·디스크립션이 각자 스크롤한다.
+   무대는 화면 머리·알림 줄 아래를 창(.ls-window)이 채우고, 화면이 길면 화면 영역(#ls-screens) 안에서만 스크롤한다
+   (리뷰 문서 뷰어와 같은 배치). 좁은 화면(≤1100px)과 인쇄는 아래 규칙대로 일반 문서 흐름을 쓴다. ── */
+@media screen and (min-width:1101px){
+  body{padding-top:0;overflow:hidden;height:100vh}
+  .ls-stage{position:fixed;top:var(--ls-head-h);bottom:0;left:var(--ls-nav-w);right:calc(var(--ls-desc-w) + var(--ls-gap) * 2);margin:0;padding:14px 8px 14px 24px;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;transition:left .15s,right .15s}
+  body.ls-nav-collapsed .ls-stage{left:0;margin-left:0}
+  body.ls-desc-collapsed .ls-stage{right:var(--ls-gap)}
+  body.ls-desc-collapsed .ls-desc{width:0;padding:18px 0;opacity:0;overflow:hidden;border-width:0}
+  .ls-window,.ls-viewport,#ls-screens{min-width:0;max-width:100%}
+  .ls-stage > *{flex:none}
+  .ls-stage > .ls-window{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+  .ls-window .ls-viewport{flex:1;min-height:0;display:flex;flex-direction:column}
+  #ls-screens{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+  #ls-screens article.on{position:static}
+  #ls-screens article > section.on{min-height:0}
+  body.ls-device-mobile .ls-stage > .ls-window{flex:0 1 auto}
+}
+
+@media (max-width:1100px){
+  .ls-stage{margin-left:0;margin-right:0;padding:14px 16px}
+  #ls-sidebar,.ls-desc{position:static;width:auto;height:auto;bottom:auto}
+  .ls-desc{margin:0 16px 16px}
+  #ls-desc-toggle{display:none}
+}
+
+/* ── 인쇄: 크롬·화면목록·배지·헤더 컨트롤을 빼고, 모든 화면을 화면 머리 + 섹션(상태 포함) + 디스크립션 순으로
+   한 장씩. 인쇄 직전에 뷰어가 각 디스크립션 패널을 그 화면 뒤로 옮기고 인쇄 뒤 되돌린다. ── */
+@media print{
+  body{padding-top:0;background:#fff}
+  .ls-desc-item.sel,.ls-desc-item.hl{background:none !important;border-color:transparent !important;box-shadow:none !important}
+  #ls-sidebar,.ls-meta,.ls-nav-toggle-btn,.ls-chrome-top,.ls-chrome-bottom,.ls-mk-badges,.ls-toast,.ls-screen-head,.ls-desc{display:none !important}
+  .ls-doc-header{position:static;height:auto;padding:0 0 10px;border:0}
+  .ls-stage{margin:0;padding:0}
+  .ls-window{border:0;box-shadow:none;border-radius:0;overflow:visible;width:auto;height:auto;margin:0;display:block}
+  .ls-viewport{display:block}
+  #ls-screens{min-height:0;overflow:visible}
+  #ls-screens article{display:block;break-before:page;position:relative}
+  #ls-screens article:first-of-type{break-before:auto}
+  #ls-screens article > section{display:block;min-height:0;border:1px solid var(--ls-line);border-radius:8px;margin:0 0 12px;break-inside:avoid}
+  #ls-screens article > section[data-state]::before{content:"상태: " attr(data-state-label) " (" attr(data-state) ")";display:block;font-size:12px;font-weight:700;color:var(--ls-accent);padding:6px 10px;border-bottom:1px solid var(--ls-line)}
+  #ls-screens .ls-overlays{display:none}
+  .ls-print-head{display:flex !important;align-items:baseline;gap:10px;margin:0 0 10px}
+  .ls-print-head b{font-size:16px}
+  .ls-print-head span{font-family:ui-monospace,monospace;font-size:12px;color:var(--ls-sub)}
+  #ls-screens .ls-desc-panel{display:block !important;margin:0 0 8px}
+  #ls-screens .ls-desc-panel .ls-desc-item[hidden]{display:block}
+  #ls-screens .ls-desc-panel .ls-state-info[hidden]{display:table-row-group}
+}
+.ls-print-head{display:none}
+</style>
+<!-- ls:viewer-end -->
+</head>
+<body>
+
+<header class="ls-doc-header">
+  <button id="ls-nav-toggle" class="ls-nav-toggle-btn" type="button" aria-expanded="true" aria-controls="ls-sidebar" title="화면목록 펼치기/접기">
+    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="7.5" y1="3" x2="7.5" y2="17" stroke="currentColor" stroke-width="1.4"/></svg>
+  </button>
+  <h1 class="ls-title">{{PROJECT_NAME}}<small>화면기획서</small></h1>
+  <div class="ls-meta">
+    <span class="ls-tag">{{VERSION}}</span>
+    <span>{{AUTHOR}}</span>
+    <span>{{DATE}}</span>
+    <span class="ls-srch">
+      <input id="lsSrchInput" type="search" placeholder="문서 검색">
+      <button id="lsSrchBtn">검색</button>
+      <span id="lsSrchInfo" class="ls-srch-info" hidden>0/0</span>
+      <button id="lsSrchPrev" class="ls-srch-nav" hidden title="이전">▲</button>
+      <button id="lsSrchNext" class="ls-srch-nav" hidden title="다음">▼</button>
+      <button id="lsSrchClear" class="ls-srch-nav" hidden title="지우기">✕</button>
+    </span>
+    <label class="ls-mk-toggle"><input type="checkbox" id="lsMkToggle" checked> 마커 표시</label>
+    <div class="ls-device-switch" role="group" aria-label="미리보기 화면 크기">
+      <button id="lsDevicePc" class="ls-device-btn on" data-device="pc">PC</button>
+      <button id="lsDeviceMobile" class="ls-device-btn" data-device="mobile">모바일</button>
+    </div>
+  </div>
+</header>
+
+<!-- 화면목록: 페이지 → 하위에 상태·오버레이. JS가 목업 DOM에서 생성한다 -->
+<nav id="ls-sidebar"></nav>
+
+<!-- ============================================================
+     목업 — 페이지 래퍼(article) + 상태 섹션(section) + 오버레이 영역
+     ===== 샘플 시작: 실제 프로젝트 내용으로 교체 =====
+     ============================================================ -->
+<main id="ls-screens">
+
+  <article data-screen-id="SVC-WB-01-00" data-spec-name="로그인" data-spec-group="회원" data-spec-path="/login">
+    <section>
+      <div class="app-shell">
+        <div class="login-view">
+          <h1>서비스 로그인</h1>
+          <div data-m="1" class="field"><input type="email" placeholder="이메일"></div>
+          <div data-m="2" class="field"><input type="password" placeholder="비밀번호"></div>
+          <button data-m="3" data-goto="SVC-WB-02-00" class="btn-primary">로그인</button>
+          <span data-m="5" class="sub-link" data-goto="SVC-WB-01-00" data-goto-state="error">회원가입</span>
+        </div>
+      </div>
+    </section>
+
+    <section data-state="error" data-state-label="입력 오류">
+      <div class="app-shell">
+        <div class="login-view">
+          <h1>서비스 로그인</h1>
+          <div data-m="1" class="field"><input type="email" value="user@" class="err"></div>
+          <p data-m="4" class="err-msg">이메일 형식이 올바르지 않습니다.</p>
+          <div data-m="2" class="field"><input type="password"></div>
+          <button data-m="3" class="btn-primary" disabled>로그인</button>
+        </div>
+      </div>
+    </section>
+
+    <section data-state="locked" data-state-label="계정 잠김">
+      <div class="app-shell">
+        <div class="login-view">
+          <h1>서비스 로그인</h1>
+          <div data-m="1" class="field"><input type="email" value="user@ex.com"></div>
+          <p data-m="6" class="err-msg">로그인 5회 실패로 10분간 잠겼습니다. 09:41 이후 다시 시도할 수 있습니다.</p>
+          <button data-m="3" class="btn-primary" disabled>로그인</button>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <article data-screen-id="SVC-WB-02-00" data-spec-name="회원 목록" data-spec-group="회원" data-spec-path="/members">
+    <section>
+      <div class="app-shell">
+        <div class="members-view">
+          <div data-m="1" class="search-row"><input placeholder="이름/이메일 검색"></div>
+          <table data-m="2">
+            <tr><th>이름</th><th>이메일</th><th>가입일</th><th></th></tr>
+            <tr>
+              <td>홍길동</td><td>hong@ex.com</td><td>2026-01-12</td>
+              <td><button data-m="3" data-open-overlay="SVC-WB-02-00--delete-confirm">삭제</button></td>
+            </tr>
+            <tr>
+              <td>김영희</td><td>yh.kim@ex.com</td><td>2026-02-03</td>
+              <td><button data-open-overlay="SVC-WB-02-00--delete-confirm">삭제</button></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <div class="ls-overlays">
+      <div data-overlay-id="SVC-WB-02-00--delete-confirm" data-overlay-label="삭제 확인" class="ov" hidden>
+        <div class="ov-panel">
+          <p data-m="4">정말 삭제하시겠습니까?</p>
+          <div class="ov-actions">
+            <button data-m="5" data-close-overlay="SVC-WB-02-00--delete-confirm">취소</button>
+            <button data-m="6" data-close-overlay="SVC-WB-02-00--delete-confirm" class="btn-danger">삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+</main>
+<!-- ===== 샘플 끝 ===== -->
+
+<aside class="ls-desc">
+
+  <div class="ls-desc-panel" data-for-screen="SVC-WB-01-00">
+    <h3>화면 정보</h3>
+    <table class="ls-info-table">
+      <tbody>
+        <tr><th>화면 ID</th><td>SVC-WB-01-00</td></tr>
+        <tr><th>경로</th><td>/login</td></tr>
+        <tr><th>그룹</th><td>회원</td></tr>
+        <tr><th>핵심 기능</th><td>이메일·비밀번호 로그인, 연속 실패 시 잠금</td></tr>
+        <tr><th>접근 권한</th><td>비로그인 사용자</td></tr>
+        <tr><th>연결 화면</th><td><span class="ls-goto-link" data-goto="SVC-WB-02-00">SVC-WB-02-00 회원 목록</span> (로그인 성공)</td></tr>
+        <tr><th>상태</th><td><span class="ls-goto-link" data-goto="SVC-WB-01-00">기본</span> · <span class="ls-goto-link" data-goto="SVC-WB-01-00" data-goto-state="error">입력 오류</span> · <span class="ls-goto-link" data-goto="SVC-WB-01-00" data-goto-state="locked">계정 잠김</span></td></tr>
+      </tbody>
+      <tbody class="ls-state-info" data-for-state="error">
+        <tr><th>기준 화면</th><td><span class="ls-goto-link" data-goto="SVC-WB-01-00">SVC-WB-01-00 로그인</span></td></tr>
+        <tr><th>발생 조건</th><td>이메일 형식이 맞지 않거나 자격 증명이 일치하지 않을 때</td></tr>
+        <tr><th>해제 조건</th><td>입력값을 고쳐 검증을 통과하면 기본 상태로 돌아간다</td></tr>
+      </tbody>
+      <tbody class="ls-state-info" data-for-state="locked">
+        <tr><th>기준 화면</th><td><span class="ls-goto-link" data-goto="SVC-WB-01-00">SVC-WB-01-00 로그인</span></td></tr>
+        <tr><th>발생 조건</th><td>로그인 5회 연속 실패</td></tr>
+        <tr><th>해제 조건</th><td>잠금 10분 경과 후 자동 해제</td></tr>
+      </tbody>
+    </table>
+    <h3>요소 설명</h3>
+    <div class="ls-desc-item" data-m="1"><b><span class="no">①</span>이메일 입력</b><p>이메일 형식을 실시간 검증한다. 미입력·형식 오류면 로그인 버튼을 비활성으로 둔다.</p></div>
+    <div class="ls-desc-item" data-m="2" data-state="default error"><b><span class="no">②</span>비밀번호 입력</b><p>8자 이상. 입력값은 마스킹한다. 계정 잠김 상태에서는 입력 자체를 막기 위해 노출하지 않는다.</p></div>
+    <div class="ls-desc-item" data-m="3"><b><span class="no">③</span>로그인 버튼</b><p>성공 시 회원 목록(SVC-WB-02-00)으로 이동한다. 검증 실패 항목이 하나라도 있으면 비활성.</p></div>
+    <div class="ls-desc-item" data-m="4" data-state="error"><b><span class="no">④</span>오류 문구</b><p>검증에 실패한 입력 필드 바로 아래에 인라인으로 노출한다. 입력값이 조건을 충족하면 즉시 사라진다.</p></div>
+    <div class="ls-desc-item" data-m="5" data-state="default"><b><span class="no">⑤</span>회원가입 링크</b><p>기본 상태에만 노출한다. 오류·잠김 상태에서는 입력 정정에 집중하도록 감춘다.</p></div>
+    <div class="ls-desc-item" data-m="6" data-state="locked"><b><span class="no">⑥</span>잠김 안내</b><p>잠금 해제 예정 시각을 분 단위로 안내한다. 해제 시각이 지나면 기본 상태로 되돌린다.</p></div>
+    <h3>정책</h3>
+    <ul class="ls-policy">
+      <li>5회 연속 실패 시 10분간 로그인을 제한한다. (REQ-001)</li>
+      <li>세션 유효시간 24시간, 만료 시 본 화면으로 리다이렉트한다. (REQ-002)</li>
+      <li>오류 문구는 어떤 필드가 틀렸는지만 알리고 계정 존재 여부는 구분하지 않는다. (기획 판단)</li>
+    </ul>
+    <h3>인터랙션/케이스</h3>
+    <table class="ls-case-table">
+      <tr><th>케이스</th><th>조건</th><th>처리</th></tr>
+      <tr><td>형식 오류</td><td>이메일 형식 불일치</td><td>입력 오류 상태로 전환, 로그인 버튼 비활성</td></tr>
+      <tr><td>인증 실패</td><td>자격 증명 불일치</td><td>입력 오류 상태 유지, 실패 횟수 1 증가</td></tr>
+      <tr><td>잠금</td><td>실패 5회 도달</td><td>계정 잠김 상태로 전환, 10분간 입력 차단·해제 시각 안내</td></tr>
+    </table>
+    <h3>히스토리</h3>
+    <table class="ls-hist-table">
+      <thead><tr><th>일자</th><th>버전</th><th>내용</th><th>작성자</th></tr></thead>
+      <tbody><tr><td>{{DATE}}</td><td>{{VERSION}}</td><td>최초 작성.</td><td>{{AUTHOR}}</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="ls-desc-panel" data-for-screen="SVC-WB-02-00">
+    <h3>화면 정보</h3>
+    <table class="ls-info-table">
+      <tbody>
+        <tr><th>화면 ID</th><td>SVC-WB-02-00</td></tr>
+        <tr><th>경로</th><td>/members</td></tr>
+        <tr><th>그룹</th><td>회원</td></tr>
+        <tr><th>핵심 기능</th><td>회원 검색·목록 조회, 회원 삭제</td></tr>
+        <tr><th>접근 권한</th><td>관리자</td></tr>
+        <tr><th>연결 화면</th><td><span class="ls-goto-link" data-goto="SVC-WB-01-00">SVC-WB-01-00 로그인</span> (세션 만료 시)</td></tr>
+        <tr><th>오버레이</th><td>SVC-WB-02-00--delete-confirm 삭제 확인 (마커 ③으로 진입)</td></tr>
+      </tbody>
+    </table>
+    <h3>요소 설명</h3>
+    <div class="ls-desc-item" data-m="1"><b><span class="no">①</span>검색 입력</b><p>이름·이메일 부분 일치 검색. 500ms 디바운스 후 조회한다.</p></div>
+    <div class="ls-desc-item" data-m="2"><b><span class="no">②</span>회원 테이블</b><p>페이지당 20건, 가입일 내림차순이 기본 정렬이다.</p></div>
+    <div class="ls-desc-item" data-m="3"><b><span class="no">③</span>삭제 버튼</b><p>클릭 시 삭제 확인 오버레이를 연다. 실제 삭제는 오버레이에서 확정한다.</p></div>
+    <div class="ls-desc-item" data-m="4" data-overlay="SVC-WB-02-00--delete-confirm"><b><span class="no">④</span>확인 문구</b><p>삭제 대상 회원명은 노출하지 않는 단순 확인형 문구다.</p></div>
+    <div class="ls-desc-item" data-m="5" data-overlay="SVC-WB-02-00--delete-confirm"><b><span class="no">⑤</span>취소</b><p>오버레이만 닫고 목록은 변경하지 않는다.</p></div>
+    <div class="ls-desc-item" data-m="6" data-overlay="SVC-WB-02-00--delete-confirm"><b><span class="no">⑥</span>삭제 확정</b><p>삭제 API 호출 후 목록에서 제거한다(목업에서는 오버레이만 닫는다).</p></div>
+    <h3>정책</h3>
+    <ul class="ls-policy">
+      <li>탈퇴 회원은 목록에서 제외하고 별도 필터로만 조회한다. (REQ-011)</li>
+      <li>삭제는 관리자 권한에서만 노출한다. (REQ-012)</li>
+    </ul>
+    <h3>인터랙션/케이스</h3>
+    <table class="ls-case-table">
+      <tr><th>케이스</th><th>조건</th><th>처리</th></tr>
+      <tr><td>검색 결과 없음</td><td>일치 회원 0건</td><td>테이블 자리에 빈 상태 안내를 표시</td></tr>
+      <tr><td>삭제 실패</td><td>API 오류</td><td>오버레이 유지, 실패 사유 노출</td></tr>
+    </table>
+    <h3>히스토리</h3>
+    <table class="ls-hist-table">
+      <thead><tr><th>일자</th><th>버전</th><th>내용</th><th>작성자</th></tr></thead>
+      <tbody><tr><td>{{DATE}}</td><td>{{VERSION}}</td><td>최초 작성.</td><td>{{AUTHOR}}</td></tr></tbody>
+    </table>
+  </div>
+
+</aside>
+
+<!-- 마커 배지 레이어: 목업 DOM에 배지를 삽입하지 않고 좌표만 따라 그린다 -->
+<div id="ls-mk-badges" class="ls-mk-badges"></div>
+<div id="ls-toast" class="ls-toast" hidden></div>
+
+<!-- ls:viewer-begin 1.5.6 -->
+<script>
+(function(){
+  'use strict';
+
+  var screensRoot=document.getElementById('ls-screens');
+  var articles=[].slice.call(screensRoot.querySelectorAll('article[data-screen-id]'));
+  var panels=[].slice.call(document.querySelectorAll('.ls-desc-panel'));
+  var descRoot=document.querySelector('.ls-desc');
+  var sidebar=document.getElementById('ls-sidebar');
+  var badgeLayer=document.getElementById('ls-mk-badges');
+  var toastEl=document.getElementById('ls-toast');
+
+  var current={screenId:null,state:null};
+  var hoveredMarker=null;
+  var hashLock=false;
+  /* 뒤로가기 기록(§4A-5 ③): 뷰어 내부 목록 — 브라우저 기록에 쌓지 않는다(해시는 교체만) */
+  var backStack=[];
+
+  /* ── DOM 조회 헬퍼 (§4A-5 스코핑: 마커는 활성 섹션 + 열린 오버레이, 오버레이는 페이지 래퍼) ── */
+  function articleOf(id){
+    for(var i=0;i<articles.length;i++){if(articles[i].dataset.screenId===id)return articles[i];}
+    return null;
+  }
+  function sectionsOf(a){
+    return [].slice.call(a.children).filter(function(el){return el.tagName==='SECTION';});
+  }
+  function baseSectionOf(a){
+    return sectionsOf(a).filter(function(s){return !s.hasAttribute('data-state');})[0]||null;
+  }
+  function stateSectionOf(a,st){
+    return sectionsOf(a).filter(function(s){return s.getAttribute('data-state')===st;})[0]||null;
+  }
+  function activeSectionOf(a){
+    return sectionsOf(a).filter(function(s){return s.classList.contains('on');})[0]||null;
+  }
+  function overlaysOf(a){
+    return [].slice.call(a.querySelectorAll('.ls-overlays > [data-overlay-id]'));
+  }
+  function openOverlaysOf(a){
+    return overlaysOf(a).filter(function(o){return !o.hidden;});
+  }
+  function overlayOf(a,id){
+    return overlaysOf(a).filter(function(o){return o.dataset.overlayId===id;})[0]||null;
+  }
+  function activePanel(){
+    return panels.filter(function(p){return p.dataset.forScreen===current.screenId;})[0]||null;
+  }
+  function closestOf(e,sel){
+    var t=e.target;
+    return t&&t.closest?t.closest(sel):null;
+  }
+  function el(tag,cls,text){
+    var n=document.createElement(tag);
+    if(cls)n.className=cls;
+    if(text!=null)n.textContent=text;
+    return n;
+  }
+
+  /* ── 무대·창 틀(§4A-5 ①): 뷰어가 실행 시 만든다 — 화면(article)·디스크립션 HTML은 건드리지 않는다.
+     화면 머리(ID·이름·경로) + 창(PC: 맥 Safari 위쪽 바 / 모바일: iPhone Safari 하단 바) + 화면 영역(#ls-screens). ── */
+  var BACK_SVG='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><polyline points="12.5 4 6.5 10 12.5 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var stage=el('div','ls-stage');
+  var head=el('div','ls-screen-head');
+  var headId=el('span','ls-sh-id'),headName=el('h2','ls-sh-name'),headPath=el('span','ls-sh-path'),headWhere=el('span','ls-sh-where');
+  head.appendChild(headId);head.appendChild(headName);head.appendChild(headPath);head.appendChild(headWhere);
+  // 1.5.3: 디자인 이후 안내 줄은 그리지 않는다(§4-12 2026-10-21 — 퍼블 유무는 플랫폼 댓글 패널이 알린다). article의 data-spec-designed 표시는 기획 스킬의 근거로 남는다.
+  var win=el('div','ls-window');
+  var chromeTop=el('div','ls-chrome-top');
+  var dots=el('span','ls-dots');dots.innerHTML='<i></i><i></i><i></i>';
+  function backButton(){
+    var b=el('button','ls-back');
+    b.type='button';b.title='뒤로';b.setAttribute('aria-label','뒤로');b.innerHTML=BACK_SVG;
+    b.addEventListener('click',function(){goBack();});
+    return b;
+  }
+  var backTop=backButton(),backBottom=backButton();
+  var addrTop=el('span','ls-addr'),addrBottom=el('span','ls-addr');
+  chromeTop.appendChild(dots);chromeTop.appendChild(backTop);chromeTop.appendChild(addrTop);
+  var viewport=el('div','ls-viewport');
+  var chromeBottom=el('div','ls-chrome-bottom');
+  chromeBottom.appendChild(backBottom);chromeBottom.appendChild(addrBottom);
+  screensRoot.parentNode.insertBefore(stage,screensRoot);
+  stage.appendChild(head);
+  stage.appendChild(win);
+  win.appendChild(chromeTop);
+  win.appendChild(viewport);
+  viewport.appendChild(screensRoot);
+  win.appendChild(chromeBottom);
+
+  function stateLabelOf(a,st){
+    var s=st?stateSectionOf(a,st):null;
+    return s?(s.getAttribute('data-state-label')||st):st;
+  }
+  function overlayLabelOf(o){
+    return o.getAttribute('data-overlay-label')||o.dataset.overlayId;
+  }
+  function updateChrome(){
+    var a=articleOf(current.screenId);
+    if(!a)return;
+    var path=a.dataset.specPath||'';
+    headId.textContent=current.screenId;
+    headName.textContent=a.dataset.specName||current.screenId;
+    headPath.textContent=path;
+    var open=openOverlaysOf(a);
+    headWhere.textContent=open.length?'오버레이: '+overlayLabelOf(open[0]):(current.state?'상태: '+stateLabelOf(a,current.state):'');
+    addrTop.textContent=path||current.screenId;
+    addrBottom.textContent=path||current.screenId;
+    var can=open.length>0||backStack.length>0;
+    backTop.disabled=!can;backBottom.disabled=!can;
+  }
+
+  var toastTimer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.hidden=true;},2600);
+  }
+
+  /* ── 이동 경로 단일화 (§4A-5): 페이지 → 상태 섹션 → 오버레이 → 디스크립션 필터 → 마커·rect ──
+     딥링크·화면목록 클릭·data-goto·어댑터 ls:goto가 모두 이 함수를 탄다.
+     opts.record===false면 뒤로가기 기록에 쌓지 않는다(최초 로드·뒤로가기로 생긴 이동). */
+  function goTo(req,opts){
+    req=req||{};
+    var record=!(opts&&opts.record===false);
+    var id=req.screenId||current.screenId||(articles[0]&&articles[0].dataset.screenId);
+    var a=articleOf(id);
+    if(!a){
+      toast('존재하지 않는 화면입니다: '+id);
+      sendError('screen-not-found',{screenId:id,state:req.state||null});
+      return false;
+    }
+
+    var st=(req.state===undefined||req.state===null||req.state==='')?null:String(req.state);
+    var sec=st===null?baseSectionOf(a):stateSectionOf(a,st);
+    if(st!==null&&!sec){
+      /* 전달된 상태의 섹션이 없으면 이동하지 않는다 — 기본 섹션으로 조용히 떨어뜨리지 않는다 */
+      toast('"'+id+'" 화면에 "'+st+'" 상태가 없습니다.');
+      sendError('state-not-found',{screenId:id,state:st});
+      return false;
+    }
+    if(!sec){toast('"'+id+'" 화면에 기본 섹션이 없습니다.');return false;}
+
+    /* 오버레이도 화면·상태와 함께 "먼저 전부 검증"한다 — 하나라도 없으면 아무것도 바꾸지 않는다 */
+    var ov=null;
+    if(req.overlayId){
+      ov=overlayOf(a,req.overlayId);
+      if(!ov){
+        toast('"'+id+'" 화면에 "'+req.overlayId+'" 오버레이가 없습니다.');
+        sendError('overlay-not-found',{screenId:id,state:st,overlayId:req.overlayId});
+        return false;
+      }
+    }
+
+    /* 화면·상태가 바뀌는 이동만 기록한다(같은 자리에서 오버레이만 여는 것은 뒤로가기가 먼저 닫는다) */
+    var firstEntry=(current.screenId===null);
+    var moved=!firstEntry&&(current.screenId!==id||current.state!==st);
+    if(record&&moved)backStack.push({screenId:current.screenId,state:current.state});
+
+    /* 검증을 모두 통과한 뒤에만 실제로 이동한다(원자적) */
+    articles.forEach(function(x){
+      var on=(x===a);
+      x.classList.toggle('on',on);
+      if(!on)closeAllOverlays(x);
+    });
+    sectionsOf(a).forEach(function(s){s.classList.toggle('on',s===sec);});
+    current.screenId=id;
+    current.state=st;
+
+    closeAllOverlays(a);
+    if(ov)ov.hidden=false;
+
+    filterDesc();
+    markSidebar();
+    updateHash();
+    updateChrome();
+    if(moved||firstEntry){window.scrollTo({top:0});screensRoot.scrollTop=0;}
+    scheduleRender();
+    return true;
+  }
+  window.lsGoTo=goTo;
+
+  /* 뒤로가기(§4A-5 ③): 열린 오버레이 닫기 → 직전 화면·상태 → 기록이 없으면 비활성 */
+  function goBack(){
+    var a=articleOf(current.screenId);
+    if(a&&openOverlaysOf(a).length){
+      closeAllOverlays(a);
+      markSidebar();updateChrome();scheduleRender();
+      return 'overlay';
+    }
+    while(backStack.length){
+      var prev=backStack.pop();
+      if(goTo(prev,{record:false}))return 'screen';
+    }
+    updateChrome();
+    return null;
+  }
+
+  function closeAllOverlays(a){
+    overlaysOf(a).forEach(function(o){o.hidden=true;});
+  }
+  function setOverlay(id,open){
+    var a=articleOf(current.screenId);
+    if(!a)return;
+    var ov=overlayOf(a,id);
+    if(!ov){
+      toast('"'+current.screenId+'" 화면에 "'+id+'" 오버레이가 없습니다.');
+      sendError('overlay-not-found',{screenId:current.screenId,state:current.state,overlayId:id});
+      return;
+    }
+    if(open)closeAllOverlays(a); /* 오버레이는 한 번에 하나만 열린다(§4A-5) */
+    ov.hidden=!open;
+    markSidebar();
+    updateChrome();
+    scheduleRender();
+  }
+
+  /* data-state는 공백 구분 목록을 허용한다(§4A-5): "error locked", "default error" … */
+  function stateTokens(node,attrName){
+    var name=attrName||'data-state';
+    if(!node.hasAttribute(name))return null;
+    return (node.getAttribute(name)||'').split(/\s+/).filter(function(t){return t!=='';});
+  }
+  function tokensMatch(tokens){
+    if(tokens===null)return true;                                         /* 태그 없음 = 공통 */
+    return tokens.indexOf(current.state===null?'default':current.state)>=0;
+  }
+
+  /* ── 디스크립션 필터 (§4A-5): 공통 항목은 항상, 상태 태그는 목록의 어느 상태에서든.
+     화면 정보의 상태 정보(data-for-state — 기준 화면·발생/해제 조건, §4A-3)도 같은 규칙으로 그 상태에서만 보인다. ── */
+  function filterDesc(){
+    panels.forEach(function(p){p.classList.toggle('on',p.dataset.forScreen===current.screenId);});
+    var panel=activePanel();
+    if(!panel)return;
+    [].slice.call(panel.querySelectorAll('.ls-desc-item')).forEach(function(it){
+      it.hidden=!tokensMatch(stateTokens(it));
+    });
+    [].slice.call(panel.querySelectorAll('[data-for-state]')).forEach(function(node){
+      node.hidden=!tokensMatch(stateTokens(node,'data-for-state'));
+    });
+  }
+
+  /* ── 화면목록: 전체 수 → 그룹(이어지는 화면 수) → 페이지 → 하위 상태·오버레이(번호) ── */
+  function buildSidebar(){
+    var total=el('div','ls-nav-total');
+    total.appendChild(el('span',null,'전체 화면'));
+    total.appendChild(el('span','ls-nav-total-n',String(articles.length)));
+    sidebar.appendChild(total);
+    var lastGroup=null;
+    articles.forEach(function(a,idx){
+      var group=a.dataset.specGroup||'기타';
+      if(group!==lastGroup){
+        var run=0;
+        for(var j=idx;j<articles.length&&(articles[j].dataset.specGroup||'기타')===group;j++)run++;
+        var g=el('div','grp'+(lastGroup===null?' first':''));
+        g.appendChild(el('span','grp-name',group));
+        g.appendChild(el('span','grp-count',String(run)));
+        sidebar.appendChild(g);
+        lastGroup=group;
+      }
+
+      var link=el('a','scr-item');
+      link.href='#'+a.dataset.screenId;
+      link.dataset.screen=a.dataset.screenId;
+      link.appendChild(el('span','lbl',a.dataset.specName||a.dataset.screenId));
+      link.appendChild(el('span','sid',a.dataset.screenId));
+      sidebar.appendChild(link);
+
+      var no=0;
+      sectionsOf(a).forEach(function(s){
+        if(!s.hasAttribute('data-state'))return;
+        var st=s.getAttribute('data-state');
+        var item=el('a','sub-item');
+        item.href='#'+a.dataset.screenId+':'+st;
+        item.dataset.kind='state';
+        item.dataset.screen=a.dataset.screenId;
+        item.dataset.state=st;
+        item.appendChild(el('span','no',String(++no)));
+        item.appendChild(el('span','kind','상태'));
+        var stateName=s.getAttribute('data-state-label');
+        item.appendChild(el('span','lbl',stateName||st));
+        if(stateName)item.appendChild(el('span','sid',st)); /* 표시명이 앞, ID는 보조(F-12) */
+        sidebar.appendChild(item);
+      });
+
+      overlaysOf(a).forEach(function(o){
+        var item=el('a','sub-item');
+        item.href='#'+a.dataset.screenId;
+        item.dataset.kind='overlay';
+        item.dataset.screen=a.dataset.screenId;
+        item.dataset.overlay=o.dataset.overlayId;
+        item.appendChild(el('span','no',String(++no)));
+        item.appendChild(el('span','kind','오버레이'));
+        var overlayName=o.getAttribute('data-overlay-label');
+        item.appendChild(el('span','lbl',overlayName||o.dataset.overlayId));
+        if(overlayName)item.appendChild(el('span','sid',o.dataset.overlayId));
+        sidebar.appendChild(item);
+      });
+    });
+
+    sidebar.addEventListener('click',function(e){
+      var link=closestOf(e,'a[data-screen]');
+      if(!link)return;
+      e.preventDefault();
+      goTo({screenId:link.dataset.screen,state:link.dataset.state||null,overlayId:link.dataset.overlay||null});
+    });
+  }
+
+  function markSidebar(){
+    var a=articleOf(current.screenId);
+    var openIds=a?openOverlaysOf(a).map(function(o){return o.dataset.overlayId;}):[];
+    [].slice.call(sidebar.querySelectorAll('a')).forEach(function(link){
+      var on;
+      if(link.dataset.overlay)on=(link.dataset.screen===current.screenId&&openIds.indexOf(link.dataset.overlay)>=0);
+      else if(link.dataset.state)on=(link.dataset.screen===current.screenId&&current.state===link.dataset.state);
+      else on=(link.dataset.screen===current.screenId&&current.state===null);
+      link.classList.toggle('on',on);
+    });
+  }
+
+  /* ── 해시 라우팅: #{pageId} / #{pageId}:{state} — 교체만(브라우저 기록에 쌓지 않는다) ── */
+  function updateHash(){
+    var h='#'+current.screenId+(current.state?':'+current.state:'');
+    if(location.hash===h)return;
+    hashLock=true;
+    try{history.replaceState(null,'',h);}catch(e){location.hash=h;}
+    setTimeout(function(){hashLock=false;},0);
+  }
+  function parseHash(){
+    var raw='';
+    try{raw=decodeURIComponent(location.hash.slice(1));}catch(e){raw=location.hash.slice(1);}
+    if(!raw)return null;
+    var i=raw.indexOf(':');
+    return i<0?{screenId:raw,state:null}:{screenId:raw.slice(0,i),state:raw.slice(i+1)};
+  }
+  window.addEventListener('hashchange',function(){
+    if(hashLock)return;
+    var p=parseHash();
+    if(p&&!goTo(p))updateHash(); /* 이동하지 않았으면 해시를 현재 위치로 되돌린다 */
+  });
+
+  /* ── 클릭 트리거: 오버레이 열기/닫기, 화면·상태 이동(목업·디스크립션 연결 링크 모두) ── */
+  document.addEventListener('click',function(e){
+    var closer=closestOf(e,'[data-close-overlay]');
+    if(closer){e.preventDefault();setOverlay(closer.getAttribute('data-close-overlay'),false);return;}
+    var opener=closestOf(e,'[data-open-overlay]');
+    if(opener){e.preventDefault();setOverlay(opener.getAttribute('data-open-overlay'),true);return;}
+    var goer=closestOf(e,'[data-goto]');
+    if(goer){e.preventDefault();goTo({screenId:goer.getAttribute('data-goto'),state:goer.getAttribute('data-goto-state')});}
+  });
+
+  /* ── 히스토리 표 최신순(§4A-5 H-01): 보일 때만 정렬한다 — 파일의 행 순서·내보내기·지문·CHANGELOG는 그대로(실행 중 DOM에서만 바뀐다).
+     버전 내림차순 → 같은 버전은 일자 내림차순 → 버전을 읽을 수 없는 행은 원래 순서를 뒤집어 맨 아래. 원래 번호는 행의 data-orig-index. ── */
+  function parseVersion(x){var m=/(\d+(?:\.\d+)*)/.exec(String(x||''));return m?m[1].split('.').map(Number):null;}
+  function parseDate(x){var m=/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(String(x||''));return m?Number(m[1])*10000+Number(m[2])*100+Number(m[3]):null;}
+  function cmpVersion(a,b){for(var i=0;i<Math.max(a.length,b.length);i++){var d=(a[i]||0)-(b[i]||0);if(d)return d;}return 0;}
+  function historyOrder(rows){
+    var ok=[],bad=[];
+    rows.forEach(function(r,i){var v=parseVersion(r.version);if(v)ok.push({i:i,v:v,d:parseDate(r.date)});else bad.push(i);});
+    ok.sort(function(x,y){
+      var c=cmpVersion(y.v,x.v);if(c)return c;
+      if(x.d!==y.d)return (y.d===null?-1:y.d)-(x.d===null?-1:x.d);
+      return y.i-x.i;
+    });
+    return ok.map(function(r){return r.i;}).concat(bad.reverse());
+  }
+  [].slice.call(document.querySelectorAll('.ls-desc-panel .ls-hist-table')).forEach(function(table){
+    var body=table.tBodies[0];
+    if(!body||body.rows.length<2)return;
+    var heads=table.tHead&&table.tHead.rows[0]?[].map.call(table.tHead.rows[0].cells,function(c){return c.textContent.replace(/\s+/g,'');}):[];
+    var dateAt=heads.indexOf('일자'),versionAt=heads.indexOf('버전');
+    if(dateAt<0)dateAt=0;
+    if(versionAt<0)versionAt=1;
+    var rows=[].slice.call(body.rows);
+    var cell=function(r,i){return r.cells[i]?r.cells[i].textContent:'';};
+    var order=historyOrder(rows.map(function(r){return {version:cell(r,versionAt),date:cell(r,dateAt)};}));
+    rows.forEach(function(r,i){r.setAttribute('data-orig-index',String(i));});
+    order.forEach(function(i){body.appendChild(rows[i]);});
+  });
+
+  /* ── 마커 ↔ 디스크립션 양방향 하이라이트 ── */
+  function markerScopes(){
+    var a=articleOf(current.screenId);
+    if(!a)return [];
+    var scopes=[];
+    var sec=activeSectionOf(a);
+    if(sec)scopes.push(sec);
+    openOverlaysOf(a).forEach(function(o){scopes.push(o);});
+    return scopes;
+  }
+  function markerElements(){
+    var out=[];
+    markerScopes().forEach(function(scope){
+      if(scope.hasAttribute('data-m'))out.push(scope);
+      [].slice.call(scope.querySelectorAll('[data-m]')).forEach(function(node){out.push(node);});
+    });
+    return out;
+  }
+  /* ── 선택 표시(§4A-5 F-22): 디스크립션 항목을 누르면 그 항목과 대응 배지를 함께 강조한다.
+     다른 항목을 고르거나 화면·상태·오버레이가 바뀌면 옮겨 가거나 풀린다. 배지가 없는 항목은 항목만 강조한다. ── */
+  var selected=null; /* {m,key} */
+  function selectionKey(){
+    var a=articleOf(current.screenId);
+    var open=a?openOverlaysOf(a).map(function(o){return o.dataset.overlayId;}).join(','):'';
+    return current.screenId+'|'+(current.state||'')+'|'+open;
+  }
+  function selectMarker(m){
+    selected=m===null?null:{m:String(m),key:selectionKey()};
+    applySelection();
+  }
+  function applySelection(){
+    if(selected&&selected.key!==selectionKey())selected=null;
+    [].slice.call(document.querySelectorAll('.ls-desc-item.sel')).forEach(function(i){i.classList.remove('sel');});
+    [].slice.call(badgeLayer.children).forEach(function(b){b.classList.toggle('ls-mk-badge-sel',!!selected&&b.getAttribute('data-m')===selected.m);});
+    if(!selected)return;
+    var panel=activePanel();
+    if(panel)[].slice.call(panel.querySelectorAll('.ls-desc-item')).forEach(function(it){
+      if(it.getAttribute('data-m')===selected.m)it.classList.add('sel');
+    });
+  }
+  function syncHl(m,on){
+    hoveredMarker=on?m:(hoveredMarker===m?null:hoveredMarker);
+    markerElements().forEach(function(node){
+      if(node.getAttribute('data-m')===m)node.classList.toggle('ls-hl-el',on);
+    });
+    [].slice.call(badgeLayer.children).forEach(function(b){
+      if(b.getAttribute('data-m')===m)b.classList.toggle('ls-mk-badge-hl',on);
+    });
+    var panel=activePanel();
+    if(panel){
+      [].slice.call(panel.querySelectorAll('.ls-desc-item')).forEach(function(it){
+        if(it.getAttribute('data-m')===m)it.classList.toggle('hl',on);
+      });
+    }
+  }
+
+  /* 스코프를 감싸는 스크롤·클리핑 컨테이너들의 교집합 rect.
+     모바일 미리보기는 폰 안 화면 영역이 자체 스크롤 컨테이너라, 위로 밀려 올라간 요소의 배지를
+     그대로 그리면 폰 프레임 밖(헤더 쪽)에 떠 보인다. 그릴 때만 이 rect로 잘라낸다. */
+  function clipRectOf(node){
+    var box=null,cur=node.parentElement;
+    while(cur&&cur!==document.body){
+      var style=getComputedStyle(cur);
+      if(/(auto|scroll|hidden)/.test(style.overflowY)||/(auto|scroll|hidden)/.test(style.overflowX)){
+        var r=cur.getBoundingClientRect();
+        box=box?{top:Math.max(box.top,r.top),left:Math.max(box.left,r.left),bottom:Math.min(box.bottom,r.bottom),right:Math.min(box.right,r.right)}
+               :{top:r.top,left:r.left,bottom:r.bottom,right:r.right};
+      }
+      cur=cur.parentElement;
+    }
+    return box;
+  }
+  function insideClip(r,clip){
+    return r.left>=clip.left-1&&r.left<=clip.right+1&&r.top>=clip.top-1&&r.top<=clip.bottom+1;
+  }
+
+  /* ── 마커 배지: 목업 DOM에 삽입하지 않고 좌표만 따라 그린다 ── */
+  var lastOverlayKey=null;
+  function render(){
+    renders++;
+    badgeLayer.innerHTML='';
+    var markers=[];
+    /* 오버레이가 열려 있는 동안 배지는 그 오버레이의 마커만 그린다(§4A-5 ③). 뒤쪽 화면의 마커는 어댑터에
+       visible:false·hiddenReason:'covered-by-overlay'로 남기고(목록에서 빼지 않는다) 배지는 그리지 않는다. */
+    var coverArticle=articleOf(current.screenId);
+    var openNow=coverArticle?openOverlaysOf(coverArticle):[];
+    var covering=openNow.length>0;
+    /* 목업 스크립트가 뷰어를 거치지 않고 오버레이를 여닫아도(F-21) 화면목록·창 틀이 따라가게 한다 */
+    var overlayKey=current.screenId+'|'+openNow.map(function(o){return o.dataset.overlayId;}).join(',');
+    if(overlayKey!==lastOverlayKey){lastOverlayKey=overlayKey;markSidebar();updateChrome();}
+    markerScopes().forEach(function(scope){
+      var clip=clipRectOf(scope); /* 스코프당 한 번만 계산 */
+      var covered=covering&&!scope.hasAttribute('data-overlay-id');
+      var nodes=[];
+      if(scope.hasAttribute('data-m'))nodes.push(scope);
+      [].slice.call(scope.querySelectorAll('[data-m]')).forEach(function(node){nodes.push(node);});
+      nodes.forEach(function(node){
+        var m=node.getAttribute('data-m');
+        var r=node.getBoundingClientRect();
+        if(r.width===0&&r.height===0)return;
+        /* 어댑터에는 클리핑과 무관하게 실제 rect를 보내되, 보이는지를 visible로 함께 싣는다(§4-11) */
+        var inClip=!(clip&&!insideClip(r,clip));
+        var visible=inClip&&!covered;
+        var entry={markerId:m,rect:{x:r.left,y:r.top,width:r.width,height:r.height},visible:visible};
+        if(!visible)entry.hiddenReason=covered?'covered-by-overlay':'clipped';
+        markers.push(entry);
+        /* 하이라이트 재적용: 디스크립션 항목을 가리킨 채로 오버레이가 열리거나 상태가 바뀌면
+           그 순간에는 요소가 조회 범위 밖이라 syncHl이 닿지 않는다. 렌더마다 다시 맞춘다. */
+        var isHovered=(m===hoveredMarker);
+        node.classList.toggle('ls-hl-el',isHovered);
+        if(!visible)return;
+        var badge=el('span','ls-mk-badge',m);
+        badge.setAttribute('data-m',m);
+        badge.style.top=r.top+'px';
+        badge.style.left=r.left+'px';
+        if(isHovered)badge.classList.add('ls-mk-badge-hl');
+        badge.addEventListener('mouseenter',function(){syncHl(m,true);});
+        badge.addEventListener('mouseleave',function(){syncHl(m,false);});
+        badge.addEventListener('click',function(){
+          /* 배지 클릭도 선택이다(F-22 양방향): 이미 선택된 배지를 다시 누르면 해제, 아니면 스크롤하고 항목과 함께 선택 */
+          if(selected&&selected.m===String(m)&&selected.key===selectionKey()){selectMarker(null);return;}
+          if(document.body.classList.contains('ls-desc-collapsed'))setDescCollapsed(false); /* 접힌 동안 배지로 항목을 고르면 펼친다 — 선택 결과가 보여야 하므로(자동 펼침은 이 경우뿐) */
+          scrollToMarker(m);
+          selectMarker(m);
+          (function(it){if(!it)return;var go=function(){it.scrollIntoView({block:'nearest'});};go();setTimeout(go,460);})(activePanel()&&activePanel().querySelector('.ls-desc-item.sel')); /* 1.5.6: 디스크립션도 그 항목으로(퍼블 리뷰 뷰어와 같은 동작) — 접힌 패널을 펼친 경우 전환(trackLayout 450ms)이 끝난 뒤 한 번 더 */
+        });
+        badgeLayer.appendChild(badge);
+      });
+    });
+    applySelection();
+    sendLocation(markers);
+  }
+  /* 배지 추적(§4A-5 F-19): 화면목록 열기·닫기·폭 전환처럼 레이아웃이 전환되는 도중에는 프레임마다 다시 계산한다 —
+     끝난 뒤 한 번만 맞추면 전환 동안 배지가 뒤처진다. 전환이 끝나면(transitionend 또는 상한 시간) 멈춘다(상시 루프 아님). */
+  var trackUntil=0,trackRaf=0,renders=0;
+  function trackLayout(ms){
+    trackUntil=Math.max(trackUntil,performance.now()+(ms||400));
+    if(trackRaf)return;
+    (function frame(){
+      render();
+      if(performance.now()<trackUntil)trackRaf=requestAnimationFrame(frame);
+      else{trackRaf=0;trackUntil=0;render();}
+    })();
+  }
+  function settleTracking(){ if(trackRaf)trackUntil=performance.now()+60; } /* 전환 끝 신호 — 조금 뒤 마지막으로 맞추고 멈춘다 */
+  var rafPending=false;
+  function scheduleRender(){
+    if(rafPending)return;
+    rafPending=true;
+    requestAnimationFrame(function(){rafPending=false;render();});
+  }
+  /* 플랫폼 [이동]용(§4-11 markerId): 이 문서 안의 스크롤 영역만 움직여 마커 요소가 보이게 한다(플랫폼 쪽 페이지는 건드리지 않는다).
+     안쪽 스크롤 영역부터 바깥으로 — 이미 보이면 움직이지 않는다. */
+  function revealMarker(m){
+    var node=markerElements().filter(function(x){return x.getAttribute('data-m')===m;})[0];
+    if(!node)return false;
+    var r=node.getBoundingClientRect(),box={top:r.top,bottom:r.bottom,left:r.left,right:r.right};
+    var need=function(a,b,lo,hi){return (a>=lo&&b<=hi)?0:Math.round((a+b)/2-(lo+hi)/2);};
+    for(var p=node.parentElement;p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){
+      var cs=getComputedStyle(p);
+      if(!/(auto|scroll)/.test(cs.overflowY+' '+cs.overflowX))continue;
+      var pr=p.getBoundingClientRect(),y0=p.scrollTop,x0=p.scrollLeft;
+      if(p.scrollHeight>p.clientHeight)p.scrollTop+=need(box.top,box.bottom,pr.top,pr.bottom);
+      if(p.scrollWidth>p.clientWidth)p.scrollLeft+=need(box.left,box.right,pr.left,pr.right);
+      var dy=p.scrollTop-y0,dx=p.scrollLeft-x0;
+      box.top-=dy;box.bottom-=dy;box.left-=dx;box.right-=dx;
+    }
+    var wy=need(box.top,box.bottom,0,window.innerHeight);
+    if(wy)window.scrollBy(0,wy);
+    scheduleRender();
+    return true;
+  }
+  function scrollToMarker(m){
+    var target=markerElements().filter(function(node){return node.getAttribute('data-m')===m;})[0];
+    if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+
+  window.addEventListener('scroll',scheduleRender,true);
+  window.addEventListener('resize',scheduleRender);
+  try{new MutationObserver(scheduleRender).observe(screensRoot,{childList:true,subtree:true,attributes:true});}catch(e){}
+  try{new ResizeObserver(scheduleRender).observe(screensRoot);}catch(e){}
+
+  /* ── 헤더 컨트롤 ── */
+  var navToggleBtn=document.getElementById('ls-nav-toggle');
+  navToggleBtn.addEventListener('click',function(){
+    var collapsed=!document.body.classList.contains('ls-nav-collapsed');
+    document.body.classList.toggle('ls-nav-collapsed',collapsed);
+    navToggleBtn.setAttribute('aria-expanded',collapsed?'false':'true');
+    trackLayout(450); /* width transition(0.15s) 동안 배지가 따라가게 프레임마다 다시 계산 */
+  });
+  sidebar.addEventListener('transitionend',settleTracking);
+  document.body.addEventListener('transitionend',settleTracking);
+
+  /* 디스크립션 접기(1.5.5): 화면목록 접기와 같은 틀 — 기억하지 않고 열림으로 시작한다. 접힌 동안에도 필터·선택·검색은 그대로 돈다. */
+  /* 버튼은 뷰어가 만든다(헤더 마크업은 뷰어 구간 밖이라, 구간만 바꾼 기존 기획서에도 버튼이 생기게). 헤더 오른쪽 묶음의 끝에 둔다. */
+  descRoot.id=descRoot.id||'ls-desc';
+  var descToggleBtn=document.getElementById('ls-desc-toggle');
+  if(!descToggleBtn){
+    descToggleBtn=el('button','ls-nav-toggle-btn');
+    descToggleBtn.id='ls-desc-toggle';
+    descToggleBtn.type='button';
+    descToggleBtn.title='디스크립션 펼치기/접기';
+    descToggleBtn.setAttribute('aria-expanded','true');
+    descToggleBtn.setAttribute('aria-controls','ls-desc');
+    descToggleBtn.innerHTML='<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.5" y="3" width="15" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="12.5" y1="3" x2="12.5" y2="17" stroke="currentColor" stroke-width="1.4"/></svg>';
+    (document.querySelector('.ls-meta')||document.querySelector('.ls-doc-header')).appendChild(descToggleBtn);
+  }
+  function setDescCollapsed(collapsed){
+    document.body.classList.toggle('ls-desc-collapsed',collapsed);
+    descToggleBtn.setAttribute('aria-expanded',collapsed?'false':'true');
+    trackLayout(450);
+  }
+  descToggleBtn.addEventListener('click',function(){
+    setDescCollapsed(!document.body.classList.contains('ls-desc-collapsed'));
+  });
+  descRoot.addEventListener('transitionend',settleTracking);
+
+  document.getElementById('lsMkToggle').addEventListener('change',function(e){
+    document.body.classList.toggle('ls-show-mk',e.target.checked);
+    scheduleRender();
+  });
+
+  var devicePcBtn=document.getElementById('lsDevicePc');
+  var deviceMobileBtn=document.getElementById('lsDeviceMobile');
+  var DEVICE_KEY='living-spec-device:'+document.title;
+
+  /* 모바일 미리보기 치수(§4A-5): 기본 393×852(iPhone 15 Pro),
+     프로젝트별 조정은 <meta name="ls-mobile-viewport" content="360x800"> 한 줄로 한다. */
+  var mobileViewport=(function(){
+    var meta=document.querySelector('meta[name="ls-mobile-viewport"]');
+    var raw=meta&&meta.getAttribute('content');
+    var m=raw&&/^\s*(\d{2,5})\s*[xX×]\s*(\d{2,5})\s*$/.exec(raw);
+    if(!m)return {w:393,h:852,custom:false};
+    return {w:Number(m[1]),h:Number(m[2]),custom:true};
+  })();
+  document.documentElement.style.setProperty('--ls-mobile-w',mobileViewport.w+'px');
+  document.documentElement.style.setProperty('--ls-mobile-h',mobileViewport.h+'px');
+  deviceMobileBtn.title='모바일 미리보기 '+mobileViewport.w+'×'+mobileViewport.h+
+    (mobileViewport.custom?' (ls-mobile-viewport)':' (기본: iPhone 15 Pro)');
+  function setDevice(device){
+    document.body.classList.toggle('ls-device-mobile',device==='mobile');
+    devicePcBtn.classList.toggle('on',device==='pc');
+    deviceMobileBtn.classList.toggle('on',device==='mobile');
+    try{localStorage.setItem(DEVICE_KEY,device);}catch(e){}
+    trackLayout(450);
+  }
+  devicePcBtn.addEventListener('click',function(){setDevice('pc');});
+  deviceMobileBtn.addEventListener('click',function(){setDevice('mobile');});
+
+  /* ── 디스크립션 항목 hover/클릭, 목업 요소 hover ── */
+  panels.forEach(function(panel){
+    [].slice.call(panel.querySelectorAll('.ls-desc-item[data-m]')).forEach(function(item){
+      var m=item.getAttribute('data-m');
+      var overlayId=item.getAttribute('data-overlay');
+      item.addEventListener('mouseenter',function(){syncHl(m,true);});
+      item.addEventListener('mouseleave',function(){syncHl(m,false);});
+      item.addEventListener('click',function(e){
+        /* 항목 안의 연결 링크는 문서 클릭 처리기가 이동시킨다 — 항목 동작(스크롤)은 하지 않는다 */
+        if(closestOf(e,'[data-goto],[data-open-overlay],[data-close-overlay]'))return;
+        /* 이미 선택된 항목을 다시 누르면 선택을 푼다(F-22) */
+        if(selected&&selected.m===String(m)&&selected.key===selectionKey()){selectMarker(null);return;}
+        /* 오버레이 안 요소는 오버레이가 닫혀 있으면 조회 범위 밖이라 위치를 짚을 수 없다.
+           먼저 그 오버레이를 열고(화면목록 오버레이 항목 클릭과 같은 결과) 스크롤·하이라이트한다. */
+        if(overlayId)setOverlay(overlayId,true);
+        else{
+          /* 열린 오버레이 밖(화면 쪽) 요소를 고르면 오버레이를 닫고 그 요소를 짚는다(§4A-5 ②) — 기획서 뷰어는
+             오버레이를 직접 여닫으므로 다시 불러오기 없이 바로 닫는다. */
+          var openArticle=articleOf(current.screenId);
+          if(openArticle&&openOverlaysOf(openArticle).length){
+            closeAllOverlays(openArticle);
+            markSidebar();updateChrome();scheduleRender();
+          }
+        }
+        scrollToMarker(m);
+        selectMarker(m);
+      });
+    });
+  });
+  /* 배지는 다시 그릴 때마다 새 요소라, 마우스가 한 번에 멀리 움직이면 옛 배지의 mouseleave가 오지 않아 올림 강조가 남을 수 있다 —
+     마커·배지·항목이 아닌 곳으로 들어가면 남은 올림 강조를 푼다. */
+  document.addEventListener('mouseover',function(e){
+    if(!hoveredMarker)return;
+    if(closestOf(e,'.ls-mk-badge,.ls-desc-item[data-m],#ls-screens [data-m]'))return;
+    syncHl(hoveredMarker,false);
+  });
+  [].slice.call(screensRoot.querySelectorAll('[data-m]')).forEach(function(node){
+    var m=node.getAttribute('data-m');
+    node.addEventListener('mouseenter',function(){syncHl(m,true);});
+    node.addEventListener('mouseleave',function(){syncHl(m,false);});
+  });
+
+  /* ── preview 어댑터 (§4-11) ──
+     플랫폼이 iframe으로 열 때만 동작한다:
+       ?ls_platform_origin=https%3A%2F%2Fplatform.example.com&ls_nonce=abc123
+     수신은 ls:goto 하나뿐이다(기획서에는 모드가 없다). origin·source·nonce를 모두 검증하고
+     송신 targetOrigin에 와일드카드를 쓰지 않는다.
+     1.5.4: ls:goto의 선택 필드 markerId(양의 정수 — 숫자 또는 숫자 문자열)가 있으면 진입 뒤 그 마커 요소가 보이게 스크롤한다.
+     형식이 틀린 markerId가 오면 메시지 전체를 무시한다. 그 마커가 그려지지 않으면 진입만 한다. */
+  var qs=(function(){try{return new URL(location.href).searchParams;}catch(e){return null;}})();
+  var PLATFORM_ORIGIN=qs&&qs.get('ls_platform_origin');
+  var NONCE=qs&&qs.get('ls_nonce');
+  var EMBEDDED=!!(PLATFORM_ORIGIN&&NONCE&&window.parent&&window.parent!==window);
+
+  if(EMBEDDED){
+    window.addEventListener('message',function(e){
+      if(e.origin!==PLATFORM_ORIGIN)return;
+      if(e.source!==window.parent)return;
+      var d=e.data||{};
+      if(d.nonce!==NONCE)return;
+      if(d.type==='ls:goto'&&d.screenId){
+        var mk=null;
+        if(d.markerId!==undefined&&d.markerId!==null){
+          if(typeof d.markerId==='number'?!(Number.isInteger(d.markerId)&&d.markerId>0):!(typeof d.markerId==='string'&&/^[1-9][0-9]*$/.test(d.markerId)))return;
+          mk=String(d.markerId);
+        }
+        if(goTo({screenId:d.screenId,state:d.state||null,overlayId:d.overlayId||null})&&mk)revealMarker(mk);
+      }
+    });
+  }
+  /* 화면 내용 영역(§4-11 `ls:location` content — 리뷰 화면 어댑터와 같은 필드): rect = 창 안에 실제로 보이는 부분(창 좌표),
+     scroll = 그 보이는 부분이 내용 전체에서 얼마나 떨어져 있는가, size = 내용 전체 크기. 자유 댓글 좌표의 기준이다. */
+  function contentInfo(a){
+    var sec=activeSectionOf(a)||a;
+    var full=sec.getBoundingClientRect();
+    if(!(full.width>0&&full.height>0))return null;
+    var clip=viewport.getBoundingClientRect();
+    var l=Math.max(full.left,clip.left),t=Math.max(full.top,clip.top),r=Math.min(full.right,clip.right),b=Math.min(full.bottom,clip.bottom);
+    if(!(r>l&&b>t))return null;
+    return {
+      rect:{x:Math.round(l),y:Math.round(t),width:Math.round(r-l),height:Math.round(b-t)},
+      scroll:{x:Math.round(l-full.left),y:Math.round(t-full.top)},
+      size:{width:Math.round(full.width),height:Math.round(full.height)}
+    };
+  }
+  function sendLocation(markers){
+    if(!EMBEDDED)return;
+    var a=articleOf(current.screenId);
+    if(!a)return;
+    var open=openOverlaysOf(a);
+    /* overlayState(§4-11): none | open | ambiguous — 뷰어가 오버레이를 하나씩만 여닫지만 목업 스크립트가 둘 이상 열어 두면 ambiguous(overlayId null) */
+    var ambiguous=open.length>1;
+    var msg={
+      type:'ls:location',nonce:NONCE,
+      screenId:current.screenId,state:current.state,
+      overlayId:(open.length===1)?open[0].dataset.overlayId:null,
+      overlayState:ambiguous?'ambiguous':open.length?'open':'none',
+      markers:markers||[]
+    };
+    var content=contentInfo(a);
+    if(content)msg.content=content;
+    window.parent.postMessage(msg,PLATFORM_ORIGIN);
+  }
+  /* reason ∈ screen-not-found | state-not-found | overlay-not-found (§4-11) */
+  function sendError(reason,detail){
+    if(!EMBEDDED)return;
+    var msg={type:'ls:error',nonce:NONCE,reason:reason,screenId:detail.screenId};
+    if(detail.state!==undefined)msg.state=detail.state||null;
+    if(detail.overlayId!==undefined)msg.overlayId=detail.overlayId||null;
+    window.parent.postMessage(msg,PLATFORM_ORIGIN);
+  }
+
+  /* ── 문서 검색: 모든 섹션·오버레이 + 디스크립션 패널 ── */
+  (function(){
+    var byId=function(id){return document.getElementById(id);};
+    var input=byId('lsSrchInput'),btn=byId('lsSrchBtn'),info=byId('lsSrchInfo'),
+        prev=byId('lsSrchPrev'),next=byId('lsSrchNext'),clearBtn=byId('lsSrchClear');
+    var hits=[],cur=-1,lastQuery='';
+
+    function clearSearch(){
+      [].slice.call(document.querySelectorAll('mark.ls-sr-hit')).forEach(function(m){
+        var p=m.parentNode;
+        if(!p)return;
+        p.replaceChild(document.createTextNode(m.textContent),m);
+        p.normalize();
+      });
+      hits=[];cur=-1;lastQuery='';
+      info.hidden=prev.hidden=next.hidden=clearBtn.hidden=true;
+    }
+    function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+
+    function search(){
+      var q=input.value.trim();
+      clearSearch();
+      if(!q)return;
+      lastQuery=q;
+      var re=new RegExp(escRe(q),'gi');
+      var scopes=[].slice.call(screensRoot.querySelectorAll('article > section, .ls-overlays > [data-overlay-id]'))
+                   .concat(panels);
+      scopes.forEach(function(scope){
+        var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+          if(!n.nodeValue||n.nodeValue.toLowerCase().indexOf(q.toLowerCase())<0)return NodeFilter.FILTER_REJECT;
+          if(n.parentElement&&n.parentElement.closest('script,style,.ls-mk-badge'))return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }});
+        var nodes=[],t;
+        while((t=walker.nextNode()))nodes.push(t);
+        nodes.forEach(function(node){
+          var frag=document.createDocumentFragment();
+          var text=node.nodeValue,last=0,m;
+          re.lastIndex=0;
+          while((m=re.exec(text))){
+            frag.appendChild(document.createTextNode(text.slice(last,m.index)));
+            var mk=el('mark','ls-sr-hit',m[0]);
+            frag.appendChild(mk);
+            hits.push(mk);
+            last=m.index+m[0].length;
+            if(m.index===re.lastIndex)re.lastIndex++;
+          }
+          frag.appendChild(document.createTextNode(text.slice(last)));
+          node.parentNode.replaceChild(frag,node);
+        });
+      });
+      info.hidden=false;clearBtn.hidden=false;
+      if(hits.length===0){info.textContent='0건';prev.hidden=next.hidden=true;return;}
+      prev.hidden=next.hidden=false;
+      go(0);
+    }
+    function go(i){
+      if(hits.length===0)return;
+      cur=(i+hits.length)%hits.length;
+      hits.forEach(function(h){h.classList.remove('cur');});
+      var hit=hits[cur];
+      hit.classList.add('cur');
+      var art=hit.closest('article[data-screen-id]');
+      var panel=hit.closest('.ls-desc-panel');
+      if(art){
+        var sec=hit.closest('section[data-state]');
+        var ov=hit.closest('[data-overlay-id]');
+        goTo({screenId:art.dataset.screenId,state:sec?sec.getAttribute('data-state'):null,overlayId:ov?ov.dataset.overlayId:null});
+      }else if(panel){
+        /* 디스크립션 쪽 결과: data-state는 공백 구분 목록이다(§4A-5) — 문자열 전체("default error")를
+           상태로 넘기지 않는다. 현재 활성 상태가 목록에 있으면 유지, 없으면 default가 있을 때 기본,
+           아니면 목록의 첫 상태로 이동한다. 상태 정보(data-for-state)도 같은 규칙. */
+        var item=hit.closest('.ls-desc-item');
+        var info2=hit.closest('[data-for-state]');
+        var tokens=item?stateTokens(item):(info2?stateTokens(info2,'data-for-state'):null);
+        var wanted;
+        if(tokens===null){
+          wanted=(panel.dataset.forScreen===current.screenId)?current.state:null; /* 태그 없음 = 공통 항목 */
+        }else{
+          var activeTag=(panel.dataset.forScreen===current.screenId)?(current.state===null?'default':current.state):null;
+          if(activeTag!==null&&tokens.indexOf(activeTag)>=0)wanted=current.state;
+          else if(tokens.indexOf('default')>=0)wanted=null;
+          else wanted=tokens[0];
+        }
+        if(panel.dataset.forScreen!==current.screenId||wanted!==current.state){
+          goTo({screenId:panel.dataset.forScreen,state:wanted});
+        }
+      }
+      setTimeout(function(){hit.scrollIntoView({behavior:'smooth',block:'center'});},50);
+      info.textContent=(cur+1)+'/'+hits.length;
+    }
+    btn.addEventListener('click',search);
+    input.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){if(input.value.trim()===lastQuery&&hits.length)go(cur+1);else search();}
+      if(e.key==='Escape'){input.value='';clearSearch();}
+    });
+    prev.addEventListener('click',function(){go(cur-1);});
+    next.addEventListener('click',function(){go(cur+1);});
+    clearBtn.addEventListener('click',function(){input.value='';clearSearch();});
+  })();
+
+  /* ── 인쇄: 모든 화면을 화면 머리 + 섹션 + 디스크립션 순으로. 직전에 패널을 각 화면 뒤로 옮기고(인쇄용 머리 추가)
+     인쇄 뒤 원래 자리·순서로 되돌린다. 모바일 미리보기는 인쇄 동안 끈다. ── */
+  var printing=null;
+  function beforePrint(){
+    if(printing)return;
+    printing={mobile:document.body.classList.contains('ls-device-mobile'),heads:[]};
+    document.body.classList.remove('ls-device-mobile');
+    document.body.classList.add('ls-printing');
+    articles.forEach(function(a){
+      var ph=el('div','ls-print-head');
+      ph.appendChild(el('b',null,a.dataset.specName||a.dataset.screenId));
+      ph.appendChild(el('span',null,a.dataset.screenId+(a.dataset.specPath?' · '+a.dataset.specPath:'')));
+      a.insertBefore(ph,a.firstChild);
+      printing.heads.push(ph);
+      var p=panels.filter(function(x){return x.dataset.forScreen===a.dataset.screenId;})[0];
+      if(p)a.appendChild(p);
+    });
+  }
+  function afterPrint(){
+    if(!printing)return;
+    printing.heads.forEach(function(h){if(h.parentNode)h.parentNode.removeChild(h);});
+    panels.forEach(function(p){descRoot.appendChild(p);}); /* 원래 문서 순서대로 디스크립션 영역에 되돌린다 */
+    document.body.classList.remove('ls-printing');
+    if(printing.mobile)document.body.classList.add('ls-device-mobile');
+    printing=null;
+    filterDesc();
+    scheduleRender();
+  }
+  window.addEventListener('beforeprint',beforePrint);
+  window.addEventListener('afterprint',afterPrint);
+  try{
+    var mq=window.matchMedia('print');
+    var onMq=function(e){if(e.matches)beforePrint();else afterPrint();};
+    if(mq.addEventListener)mq.addEventListener('change',onMq);else if(mq.addListener)mq.addListener(onMq);
+  }catch(e){}
+
+  /* 시험·진단용 읽기 창(상태를 바꾸지 않는 값 복사 + 뒤로가기 실행) */
+  window.lsViewer={
+    location:function(){var a=articleOf(current.screenId);var o=a?openOverlaysOf(a):[];return {screenId:current.screenId,state:current.state,overlayId:o.length===1?o[0].dataset.overlayId:null,overlayState:o.length>1?'ambiguous':o.length?'open':'none'};},
+    backDepth:function(){return backStack.length;},
+    tracking:function(){return !!trackRaf;},
+    renderCount:function(){return renders;},
+    selection:function(){return selected?{m:selected.m}:null;},
+    back:goBack
+  };
+
+  /* ── 초기화 ── */
+  buildSidebar();
+  document.body.classList.add('ls-show-mk');
+  try{if(localStorage.getItem(DEVICE_KEY)==='mobile')setDevice('mobile');}catch(e){}
+
+  /* 최초 로드 예외(§4A-5): 없는 화면·상태로 직접 열었으면 토스트·ls:error를 낸 뒤
+     그 페이지의 기본 상태(화면 자체가 없으면 첫 페이지)를 연다 — 문서를 빈 화면으로 두지 않는다.
+     런타임 이동은 계약대로 거부한다. 최초 로드는 뒤로가기 기록에 쌓지 않는다. */
+  var first=articles[0]&&articles[0].dataset.screenId;
+  var initial=parseHash();
+  var NO_RECORD={record:false};
+  if(!initial)goTo({screenId:first,state:null},NO_RECORD);
+  else if(!goTo(initial,NO_RECORD)){
+    if(articleOf(initial.screenId))goTo({screenId:initial.screenId,state:null},NO_RECORD);
+    else goTo({screenId:first,state:null},NO_RECORD);
+  }
+  scheduleRender();
+})();
+</script>
+<!-- ls:viewer-end -->
+
+</body>
+</html>

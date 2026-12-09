@@ -1,0 +1,11 @@
+# spec/structure.yml — 퍼블 구조 설정(계약 §4-5 최소 스키마). 1단계에서 사용자와 확정한다.
+# 아래 7개 키만 빌드가 읽는다. 그 밖의 키(운영 규칙 메모 등)는 자유이며 무시된다.
+channel: front                  # 채널 슬러그(영문·숫자·-·_) — 리뷰 문서·인계본 이름에 들어간다
+css: [reset.css, base.css]      # resources/css/ 기준 공통 CSS 로드 순서 — 모든 화면 페이지가 이 순서·이 집합
+js: [common.js]                 # resources/js/ 기준 공통 JS 로드 순서
+pageCss: {}                     # 선택 — { 페이지.html: [파일.css] } 페이지 전용 CSS(공통 뒤에 로드)
+pageJs: {}                      # 선택 — { 페이지.html: [파일.js] } 페이지 전용 JS(공통 뒤에 로드)
+previewPages: []                # 선택 — 미리보기 페이지(공통 팝업·얼럿). 여기 없는 .html은 전부 화면 페이지
+cacheBusting: query             # query(빌드가 ?v={버전} 주입) | none
+# 운영 규칙(자유 키 예시): 접근성 최소 기준 — 대체 텍스트·레이블·포커스 표시·대비 4.5:1
+# screenPrefixes: [HVM-MO]      # 선택(§4-5) — 이 채널의 화면 ID 접두어. 공용 바인딩에 채널이 둘 이상이면 필수(검증·빌드가 그 범위로만 본다)

@@ -1,0 +1,59 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>워크온</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--bg, #F4F5F7); color:var(--ink, #1F2329); font-family:var(--font-sans, Pretendard, "Noto Sans KR", sans-serif); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .pri { fill:var(--pri, #1A78E0); }
+  .acc { fill:var(--acc, #2D9CFF); }
+  .soft { fill:var(--pri-soft, #E6F2FB); }
+  .deep { fill:var(--side, #2F3033); }
+  .leave { fill:var(--k-leave, #34C38F); }
+  .card { fill:var(--card, #FFFFFF); }
+  .blk { rx:var(--radius-lg, 16px); }
+  .pill { rx:16px; }
+  .pill.on { fill:var(--card, #FFFFFF); }
+  .pill.off { fill:var(--acc, #2D9CFF); }
+  .words { position:absolute; left:var(--space-6, 24px); bottom:var(--space-6, 24px); max-width:440px; }
+  .name { margin:0; font-size:120px; line-height:.92; font-weight:700; letter-spacing:-.03em; color:var(--ink, #1F2329); }
+  .tag { margin:var(--space-2, 8px) 0 0 4px; font-size:14px; line-height:20px; color:var(--mute, #6B7280); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      pri 224×256 bled off the top (the brand blue, largest) · pri-soft 112×120 (tint) · side 112×120 (the dark header) · k-leave 48×48 once (the one status colour people recognise) — ≈ 35% of 960×288
+  arrangement one tall pri slab with satellites on a 16px gutter grid, bottoms on one line space-6 above the edge
+  pattern     pills, from the TodayCard's radius-pill status buttons (근무중 · 외근 · 출장 · 휴가): a row of four 32px-tall pills cut into the slab, the first one white (selected), echoed as small pills on the tint
+  scales      sides in space-4 multiples; gutters space-4; corners radius-lg on blocks, pills rx = half of 32px
+-->
+<rect class="pri blk" x="16" y="-16" width="224" height="280" rx="16"/>
+<rect class="pill on"  x="40"  y="176" width="72" height="32" rx="16"/>
+<rect class="pill off" x="120" y="176" width="48" height="32" rx="16"/>
+<rect class="pill off" x="40"  y="216" width="48" height="32" rx="16"/>
+<rect class="pill off" x="96"  y="216" width="48" height="32" rx="16"/>
+<rect class="soft blk" x="256" y="16" width="112" height="120" rx="16"/>
+<rect class="deep blk" x="256" y="152" width="208" height="112" rx="16"/>
+<rect class="leave blk" x="384" y="88" width="48" height="48" rx="16"/>
+<rect class="pri pill" x="272" y="40" width="64" height="16" rx="8"/>
+<rect class="pri pill" x="272" y="64" width="40" height="16" rx="8"/>
+<rect class="acc pill" x="272" y="88" width="56" height="16" rx="8"/>
+<rect class="card pill" x="280" y="184" width="88" height="16" rx="8"/>
+<rect class="acc pill" x="280" y="216" width="56" height="16" rx="8"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">워크온</h1>
+<p class="tag">한눈에 보이는 근무, 정직하게 표시하는 상태.</p>
+</div>
+</div>
+</body>
+</html>

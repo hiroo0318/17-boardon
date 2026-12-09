@@ -1,0 +1,9 @@
+{
+  "name": "sync-diff",
+  "version": "1.0.0",
+  "private": true,
+  "description": "동기화 대조 도구 — 채널별 현황(status)과 레지스트리↔산출물 드리프트 대조(diff), 읽기 전용 (계약 §3-1·§4B-5). 다른 도구는 CLI로만 호출한다",
+  "bin": { "sync-diff": "bin/sync-diff.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

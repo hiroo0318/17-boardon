@@ -1,0 +1,14 @@
+# spec/{page}.map.yml — 페이지 ↔ 기획섹션 식별자 매핑(계약 §4-5). 설명은 쓰지 않는다.
+screenId: "{{SCREEN_ID}}"
+page: "{{PAGE}}.html"
+markers:                         # 번호 → 셀렉터. 셀렉터는 정확히 그 번호의 data-m 요소 하나로 해석돼야 한다
+  1: "#exampleField"
+overlays: {}                     # 오버레이 이름 → 셀렉터 문자열, 또는 { selector: "#x", open: [시나리오…], close: [시나리오…] } — 팝업마다 close를 적는다(없으면 리뷰 중 닫을 때 다시 불러오기를 묻는다)
+states: {}                       # 상태 이름 → { apply: [시나리오…] } — 기본 상태에서 출발
+# states 예:
+#   error:
+#     apply:
+#       - setValue "#example" "잘못된 값"
+#       - click "#exampleSubmit"
+#       - show "#exampleError"
+# 시나리오 어휘: show|hide|addClass|removeClass|setValue|click|call — 셀렉터는 페이지에 실재해야 한다

@@ -1,0 +1,10 @@
+{
+  "name": "spec-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "기획섹션 기획서 HTML 검증기 — 식별자 추출(binding verify --ids 입력)과 문서 내부 규칙 검사",
+  "bin": { "spec-verify": "bin/spec-verify.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "node-html-parser": "^6.1.13" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

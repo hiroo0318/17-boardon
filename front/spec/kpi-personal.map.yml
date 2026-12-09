@@ -1,0 +1,27 @@
+screenId: "SW-WB-13-00"
+page: "kpi-personal.html"
+markers:
+  1: "#yearPick"
+  2: "#levelTabs"
+  3: "#taskList"
+  4: "#taskUpper"
+  5: "#taskAp"
+  6: "#addTask"
+  7: "#taskNone"
+  8: "#virtualTag"
+  9: "#kNameField"
+  10: "#kUpperField"
+  11: "#kWttField"
+  12: "#kApField"
+  13: "#kpiActions"
+  14: "#taskTarget"
+  15: "#taskType"
+  16: "#weightRule"
+  17: "#kTypeField"
+overlays:
+  SW-WB-13-00--kpi-edit:
+    selector: "#kpiPanel"
+    open:
+      - click "#addTask"
+    close:
+      - click "#kpiCancel"

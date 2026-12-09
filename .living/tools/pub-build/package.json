@@ -1,0 +1,18 @@
+{
+  "name": "pub-build",
+  "version": "1.0.0",
+  "private": true,
+  "description": "퍼블리싱섹션 빌드 — 리뷰 문서·인계본·HANDOFF.md·CHANGELOG.md(계약 §4-8 출력 1~4). 필수 의존성은 ../pub-common이 소유한다. playwright는 --headless용 선택 의존성",
+  "bin": {
+    "pub-build": "bin/pub-build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "optionalDependencies": {
+    "playwright": "^1.55.0"
+  }
+}

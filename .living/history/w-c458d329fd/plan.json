@@ -1,0 +1,69 @@
+{
+  "openedAt": "2026-11-25T05:42:14.795Z",
+  "base": "체크포인트 w-c458d329fd#1",
+  "screens": [
+    "SW-WB-11-00",
+    "SW-WB-04-00",
+    "SW-WB-02-00",
+    "SW-WB-12-00"
+  ],
+  "entries": [
+    {
+      "key": "2|article|SW-WB-11-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:fcae44f0abd8d6b1cb1415894a590bed44dcdf3fd8138875970670963df6c5cb",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-11-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-11-00",
+      "base": "sha256:f3a43633183f901c2d40cbf804d880ae9f68812d2c92f2ecb79b03f09664584e",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-04-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-04-00",
+      "base": "sha256:799d5ead92a151d79d3e9a95f0d38e6155da9711c832b256f82c14b8590ea5e4",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-02-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:e1449ad46eb17a8edccc63586997d1dd0da81abcdb7e2630e7b4d8a9c287ce22",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-02-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-02-00",
+      "base": "sha256:eb2a97dc032fca6a2023f05beb5e5a3a210f53b449216ae8051495ae00542973",
+      "isNew": false
+    },
+    {
+      "key": "2|article|SW-WB-12-00",
+      "item": "2",
+      "component": "article",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:a940e029bb77967f8915005ad38905c0ac3044056f5a8a2d9215028fcdc702d0",
+      "isNew": false
+    },
+    {
+      "key": "2|desc|SW-WB-12-00",
+      "item": "2",
+      "component": "desc",
+      "screen": "SW-WB-12-00",
+      "base": "sha256:fef5b022b57c5e6b06cb633dfeebfbf3ff5e42d611b87a3ce8c309b02be23a8c",
+      "isNew": false
+    }
+  ],
+  "results": []
+}

@@ -1,0 +1,1480 @@
+{
+  "revision": 1522,
+  "nextScreenNo": {
+    "SW-WB": 16
+  },
+  "screens": {
+    "SW-WB-01-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0001",
+      "markers": {
+        "1": {
+          "title": "아이디 입력",
+          "actorRoom": 2,
+          "issuedBy": "r-0003"
+        },
+        "2": {
+          "title": "비밀번호 입력",
+          "actorRoom": 2,
+          "issuedBy": "r-0004"
+        },
+        "3": {
+          "title": "로그인 버튼",
+          "actorRoom": 2,
+          "issuedBy": "r-0005"
+        },
+        "4": {
+          "title": "데모 계정 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0006"
+        },
+        "5": {
+          "title": "오류 문구",
+          "actorRoom": 2,
+          "issuedBy": "r-0007"
+        }
+      },
+      "nextAvailable": 6,
+      "states": {
+        "error": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0002"
+        }
+      },
+      "overlays": {}
+    },
+    "SW-WB-02-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0008",
+      "markers": {
+        "1": {
+          "title": "메뉴",
+          "actorRoom": 2,
+          "issuedBy": "r-0013"
+        },
+        "2": {
+          "title": "주 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0014"
+        },
+        "3": {
+          "title": "계획 카드 열",
+          "actorRoom": 2,
+          "issuedBy": "r-0015"
+        },
+        "4": {
+          "title": "계획 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0016"
+        },
+        "5": {
+          "title": "한 일 카드 열",
+          "actorRoom": 2,
+          "issuedBy": "r-0017"
+        },
+        "6": {
+          "title": "한 일 직접 작성",
+          "actorRoom": 2,
+          "issuedBy": "r-0018"
+        },
+        "7": {
+          "title": "한 일로 옮기기",
+          "actorRoom": 2,
+          "issuedBy": "r-0019"
+        },
+        "8": {
+          "title": "주간 반영 체크",
+          "actorRoom": 2,
+          "issuedBy": "r-0020"
+        },
+        "9": {
+          "title": "카드 이동 기록",
+          "actorRoom": 2,
+          "issuedBy": "r-0021"
+        },
+        "10": {
+          "title": "과제 태그",
+          "actorRoom": 2,
+          "issuedBy": "r-0022"
+        },
+        "12": {
+          "title": "빈 보드 안내",
+          "actorRoom": 2,
+          "issuedBy": "r-0023"
+        },
+        "13": {
+          "title": "카드 구분",
+          "actorRoom": 2,
+          "issuedBy": "r-0024"
+        },
+        "14": {
+          "title": "제목·업무 내역",
+          "actorRoom": 2,
+          "issuedBy": "r-0025"
+        },
+        "15": {
+          "title": "목표일·완료일",
+          "actorRoom": 2,
+          "issuedBy": "r-0026"
+        },
+        "16": {
+          "title": "과제 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0027"
+        },
+        "17": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "r-0028"
+        },
+        "18": {
+          "title": "카드 검색",
+          "actorRoom": 2,
+          "issuedBy": "r-0029"
+        },
+        "19": {
+          "title": "검색 결과",
+          "actorRoom": 2,
+          "issuedBy": "r-0030"
+        },
+        "20": {
+          "title": "상태",
+          "actorRoom": 2,
+          "issuedBy": "r-0031"
+        },
+        "21": {
+          "title": "프로젝트·대상",
+          "actorRoom": 2,
+          "issuedBy": "r-0032"
+        },
+        "22": {
+          "title": "업무군",
+          "actorRoom": 2,
+          "issuedBy": "r-0033"
+        },
+        "23": {
+          "title": "업무군별 항목",
+          "actorRoom": 2,
+          "issuedBy": "r-0034"
+        },
+        "24": {
+          "title": "상태 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0035"
+        },
+        "25": {
+          "title": "빠른 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0036"
+        },
+        "26": {
+          "title": "카드 제목",
+          "actorRoom": 2,
+          "issuedBy": "r-0037"
+        },
+        "27": {
+          "title": "이월 안내",
+          "actorRoom": 2,
+          "issuedBy": "r-0038"
+        },
+        "28": {
+          "title": "이월 대상 목록",
+          "actorRoom": 2,
+          "issuedBy": "r-0039"
+        },
+        "29": {
+          "title": "이월 사유",
+          "actorRoom": 2,
+          "issuedBy": "r-0040"
+        },
+        "30": {
+          "title": "이월·취소",
+          "actorRoom": 2,
+          "issuedBy": "r-0041"
+        },
+        "31": {
+          "title": "이월 표시",
+          "actorRoom": 2,
+          "issuedBy": "r-0042"
+        },
+        "32": {
+          "title": "관련 링크",
+          "actorRoom": 2,
+          "issuedBy": "r-0043"
+        },
+        "33": {
+          "title": "출처",
+          "actorRoom": 2,
+          "issuedBy": "r-0044"
+        },
+        "34": {
+          "title": "업무 가져오기",
+          "actorRoom": 2,
+          "issuedBy": "g17-031"
+        },
+        "35": {
+          "title": "주간 반영 선택",
+          "actorRoom": 2,
+          "issuedBy": "g20-002"
+        },
+        "36": {
+          "title": "보기 전환",
+          "actorRoom": 2,
+          "issuedBy": "g20-003"
+        },
+        "37": {
+          "title": "리스트 보기",
+          "actorRoom": 2,
+          "issuedBy": "g20-004"
+        },
+        "38": {
+          "title": "리스트에서 한 일로",
+          "actorRoom": 2,
+          "issuedBy": "g20-005"
+        }
+      },
+      "nextAvailable": 39,
+      "states": {
+        "search": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0009"
+        },
+        "empty": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0010"
+        },
+        "list": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g20-001"
+        }
+      },
+      "overlays": {
+        "SW-WB-02-00--card-edit": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0011"
+        },
+        "SW-WB-02-00--carry-over": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0012"
+        }
+      }
+    },
+    "SW-WB-04-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0045",
+      "markers": {
+        "1": {
+          "title": "주차 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0046"
+        },
+        "2": {
+          "title": "정리 시점",
+          "actorRoom": 2,
+          "issuedBy": "r-0047"
+        },
+        "3": {
+          "title": "이번 주 한 일",
+          "actorRoom": 2,
+          "issuedBy": "r-0048"
+        },
+        "4": {
+          "title": "다음 주 계획",
+          "actorRoom": 2,
+          "issuedBy": "r-0049"
+        },
+        "5": {
+          "title": "과제 미연결 업무",
+          "actorRoom": 2,
+          "issuedBy": "r-0050"
+        },
+        "6": {
+          "title": "보드에서 고치기",
+          "actorRoom": 2,
+          "issuedBy": "r-0051"
+        },
+        "7": {
+          "title": "팀 반영 상태",
+          "actorRoom": 2,
+          "issuedBy": "r-0052"
+        }
+      },
+      "nextAvailable": 8,
+      "states": {},
+      "overlays": {}
+    },
+    "SW-WB-05-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0053",
+      "markers": {
+        "1": {
+          "title": "팀·주차 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0055"
+        },
+        "2": {
+          "title": "팀원별 기록 현황",
+          "actorRoom": 2,
+          "issuedBy": "r-0056"
+        },
+        "3": {
+          "title": "과제별 한 일 모음",
+          "actorRoom": 2,
+          "issuedBy": "r-0057"
+        },
+        "4": {
+          "title": "다음 주 계획 모음",
+          "actorRoom": 2,
+          "issuedBy": "r-0058"
+        },
+        "5": {
+          "title": "팀원 필터",
+          "actorRoom": 2,
+          "issuedBy": "r-0059"
+        },
+        "6": {
+          "title": "확정 버튼",
+          "actorRoom": 2,
+          "issuedBy": "r-0060"
+        },
+        "7": {
+          "title": "확정 정보",
+          "actorRoom": 2,
+          "issuedBy": "r-0061"
+        },
+        "8": {
+          "title": "AI 요약",
+          "actorRoom": 2,
+          "issuedBy": "r-0062"
+        },
+        "9": {
+          "title": "다시 만들기",
+          "actorRoom": 2,
+          "issuedBy": "r-0063"
+        },
+        "10": {
+          "title": "위클리 수정",
+          "actorRoom": 2,
+          "issuedBy": "g19-002"
+        },
+        "11": {
+          "title": "요약 문장 편집",
+          "actorRoom": 2,
+          "issuedBy": "g19-003"
+        },
+        "12": {
+          "title": "기록 편집",
+          "actorRoom": 2,
+          "issuedBy": "g19-004"
+        },
+        "13": {
+          "title": "뺀 항목·되돌리기",
+          "actorRoom": 2,
+          "issuedBy": "g19-005"
+        },
+        "14": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "g19-006"
+        },
+        "15": {
+          "title": "직책자 수정 표시",
+          "actorRoom": 2,
+          "issuedBy": "g19-007"
+        },
+        "16": {
+          "title": "항목 상세 내용",
+          "actorRoom": 2,
+          "issuedBy": "g21-002"
+        },
+        "17": {
+          "title": "기록 경위·관련 링크",
+          "actorRoom": 2,
+          "issuedBy": "g21-003"
+        },
+        "18": {
+          "title": "전체 펼치기·전체 닫기",
+          "actorRoom": 2,
+          "issuedBy": "g22-003"
+        }
+      },
+      "nextAvailable": 19,
+      "states": {
+        "confirmed": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0054"
+        },
+        "editing": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g19-001"
+        }
+      },
+      "overlays": {
+        "SW-WB-05-00--item-detail": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g21-001",
+          "deleted": true,
+          "deletedBy": "g22-001"
+        }
+      }
+    },
+    "SW-WB-06-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0064",
+      "markers": {
+        "1": {
+          "title": "본부·주차 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0066"
+        },
+        "2": {
+          "title": "팀별 확정 현황",
+          "actorRoom": 2,
+          "issuedBy": "r-0067"
+        },
+        "3": {
+          "title": "AI 요약",
+          "actorRoom": 2,
+          "issuedBy": "r-0068"
+        },
+        "4": {
+          "title": "팀 위클리 보기",
+          "actorRoom": 2,
+          "issuedBy": "r-0069"
+        },
+        "5": {
+          "title": "요약 근거 보기",
+          "actorRoom": 2,
+          "issuedBy": "r-0070"
+        },
+        "6": {
+          "title": "확정 버튼",
+          "actorRoom": 2,
+          "issuedBy": "r-0071"
+        },
+        "7": {
+          "title": "미확정 팀 안내",
+          "actorRoom": 2,
+          "issuedBy": "r-0072"
+        },
+        "8": {
+          "title": "요약 없음 안내",
+          "actorRoom": 2,
+          "issuedBy": "g18-008"
+        },
+        "9": {
+          "title": "과제별 기록",
+          "actorRoom": 2,
+          "issuedBy": "g18-009"
+        },
+        "10": {
+          "title": "위클리 수정",
+          "actorRoom": 2,
+          "issuedBy": "g19-009"
+        },
+        "11": {
+          "title": "요약 문장 편집",
+          "actorRoom": 2,
+          "issuedBy": "g19-010"
+        },
+        "12": {
+          "title": "기록 편집",
+          "actorRoom": 2,
+          "issuedBy": "g19-011"
+        },
+        "13": {
+          "title": "뺀 항목·되돌리기",
+          "actorRoom": 2,
+          "issuedBy": "g19-012"
+        },
+        "14": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "g19-013"
+        },
+        "15": {
+          "title": "직책자 수정 표시",
+          "actorRoom": 2,
+          "issuedBy": "g19-014"
+        },
+        "16": {
+          "title": "항목 상세 내용",
+          "actorRoom": 2,
+          "issuedBy": "g21-005",
+          "deleted": true,
+          "deletedBy": "g25-001"
+        },
+        "17": {
+          "title": "기록 경위·관련 링크",
+          "actorRoom": 2,
+          "issuedBy": "g21-006",
+          "deleted": true,
+          "deletedBy": "g25-002"
+        },
+        "18": {
+          "title": "전체 펼치기·전체 닫기",
+          "actorRoom": 2,
+          "issuedBy": "g22-004",
+          "deleted": true,
+          "deletedBy": "g25-003"
+        },
+        "19": {
+          "title": "확정 정보",
+          "actorRoom": 2,
+          "issuedBy": "g26-002"
+        }
+      },
+      "nextAvailable": 20,
+      "states": {
+        "not-ready": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0065"
+        },
+        "no-summary": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g18-007"
+        },
+        "editing": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g19-008"
+        },
+        "confirmed": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g26-001"
+        }
+      },
+      "overlays": {
+        "SW-WB-06-00--item-detail": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g21-004",
+          "deleted": true,
+          "deletedBy": "g22-002"
+        }
+      }
+    },
+    "SW-WB-07-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0073",
+      "markers": {
+        "1": {
+          "title": "주차 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0074"
+        },
+        "2": {
+          "title": "전사 과제별 기록 · 이번 주 연결된 기록 건수",
+          "actorRoom": 2,
+          "issuedBy": "r-0075"
+        },
+        "3": {
+          "title": "본부별 요약",
+          "actorRoom": 2,
+          "issuedBy": "r-0076"
+        },
+        "4": {
+          "title": "본부 위클리 보기",
+          "actorRoom": 2,
+          "issuedBy": "r-0077"
+        },
+        "5": {
+          "title": "주요 이슈·다음 주 계획",
+          "actorRoom": 2,
+          "issuedBy": "r-0078"
+        },
+        "6": {
+          "title": "본부 확정 현황",
+          "actorRoom": 2,
+          "issuedBy": "r-0079"
+        },
+        "7": {
+          "title": "본부별 과제별 기록",
+          "actorRoom": 2,
+          "issuedBy": "g18-012"
+        },
+        "8": {
+          "title": "요약 없음 안내",
+          "actorRoom": 2,
+          "issuedBy": "g18-013"
+        }
+      },
+      "nextAvailable": 9,
+      "states": {
+        "no-summary": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g18-011"
+        }
+      },
+      "overlays": {}
+    },
+    "SW-WB-08-00": {
+      "name": "팀 KPI",
+      "path": null,
+      "issuedBy": "r-0080",
+      "markers": {
+        "1": {
+          "title": "연도 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0082"
+        },
+        "2": {
+          "title": "레벨 탭",
+          "actorRoom": 2,
+          "issuedBy": "r-0083"
+        },
+        "3": {
+          "title": "과제 목록",
+          "actorRoom": 2,
+          "issuedBy": "r-0084"
+        },
+        "4": {
+          "title": "과제 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0085"
+        },
+        "5": {
+          "title": "연결 기록 수",
+          "actorRoom": 2,
+          "issuedBy": "r-0086"
+        },
+        "6": {
+          "title": "가상 데이터 표시",
+          "actorRoom": 2,
+          "issuedBy": "r-0087"
+        },
+        "7": {
+          "title": "과제명",
+          "actorRoom": 2,
+          "issuedBy": "r-0088"
+        },
+        "8": {
+          "title": "상위 매핑 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0089"
+        },
+        "10": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "r-0090"
+        },
+        "11": {
+          "title": "Target·설정근거",
+          "actorRoom": 2,
+          "issuedBy": "r-0091"
+        },
+        "12": {
+          "title": "Action plan",
+          "actorRoom": 2,
+          "issuedBy": "r-0092"
+        },
+        "13": {
+          "title": "Action plan 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0093"
+        },
+        "14": {
+          "title": "가중치",
+          "actorRoom": 2,
+          "issuedBy": "r-0094"
+        },
+        "15": {
+          "title": "Target·설정근거 입력",
+          "actorRoom": 2,
+          "issuedBy": "r-0095"
+        },
+        "16": {
+          "title": "Action plan 편집",
+          "actorRoom": 2,
+          "issuedBy": "r-0096"
+        },
+        "17": {
+          "title": "상위 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-003"
+        },
+        "18": {
+          "title": "팀원 과제 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-004"
+        },
+        "19": {
+          "title": "매핑 변경",
+          "actorRoom": 2,
+          "issuedBy": "k12-005"
+        },
+        "20": {
+          "title": "미연결·담당 없음 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-006"
+        },
+        "21": {
+          "title": "과제 유형",
+          "actorRoom": 2,
+          "issuedBy": "k13-027"
+        },
+        "22": {
+          "title": "과제 유형 선택",
+          "actorRoom": 2,
+          "issuedBy": "k13-028"
+        },
+        "23": {
+          "title": "가중치 규칙 안내",
+          "actorRoom": 2,
+          "issuedBy": "k13-029"
+        },
+        "24": {
+          "title": "연결된 하위 과제",
+          "actorRoom": 2,
+          "issuedBy": "k13-030"
+        }
+      },
+      "nextAvailable": 25,
+      "states": {},
+      "overlays": {
+        "SW-WB-08-00--kpi-edit": {
+          "label": "과제 추가·수정",
+          "actorRoom": 2,
+          "issuedBy": "r-0081"
+        }
+      }
+    },
+    "SW-WB-09-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0097",
+      "markers": {
+        "1": {
+          "title": "기본 업무군 지정",
+          "actorRoom": 2,
+          "issuedBy": "r-0099"
+        },
+        "2": {
+          "title": "카드 항목 구성",
+          "actorRoom": 2,
+          "issuedBy": "r-0100"
+        },
+        "3": {
+          "title": "항목 직접 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0101"
+        },
+        "4": {
+          "title": "적용 대상",
+          "actorRoom": 2,
+          "issuedBy": "r-0102"
+        },
+        "5": {
+          "title": "반복 업무 목록",
+          "actorRoom": 2,
+          "issuedBy": "r-0103"
+        },
+        "6": {
+          "title": "반복 업무 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0104"
+        },
+        "7": {
+          "title": "업무명",
+          "actorRoom": 2,
+          "issuedBy": "r-0105"
+        },
+        "8": {
+          "title": "반복 주기",
+          "actorRoom": 2,
+          "issuedBy": "r-0106"
+        },
+        "9": {
+          "title": "카드 생성 방식",
+          "actorRoom": 2,
+          "issuedBy": "r-0107"
+        },
+        "10": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "r-0108"
+        },
+        "11": {
+          "title": "항목 순서 변경",
+          "actorRoom": 2,
+          "issuedBy": "r-0109"
+        },
+        "12": {
+          "title": "항목 삭제",
+          "actorRoom": 2,
+          "issuedBy": "r-0110"
+        }
+      },
+      "nextAvailable": 13,
+      "states": {},
+      "overlays": {
+        "SW-WB-09-00--recurring-add": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0098"
+        }
+      }
+    },
+    "SW-WB-10-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0111",
+      "markers": {
+        "1": {
+          "title": "조직 트리",
+          "actorRoom": 2,
+          "issuedBy": "r-0113"
+        },
+        "2": {
+          "title": "계정 목록",
+          "actorRoom": 2,
+          "issuedBy": "r-0114"
+        },
+        "3": {
+          "title": "역할",
+          "actorRoom": 2,
+          "issuedBy": "r-0115"
+        },
+        "4": {
+          "title": "계정 추가",
+          "actorRoom": 2,
+          "issuedBy": "r-0116"
+        },
+        "5": {
+          "title": "위클리 정리 시점",
+          "actorRoom": 2,
+          "issuedBy": "r-0117"
+        },
+        "6": {
+          "title": "이름·아이디",
+          "actorRoom": 2,
+          "issuedBy": "r-0118"
+        },
+        "7": {
+          "title": "소속 조직",
+          "actorRoom": 2,
+          "issuedBy": "r-0119"
+        },
+        "8": {
+          "title": "역할 선택",
+          "actorRoom": 2,
+          "issuedBy": "r-0120"
+        },
+        "9": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "r-0121"
+        }
+      },
+      "nextAvailable": 10,
+      "states": {},
+      "overlays": {
+        "SW-WB-10-00--account-edit": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0112"
+        }
+      }
+    },
+    "SW-WB-11-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0122",
+      "markers": {
+        "1": {
+          "title": "연결 키 발급",
+          "actorRoom": 2,
+          "issuedBy": "r-0123"
+        },
+        "2": {
+          "title": "연결 키 표시",
+          "actorRoom": 2,
+          "issuedBy": "r-0124"
+        },
+        "3": {
+          "title": "연결 방법",
+          "actorRoom": 2,
+          "issuedBy": "r-0125"
+        },
+        "4": {
+          "title": "제공 기능",
+          "actorRoom": 2,
+          "issuedBy": "r-0126"
+        },
+        "5": {
+          "title": "업로드 이력",
+          "actorRoom": 2,
+          "issuedBy": "r-0127"
+        },
+        "6": {
+          "title": "연결 해제",
+          "actorRoom": 2,
+          "issuedBy": "r-0128"
+        },
+        "7": {
+          "title": "연동 방식 탭",
+          "actorRoom": 2,
+          "issuedBy": "r-0129"
+        },
+        "8": {
+          "title": "계정별 사용 범위 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-028"
+        }
+      },
+      "nextAvailable": 9,
+      "states": {},
+      "overlays": {}
+    },
+    "SW-WB-12-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "r-0130",
+      "markers": {
+        "1": {
+          "title": "연동 방식 탭",
+          "actorRoom": 2,
+          "issuedBy": "r-0132"
+        },
+        "2": {
+          "title": "AI 연결",
+          "actorRoom": 2,
+          "issuedBy": "r-0133",
+          "deleted": true,
+          "deletedBy": "a14-001"
+        },
+        "3": {
+          "title": "메일 계정 연결",
+          "actorRoom": 2,
+          "issuedBy": "r-0134",
+          "deleted": true,
+          "deletedBy": "a14-002"
+        },
+        "4": {
+          "title": "Jira 연결",
+          "actorRoom": 2,
+          "issuedBy": "r-0135",
+          "deleted": true,
+          "deletedBy": "a14-003"
+        },
+        "5": {
+          "title": "실행 시각",
+          "actorRoom": 2,
+          "issuedBy": "r-0136",
+          "deleted": true,
+          "deletedBy": "g17-001"
+        },
+        "6": {
+          "title": "지금 실행",
+          "actorRoom": 2,
+          "issuedBy": "r-0137",
+          "deleted": true,
+          "deletedBy": "g17-002"
+        },
+        "7": {
+          "title": "처리 규칙",
+          "actorRoom": 2,
+          "issuedBy": "r-0138"
+        },
+        "8": {
+          "title": "가져오기 이력",
+          "actorRoom": 2,
+          "issuedBy": "r-0139"
+        },
+        "9": {
+          "title": "연결 안내",
+          "actorRoom": 2,
+          "issuedBy": "r-0140",
+          "deleted": true,
+          "deletedBy": "a14-004"
+        },
+        "10": {
+          "title": "처음 준비 안내",
+          "actorRoom": 2,
+          "issuedBy": "a14-007"
+        },
+        "11": {
+          "title": "마지막 실행",
+          "actorRoom": 2,
+          "issuedBy": "a14-008",
+          "deleted": true,
+          "deletedBy": "g17-003"
+        },
+        "12": {
+          "title": "연결 프로그램 없음 안내",
+          "actorRoom": 2,
+          "issuedBy": "a14-009"
+        },
+        "13": {
+          "title": "가져오기 지시문",
+          "actorRoom": 2,
+          "issuedBy": "a15-001"
+        },
+        "14": {
+          "title": "지시문 사용 방식",
+          "actorRoom": 2,
+          "issuedBy": "a15-002"
+        },
+        "15": {
+          "title": "내 PC 연결 상태",
+          "actorRoom": 2,
+          "issuedBy": "g17-009"
+        },
+        "16": {
+          "title": "업무 가져오기 요청",
+          "actorRoom": 2,
+          "issuedBy": "g17-010"
+        },
+        "17": {
+          "title": "진행 중 표시",
+          "actorRoom": 2,
+          "issuedBy": "g17-011"
+        },
+        "18": {
+          "title": "후보 목록",
+          "actorRoom": 2,
+          "issuedBy": "g17-012"
+        },
+        "19": {
+          "title": "중복 후보 표시",
+          "actorRoom": 2,
+          "issuedBy": "g17-013"
+        },
+        "20": {
+          "title": "선택 저장",
+          "actorRoom": 2,
+          "issuedBy": "g17-014"
+        },
+        "21": {
+          "title": "CLI 로그인 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-015"
+        },
+        "22": {
+          "title": "한도 도달 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-016"
+        },
+        "23": {
+          "title": "사내망 조회 실패 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-017"
+        },
+        "24": {
+          "title": "후보 없음 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-018"
+        },
+        "25": {
+          "title": "계정별 사용 범위 안내",
+          "actorRoom": 2,
+          "issuedBy": "g17-019"
+        },
+        "26": {
+          "title": "기존 계획 완료 후보",
+          "actorRoom": 2,
+          "issuedBy": "g18-001"
+        },
+        "27": {
+          "title": "PC 전용 안내",
+          "actorRoom": 2,
+          "issuedBy": "g31-002"
+        }
+      },
+      "nextAvailable": 28,
+      "states": {
+        "not-connected": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "r-0131",
+          "deleted": true,
+          "deletedBy": "a14-005"
+        },
+        "not-installed": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "a14-006"
+        },
+        "running": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g17-020"
+        },
+        "cli-logout": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g17-021"
+        },
+        "limit-reached": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g17-022"
+        },
+        "network-fail": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g17-023"
+        },
+        "no-candidates": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g17-024"
+        },
+        "mobile": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g31-001"
+        }
+      },
+      "overlays": {}
+    },
+    "SW-WB-13-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "k12-009",
+      "markers": {
+        "1": {
+          "title": "연도 선택",
+          "actorRoom": 2,
+          "issuedBy": "k12-011"
+        },
+        "2": {
+          "title": "레벨 탭",
+          "actorRoom": 2,
+          "issuedBy": "k12-012"
+        },
+        "3": {
+          "title": "내 과제 목록",
+          "actorRoom": 2,
+          "issuedBy": "k12-013"
+        },
+        "4": {
+          "title": "상위 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-014"
+        },
+        "5": {
+          "title": "Action plan",
+          "actorRoom": 2,
+          "issuedBy": "k12-015"
+        },
+        "6": {
+          "title": "과제 추가",
+          "actorRoom": 2,
+          "issuedBy": "k12-016"
+        },
+        "7": {
+          "title": "상위 없음 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-017"
+        },
+        "8": {
+          "title": "가상 데이터 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-018"
+        },
+        "9": {
+          "title": "과제명",
+          "actorRoom": 2,
+          "issuedBy": "k12-019"
+        },
+        "10": {
+          "title": "상위 매핑 선택",
+          "actorRoom": 2,
+          "issuedBy": "k12-020"
+        },
+        "11": {
+          "title": "가중치·Target·설정근거 입력",
+          "actorRoom": 2,
+          "issuedBy": "k12-021"
+        },
+        "12": {
+          "title": "Action plan 편집",
+          "actorRoom": 2,
+          "issuedBy": "k12-022"
+        },
+        "13": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "k12-023"
+        },
+        "14": {
+          "title": "Target·설정근거",
+          "actorRoom": 2,
+          "issuedBy": "k13-031"
+        },
+        "15": {
+          "title": "과제 유형",
+          "actorRoom": 2,
+          "issuedBy": "k13-032"
+        },
+        "16": {
+          "title": "가중치 규칙 안내",
+          "actorRoom": 2,
+          "issuedBy": "k13-033"
+        },
+        "17": {
+          "title": "과제 유형 선택",
+          "actorRoom": 2,
+          "issuedBy": "k13-034"
+        }
+      },
+      "nextAvailable": 18,
+      "states": {},
+      "overlays": {
+        "SW-WB-13-00--kpi-edit": {
+          "label": "과제 추가·수정",
+          "actorRoom": 2,
+          "issuedBy": "k12-010"
+        }
+      }
+    },
+    "SW-WB-14-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "k12-024",
+      "markers": {
+        "1": {
+          "title": "연도 선택",
+          "actorRoom": 2,
+          "issuedBy": "k12-026"
+        },
+        "2": {
+          "title": "레벨 탭",
+          "actorRoom": 2,
+          "issuedBy": "k12-027"
+        },
+        "3": {
+          "title": "본부 과제 목록",
+          "actorRoom": 2,
+          "issuedBy": "k12-028"
+        },
+        "4": {
+          "title": "상위 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-029"
+        },
+        "5": {
+          "title": "연결된 팀 과제",
+          "actorRoom": 2,
+          "issuedBy": "k12-030"
+        },
+        "6": {
+          "title": "팀 과제 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-031"
+        },
+        "7": {
+          "title": "미연결·담당 없음 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-032"
+        },
+        "8": {
+          "title": "과제 추가",
+          "actorRoom": 2,
+          "issuedBy": "k12-033"
+        },
+        "9": {
+          "title": "가상 데이터 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-034"
+        },
+        "10": {
+          "title": "과제명",
+          "actorRoom": 2,
+          "issuedBy": "k12-035"
+        },
+        "11": {
+          "title": "상위 매핑 선택",
+          "actorRoom": 2,
+          "issuedBy": "k12-036"
+        },
+        "12": {
+          "title": "가중치·Target·설정근거 입력",
+          "actorRoom": 2,
+          "issuedBy": "k12-037"
+        },
+        "13": {
+          "title": "Action plan 편집",
+          "actorRoom": 2,
+          "issuedBy": "k12-038"
+        },
+        "14": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "k12-039"
+        },
+        "15": {
+          "title": "매핑 변경",
+          "actorRoom": 2,
+          "issuedBy": "k12-040"
+        },
+        "16": {
+          "title": "Target·설정근거",
+          "actorRoom": 2,
+          "issuedBy": "k13-035"
+        },
+        "17": {
+          "title": "Action plan",
+          "actorRoom": 2,
+          "issuedBy": "k13-036"
+        },
+        "18": {
+          "title": "과제 유형",
+          "actorRoom": 2,
+          "issuedBy": "k13-037"
+        },
+        "19": {
+          "title": "가중치 규칙 안내",
+          "actorRoom": 2,
+          "issuedBy": "k13-038"
+        },
+        "20": {
+          "title": "과제 유형 선택",
+          "actorRoom": 2,
+          "issuedBy": "k13-039"
+        }
+      },
+      "nextAvailable": 21,
+      "states": {},
+      "overlays": {
+        "SW-WB-14-00--kpi-edit": {
+          "label": "과제 추가·수정",
+          "actorRoom": 2,
+          "issuedBy": "k12-025"
+        }
+      }
+    },
+    "SW-WB-15-00": {
+      "name": null,
+      "path": null,
+      "issuedBy": "k12-041",
+      "markers": {
+        "1": {
+          "title": "연도 선택",
+          "actorRoom": 2,
+          "issuedBy": "k12-043"
+        },
+        "2": {
+          "title": "레벨 탭",
+          "actorRoom": 2,
+          "issuedBy": "k12-044"
+        },
+        "3": {
+          "title": "전사 과제 목록",
+          "actorRoom": 2,
+          "issuedBy": "k12-045"
+        },
+        "4": {
+          "title": "연결된 본부 과제",
+          "actorRoom": 2,
+          "issuedBy": "k12-046"
+        },
+        "5": {
+          "title": "본부 과제 매핑",
+          "actorRoom": 2,
+          "issuedBy": "k12-047"
+        },
+        "6": {
+          "title": "하위 펼치기",
+          "actorRoom": 2,
+          "issuedBy": "k12-048"
+        },
+        "7": {
+          "title": "미연결·담당 없음 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-049"
+        },
+        "8": {
+          "title": "과제 추가",
+          "actorRoom": 2,
+          "issuedBy": "k12-050"
+        },
+        "9": {
+          "title": "가상 데이터 표시",
+          "actorRoom": 2,
+          "issuedBy": "k12-051"
+        },
+        "10": {
+          "title": "매핑 변경",
+          "actorRoom": 2,
+          "issuedBy": "k12-052"
+        },
+        "11": {
+          "title": "과제명",
+          "actorRoom": 2,
+          "issuedBy": "k12-053"
+        },
+        "12": {
+          "title": "가중치·Target·설정근거 입력",
+          "actorRoom": 2,
+          "issuedBy": "k12-054"
+        },
+        "13": {
+          "title": "Action plan 편집",
+          "actorRoom": 2,
+          "issuedBy": "k12-055"
+        },
+        "14": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "k12-056"
+        },
+        "15": {
+          "title": "Target·설정근거",
+          "actorRoom": 2,
+          "issuedBy": "k13-040"
+        },
+        "16": {
+          "title": "Action plan",
+          "actorRoom": 2,
+          "issuedBy": "k13-041"
+        },
+        "17": {
+          "title": "과제 유형",
+          "actorRoom": 2,
+          "issuedBy": "k13-042"
+        },
+        "18": {
+          "title": "가중치 규칙 안내",
+          "actorRoom": 2,
+          "issuedBy": "k13-043"
+        },
+        "19": {
+          "title": "과제 유형 선택",
+          "actorRoom": 2,
+          "issuedBy": "k13-044"
+        }
+      },
+      "nextAvailable": 20,
+      "states": {},
+      "overlays": {
+        "SW-WB-15-00--kpi-edit": {
+          "label": "과제 추가·수정",
+          "actorRoom": 2,
+          "issuedBy": "k12-042"
+        }
+      }
+    }
+  },
+  "hash": "sha256:0ea2a804da24a5d2122f47d856e7a94389d2a78b18b67e2a7b6878279d4e4178"
+}

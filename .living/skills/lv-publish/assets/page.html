@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{PAGE_TITLE}}</title>
+  <!-- 템플릿 안내(복사 후 삭제): 공통 CSS는 structure.yml css 순서 그대로 -->
+  <link rel="stylesheet" href="resources/css/reset.css">
+  <link rel="stylesheet" href="resources/css/base.css">
+  <!-- 템플릿 안내(복사 후 삭제): 페이지 전용 CSS(pageCss)는 공통 뒤에 -->
+</head>
+<body data-screen-id="{{SCREEN_ID}}">
+  <main class="page">
+    <!-- 템플릿 안내(복사 후 삭제): 기획서 마커와 같은 의미의 요소에 같은 마커 번호, void 요소는 감싸는 컨테이너에 -->
+    <div class="field" id="exampleField" data-m="1">
+      <label for="example">{{LABEL}}</label>
+      <input id="example" type="text">
+    </div>
+    <button type="button" class="btn btn--primary" id="exampleSubmit">{{BUTTON}}</button>
+    <a href="{{NEXT_PAGE}}.html">{{LINK}}</a>
+  </main>
+  <!-- 템플릿 안내(복사 후 삭제): 공통 JS는 structure.yml js 순서 그대로, 페이지 전용 JS(pageJs)는 뒤에 -->
+  <script src="resources/js/common.js"></script>
+  <script>
+    /* DEMO: 버튼을 누르면 바로 다음 페이지로 이동 | 교체: 입력 검증 API 결과로 분기 */
+    document.getElementById('exampleSubmit').addEventListener('click', function () {
+      location.href = '{{NEXT_PAGE}}.html';
+    });
+  </script>
+</body>
+</html>

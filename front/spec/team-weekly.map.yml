@@ -1,0 +1,28 @@
+screenId: "SW-WB-05-00"
+page: "team-weekly.html"
+markers:
+  1: "#teamPick"
+  2: "#memberStat"
+  3: "#doneAll"
+  4: "#planAll"
+  5: "#memberFilter"
+  6: "#confirmBtn"
+  7: "#confirmInfo"
+  8: "#aiSummary"
+  9: "#regenBtn"
+  10: "#editBtn"
+  11: "#sumEdit"
+  12: "#recEdit"
+  13: "#removedBox"
+  14: "#editActions"
+  15: "#editedMark"
+  16: "#itemDetail"
+  17: "#itemTrail"
+  18: "#expandAll"
+states:
+  confirmed:
+    apply:
+      - call weeklyState("confirmed")
+  editing:
+    apply:
+      - call weeklyState("editing")

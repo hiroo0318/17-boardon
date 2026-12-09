@@ -1,0 +1,70 @@
+{
+  "id": "w-900b947a7b#3",
+  "n": 3,
+  "kind": "build",
+  "at": "2026-12-07T11:59:38.985Z",
+  "operation": null,
+  "targetRooms": null,
+  "approvedScreens": null,
+  "inheritedFrom": null,
+  "declaration": null,
+  "items": [
+    {
+      "id": "verify:3/front",
+      "kind": "auto",
+      "check": "형식 검증 — pub-verify check front --binding"
+    }
+  ],
+  "counts": {
+    "auto": 1,
+    "manual": 0,
+    "unverified": 0
+  },
+  "snapshot": {
+    "items": [
+      "3/front"
+    ],
+    "inputs": [
+      {
+        "item": "3/front",
+        "rel": "front",
+        "kind": "3"
+      }
+    ],
+    "files": {
+      "front/board.html": "29a286913b2a7eefecc036b01781f432b4456b7cd1e5543dc5913e602672563b",
+      "front/resources/css/app.css": "2e0a2ce2b1905f4fbbf6f5a6cc5f1640244251a3b9da876a0579559970085998",
+      "front/resources/css/base.css": "9b43d1187fe30bef577163687d0fe82adad8ea134b1b81db14aecefd14b6f447",
+      "front/resources/css/board.css": "24ebb6d3b9bedda05f319d5bb170703c9ec578225ed7e91f9f0c37e5cb2c4472",
+      "front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
+      "front/resources/js/board.js": "54a914b77ed414b787ca10e09e85388fb77bb02401ea5a29f283d427acb44302",
+      "front/resources/js/common.js": "7eab38bbed38a4a084a7389ad4851e0f355e2821ed7545b962edd74f9200f3f5",
+      "front/spec/board.map.yml": "fd8a4fe62feb45d5e81f694eff404275c55279665d20eba5b9f0c29df33a5a69",
+      "front/spec/components.md": "f21a96fb902bc6006ee687f4cc64a4cee888378310a4875d09774317dbd53b6c",
+      "front/spec/structure.yml": "6174a0c5135c71b0483494843398259eb6d4a826ed65855e9044896748882ed9"
+    },
+    "components": {
+      "3/front|page|SW-WB-02-00": "29a286913b2a7eefecc036b01781f432b4456b7cd1e5543dc5913e602672563b",
+      "3/front|map|SW-WB-02-00": "fd8a4fe62feb45d5e81f694eff404275c55279665d20eba5b9f0c29df33a5a69",
+      "3/front|channel-assets|*": "sha256:b0af100de246bf6db12e6c169b6908637c1deda198b8f79c984fb06a0389e459"
+    },
+    "exports": {},
+    "parts": {},
+    "binding": {
+      "log": {
+        "size": 225881,
+        "sha256": "sha256:e098111618bf1a4cd8b1997d8024bd9a48a016f15d7935566b268128624be02c"
+      },
+      "registry": "sha256:690e27b93dd41cb22c87d310b81e072bb2814690acd7dc06095c2898ea2857df",
+      "manifests": {},
+      "operation": null
+    }
+  },
+  "queue": {
+    "ready": [],
+    "resolved": [],
+    "failed": [],
+    "unchanged": [],
+    "left": []
+  }
+}

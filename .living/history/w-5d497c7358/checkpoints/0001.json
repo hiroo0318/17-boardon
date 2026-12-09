@@ -1,0 +1,640 @@
+{
+  "id": "w-5d497c7358#1",
+  "n": 1,
+  "kind": "apply",
+  "at": "2026-12-08T08:51:33.457Z",
+  "operation": "e8123902-fe7b-40df-b2a6-63d5036fb98a",
+  "targetRooms": [
+    "3"
+  ],
+  "approvedScreens": [
+    "SW-WB-01-00",
+    "SW-WB-02-00",
+    "SW-WB-04-00",
+    "SW-WB-05-00",
+    "SW-WB-06-00",
+    "SW-WB-07-00",
+    "SW-WB-08-00",
+    "SW-WB-09-00",
+    "SW-WB-10-00",
+    "SW-WB-11-00",
+    "SW-WB-12-00",
+    "SW-WB-13-00",
+    "SW-WB-14-00",
+    "SW-WB-15-00"
+  ],
+  "inheritedFrom": null,
+  "declaration": {
+    "openedAt": "2026-12-08T08:31:31.562Z",
+    "base": "기준선",
+    "screens": [
+      "SW-WB-01-00",
+      "SW-WB-02-00",
+      "SW-WB-04-00",
+      "SW-WB-05-00",
+      "SW-WB-06-00",
+      "SW-WB-07-00",
+      "SW-WB-08-00",
+      "SW-WB-13-00",
+      "SW-WB-14-00",
+      "SW-WB-15-00",
+      "SW-WB-09-00",
+      "SW-WB-10-00",
+      "SW-WB-11-00",
+      "SW-WB-12-00"
+    ],
+    "entries": [
+      {
+        "key": "3/front|page|SW-WB-01-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-01-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-01-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-01-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-02-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-02-00",
+        "base": "29a286913b2a7eefecc036b01781f432b4456b7cd1e5543dc5913e602672563b",
+        "isNew": false
+      },
+      {
+        "key": "3/front|map|SW-WB-02-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-02-00",
+        "base": "fd8a4fe62feb45d5e81f694eff404275c55279665d20eba5b9f0c29df33a5a69",
+        "isNew": false
+      },
+      {
+        "key": "3/front|page|SW-WB-04-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-04-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-04-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-04-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-05-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-05-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-05-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-05-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-06-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-06-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-06-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-06-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-07-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-07-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-07-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-07-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-08-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-08-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-08-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-08-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-13-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-13-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-13-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-13-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-14-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-14-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-14-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-14-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-15-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-15-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-15-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-15-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-09-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-09-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-09-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-09-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-10-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-10-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-10-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-10-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-11-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-11-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-11-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-11-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|page|SW-WB-12-00",
+        "item": "3/front",
+        "component": "page",
+        "screen": "SW-WB-12-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|map|SW-WB-12-00",
+        "item": "3/front",
+        "component": "map",
+        "screen": "SW-WB-12-00",
+        "base": null,
+        "isNew": true
+      },
+      {
+        "key": "3/front|channel-assets|*",
+        "item": "3/front",
+        "component": "channel-assets",
+        "screen": null,
+        "base": "sha256:b0af100de246bf6db12e6c169b6908637c1deda198b8f79c984fb06a0389e459",
+        "isNew": false
+      }
+    ],
+    "results": [
+      {
+        "id": "result:1",
+        "text": "14개 화면이 디자인 시안 B(카드형·삼구 CI 녹색)와 기획서 v1.3.0 3영역 왼쪽 메뉴대로 보인다",
+        "screens": [
+          "SW-WB-01-00",
+          "SW-WB-02-00",
+          "SW-WB-04-00",
+          "SW-WB-05-00",
+          "SW-WB-06-00",
+          "SW-WB-07-00",
+          "SW-WB-08-00",
+          "SW-WB-13-00",
+          "SW-WB-14-00",
+          "SW-WB-15-00",
+          "SW-WB-09-00",
+          "SW-WB-10-00",
+          "SW-WB-11-00",
+          "SW-WB-12-00"
+        ],
+        "channel": "front",
+        "sections": [
+          3
+        ],
+        "obligation": "ob-015"
+      }
+    ],
+    "closedAt": "2026-12-08T08:51:33.457Z"
+  },
+  "items": [
+    {
+      "id": "3/front|page|SW-WB-01-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d"
+    },
+    {
+      "id": "3/front|map|SW-WB-01-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72"
+    },
+    {
+      "id": "3/front|page|SW-WB-02-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "29a286913b2a7eefecc036b01781f432b4456b7cd1e5543dc5913e602672563b",
+      "current": "fab95aaa17f7882aff5fb3b073fb5284bb1505b05580bac5708ae57d96ef5d4e"
+    },
+    {
+      "id": "3/front|map|SW-WB-02-00",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "fd8a4fe62feb45d5e81f694eff404275c55279665d20eba5b9f0c29df33a5a69",
+      "current": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d"
+    },
+    {
+      "id": "3/front|page|SW-WB-04-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f"
+    },
+    {
+      "id": "3/front|map|SW-WB-04-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e"
+    },
+    {
+      "id": "3/front|page|SW-WB-05-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "99e2fc57e7992919477c1147dc34c0a99a1cd708ce86795ed896abaf94ff69a3"
+    },
+    {
+      "id": "3/front|map|SW-WB-05-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72"
+    },
+    {
+      "id": "3/front|page|SW-WB-06-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "81b620aed2d14e9c40e10f2f1b2a6b27c851644efc7a4b97e0cdc437e43f0fbd"
+    },
+    {
+      "id": "3/front|map|SW-WB-06-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "df1e5421fab588a8fdc7258fa4f23cc0c02c69f0b7c4a9506b5ad6ffd4c9fbda"
+    },
+    {
+      "id": "3/front|page|SW-WB-07-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "a8b9969339d16c86c34a7a82b47c3e645f465396dbabf80060f746f91156ddee"
+    },
+    {
+      "id": "3/front|map|SW-WB-07-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a"
+    },
+    {
+      "id": "3/front|page|SW-WB-08-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "2de9eb73e1cada017690b54e649adc8ab20a7bd51295c20b3c41f74316d50e0c"
+    },
+    {
+      "id": "3/front|map|SW-WB-08-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1"
+    },
+    {
+      "id": "3/front|page|SW-WB-13-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "4c8d8517064738a3bc8e4d746e501a3969bef13f5b7e15e4a4ab631c1300f97e"
+    },
+    {
+      "id": "3/front|map|SW-WB-13-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14"
+    },
+    {
+      "id": "3/front|page|SW-WB-14-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "2b3237ed8d4579e52d310dc1e706d9b4339611bd7c977a48983013d804bdd5cb"
+    },
+    {
+      "id": "3/front|map|SW-WB-14-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8"
+    },
+    {
+      "id": "3/front|page|SW-WB-15-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "2aae9f780ccab9ed17c3004c68ea272bdebe9c85eee6bb43674e915d6c0483ec"
+    },
+    {
+      "id": "3/front|map|SW-WB-15-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf"
+    },
+    {
+      "id": "3/front|page|SW-WB-09-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "37e2f29e74b213f423c11711b985d47de6ad9fa4ad584c6e0393fe4b5558d3f9"
+    },
+    {
+      "id": "3/front|map|SW-WB-09-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5"
+    },
+    {
+      "id": "3/front|page|SW-WB-10-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "f7f2cae26384bca38048086c1dbb1495e15402cec5fe5d414d4d295cdcf24373"
+    },
+    {
+      "id": "3/front|map|SW-WB-10-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8"
+    },
+    {
+      "id": "3/front|page|SW-WB-11-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "7b0988cad52ea92f0d18df7d0fba2a42177bdf3daf2dcb892e5a303beff2437f"
+    },
+    {
+      "id": "3/front|map|SW-WB-11-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd"
+    },
+    {
+      "id": "3/front|page|SW-WB-12-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "35712d6a168caf61ca8fda07b85dd11d692efe220422d46620e95eb54e99afcb"
+    },
+    {
+      "id": "3/front|map|SW-WB-12-00",
+      "kind": "auto",
+      "check": "신규 — 존재·형식만 확인(자동 이행 확인 없음)",
+      "base": null,
+      "current": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b"
+    },
+    {
+      "id": "3/front|channel-assets|*",
+      "kind": "auto",
+      "check": "선언 이행(기준 대비 변경)",
+      "base": "sha256:b0af100de246bf6db12e6c169b6908637c1deda198b8f79c984fb06a0389e459",
+      "current": "sha256:f9ae26a31304993f928ffbb6d38c52495c0bd36222daf48ee52e75a87f413dd3"
+    },
+    {
+      "id": "verify:3/front",
+      "kind": "auto",
+      "check": "형식 검증 — pub-verify check front --binding --operation"
+    },
+    {
+      "id": "result:1",
+      "obligation": "ob-015",
+      "kind": "unverified",
+      "text": "14개 화면이 디자인 시안 B(카드형·삼구 CI 녹색)와 기획서 v1.3.0 3영역 왼쪽 메뉴대로 보인다"
+    }
+  ],
+  "counts": {
+    "auto": 30,
+    "manual": 0,
+    "unverified": 1
+  },
+  "snapshot": {
+    "items": [
+      "3/front"
+    ],
+    "inputs": [
+      {
+        "item": "3/front",
+        "rel": "front",
+        "kind": "3"
+      }
+    ],
+    "files": {
+      "front/accounts.html": "f7f2cae26384bca38048086c1dbb1495e15402cec5fe5d414d4d295cdcf24373",
+      "front/ai-connect.html": "7b0988cad52ea92f0d18df7d0fba2a42177bdf3daf2dcb892e5a303beff2437f",
+      "front/board.html": "fab95aaa17f7882aff5fb3b073fb5284bb1505b05580bac5708ae57d96ef5d4e",
+      "front/company.html": "a8b9969339d16c86c34a7a82b47c3e645f465396dbabf80060f746f91156ddee",
+      "front/division-weekly.html": "81b620aed2d14e9c40e10f2f1b2a6b27c851644efc7a4b97e0cdc437e43f0fbd",
+      "front/import.html": "35712d6a168caf61ca8fda07b85dd11d692efe220422d46620e95eb54e99afcb",
+      "front/kpi-company.html": "2aae9f780ccab9ed17c3004c68ea272bdebe9c85eee6bb43674e915d6c0483ec",
+      "front/kpi-division.html": "2b3237ed8d4579e52d310dc1e706d9b4339611bd7c977a48983013d804bdd5cb",
+      "front/kpi-personal.html": "4c8d8517064738a3bc8e4d746e501a3969bef13f5b7e15e4a4ab631c1300f97e",
+      "front/kpi-team.html": "2de9eb73e1cada017690b54e649adc8ab20a7bd51295c20b3c41f74316d50e0c",
+      "front/login.html": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "front/my-weekly.html": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f",
+      "front/resources/css/app.css": "2896fcfe962d118c4b1fe1c62a5a90a33d49e41233ac64270160da7290484389",
+      "front/resources/css/base.css": "633a72c7eaebf89738b09710a5e23b4e8e1171f40f284a1c92ab6cea06f0268b",
+      "front/resources/css/board.css": "d23cb388be04307473b22350515a7a85604366de63a48536f8ffd2d7d92f5794",
+      "front/resources/css/kpi.css": "1af24c559b75891c8c6f6ac2dee1f80b42924a4c9e41c7a4adeefa55eb993fec",
+      "front/resources/css/login.css": "3ae37c28178ed647db6ca7c79945b63bfe307136d8774f9cf6d5346a926e63b1",
+      "front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
+      "front/resources/css/settings.css": "32fd77af4a30d56d4a671b66248e139eb2b139876a399a2be78fe5c75803499b",
+      "front/resources/css/weekly.css": "dc26cc5f6ed87073338308e6cb756dd2d2e68a4ab83f32c8bdd0b4df9dbb5d5d",
+      "front/resources/js/board.js": "163852d719e6447db19cdff5459f48aede599204f259a0226fa950c80e8eecba",
+      "front/resources/js/common.js": "6cfcd7832512d76d50fcfcf648280d3c787792a48c465046b985a7fcdee6257e",
+      "front/resources/js/import.js": "96071ac365dda415fe087659bfec6d95cdeb472b8fd99ee4bfe8eb436ef6bef1",
+      "front/resources/js/kpi.js": "917e7b5f7d519884975cf1e2fcb9dfd3000d1e58a26353888da90f3625d73348",
+      "front/resources/js/login.js": "0264be442126376f7e825d8a80657c5612d97e85abe684e647e0999e16597110",
+      "front/resources/js/settings.js": "5698807f3996d4d655805fe8420f43f376b5ce541737f6fb769232f3e281fa77",
+      "front/resources/js/weekly.js": "f8ac43c0df1fd6e2d078b325b49e9010ed5b0c36bce73b96202f1fffc1122385",
+      "front/spec/accounts.map.yml": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8",
+      "front/spec/ai-connect.map.yml": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd",
+      "front/spec/board.map.yml": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d",
+      "front/spec/company.map.yml": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
+      "front/spec/components.md": "723babdf972ac6058cf7407be20f31f1547dd6d85dbc79673fdc94820b026cf8",
+      "front/spec/division-weekly.map.yml": "df1e5421fab588a8fdc7258fa4f23cc0c02c69f0b7c4a9506b5ad6ffd4c9fbda",
+      "front/spec/import.map.yml": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b",
+      "front/spec/kpi-company.map.yml": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf",
+      "front/spec/kpi-division.map.yml": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
+      "front/spec/kpi-personal.map.yml": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
+      "front/spec/kpi-team.map.yml": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
+      "front/spec/login.map.yml": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "front/spec/my-weekly.map.yml": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
+      "front/spec/structure.map.yml": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
+      "front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e",
+      "front/spec/team-weekly.map.yml": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
+      "front/structure.html": "37e2f29e74b213f423c11711b985d47de6ad9fa4ad584c6e0393fe4b5558d3f9",
+      "front/team-weekly.html": "99e2fc57e7992919477c1147dc34c0a99a1cd708ce86795ed896abaf94ff69a3"
+    },
+    "components": {
+      "3/front|page|SW-WB-10-00": "f7f2cae26384bca38048086c1dbb1495e15402cec5fe5d414d4d295cdcf24373",
+      "3/front|page|SW-WB-11-00": "7b0988cad52ea92f0d18df7d0fba2a42177bdf3daf2dcb892e5a303beff2437f",
+      "3/front|page|SW-WB-02-00": "fab95aaa17f7882aff5fb3b073fb5284bb1505b05580bac5708ae57d96ef5d4e",
+      "3/front|page|SW-WB-07-00": "a8b9969339d16c86c34a7a82b47c3e645f465396dbabf80060f746f91156ddee",
+      "3/front|page|SW-WB-06-00": "81b620aed2d14e9c40e10f2f1b2a6b27c851644efc7a4b97e0cdc437e43f0fbd",
+      "3/front|page|SW-WB-12-00": "35712d6a168caf61ca8fda07b85dd11d692efe220422d46620e95eb54e99afcb",
+      "3/front|page|SW-WB-15-00": "2aae9f780ccab9ed17c3004c68ea272bdebe9c85eee6bb43674e915d6c0483ec",
+      "3/front|page|SW-WB-14-00": "2b3237ed8d4579e52d310dc1e706d9b4339611bd7c977a48983013d804bdd5cb",
+      "3/front|page|SW-WB-13-00": "4c8d8517064738a3bc8e4d746e501a3969bef13f5b7e15e4a4ab631c1300f97e",
+      "3/front|page|SW-WB-08-00": "2de9eb73e1cada017690b54e649adc8ab20a7bd51295c20b3c41f74316d50e0c",
+      "3/front|page|SW-WB-01-00": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "3/front|page|SW-WB-04-00": "19ce6b7aec7fa1bfd78299270896f89a6844ba2b9f4c96dce10e73d6d8d0b45f",
+      "3/front|map|SW-WB-10-00": "4059ab794d883d2924edf265d479351657d2358f1154c844cd8c906b851421d8",
+      "3/front|map|SW-WB-11-00": "547a45c52befa47b71ebbb68bb8983b30b2053beabc738d49c1d6720b993adbd",
+      "3/front|map|SW-WB-02-00": "8454bac4d423ce4d5f43cb0f524d0d7a4779ff4cec7d77b07c4fe3b76eb4d09d",
+      "3/front|map|SW-WB-07-00": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
+      "3/front|map|SW-WB-06-00": "df1e5421fab588a8fdc7258fa4f23cc0c02c69f0b7c4a9506b5ad6ffd4c9fbda",
+      "3/front|map|SW-WB-12-00": "d7bc88bcbb687a8b13dc04b39f977a975a85d2a074764d03d623ed446658989b",
+      "3/front|map|SW-WB-15-00": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf",
+      "3/front|map|SW-WB-14-00": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
+      "3/front|map|SW-WB-13-00": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
+      "3/front|map|SW-WB-08-00": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
+      "3/front|map|SW-WB-01-00": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "3/front|map|SW-WB-04-00": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
+      "3/front|map|SW-WB-09-00": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
+      "3/front|map|SW-WB-05-00": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
+      "3/front|page|SW-WB-09-00": "37e2f29e74b213f423c11711b985d47de6ad9fa4ad584c6e0393fe4b5558d3f9",
+      "3/front|page|SW-WB-05-00": "99e2fc57e7992919477c1147dc34c0a99a1cd708ce86795ed896abaf94ff69a3",
+      "3/front|channel-assets|*": "sha256:f9ae26a31304993f928ffbb6d38c52495c0bd36222daf48ee52e75a87f413dd3"
+    },
+    "exports": {},
+    "parts": {},
+    "binding": {
+      "log": {
+        "size": 252901,
+        "sha256": "sha256:6e3ac541a0af07dae72bed7f654f7916f0939e43b98e77a2c3f3c5db3720e9d7"
+      },
+      "registry": "sha256:a62519f83ee0d8aa944d7aee9d655d3c0eda0760b43228efb1a21939876d6b6c",
+      "manifests": {
+        "e8123902-fe7b-40df-b2a6-63d5036fb98a.json": "sha256:ca7bea781cc62ddd748d9347cc8c4d4a240791c41a3e95cb19e6861af97e1118"
+      },
+      "operation": "e8123902-fe7b-40df-b2a6-63d5036fb98a"
+    }
+  },
+  "queue": {
+    "ready": [],
+    "resolved": [],
+    "failed": [],
+    "unchanged": [],
+    "left": []
+  }
+}

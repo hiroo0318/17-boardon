@@ -1,0 +1,10 @@
+{
+  "name": "desc-verify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "흐름 B 기획 원본(기획섹션/{page}.desc.md) 검증기 — 식별자 추출(binding verify --ids 입력)·문법 검사·§4B-3 내보내기(계약 §4A-6·§4-8)",
+  "bin": { "desc-verify": "bin/desc-verify.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "yaml": "^2.5.0", "marked": "^14.1.0" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

@@ -1,0 +1,63 @@
+screenId: "SW-WB-02-00"
+page: "board.html"
+markers:
+  1: "#gnb"
+  2: "#weekNav"
+  3: "#planCol"
+  4: "#addPlan"
+  5: "#doneCol"
+  6: "#addDone"
+  7: "#cardP1Grip"
+  8: "#cardD1Check"
+  9: "#cardD1How"
+  10: "#cardP1Kpi"
+  12: "#emptyBox"
+  13: "#fKind"
+  14: "#fTitle"
+  15: "#fDate"
+  16: "#fKpi"
+  17: "#cardPanelActions"
+  18: "#searchBar"
+  19: "#searchResult"
+  20: "#cardP1Status"
+  21: "#cardP1Proj"
+  22: "#fGroup"
+  23: "#fWgFields"
+  24: "#fStatus"
+  25: "#planQuick"
+  26: "#cardP1Title"
+  27: "#carryNotice"
+  28: "#carryList"
+  29: "#carryReasonField"
+  30: "#carryActions"
+  31: "#carryChipWrap"
+  32: "#fLinks"
+  33: "#cardD3Source"
+  34: "#importBtn"
+  35: "#fWeekly"
+  36: "#viewToggle"
+  37: "#listView"
+  38: "#rowDone1"
+overlays:
+  SW-WB-02-00--card-edit:
+    selector: "#cardPanel"
+    open:
+      - click "#addPlan"
+    close:
+      - click "#cardCancel"
+  SW-WB-02-00--carry-over:
+    selector: "#carryModal"
+    open:
+      - click "#carryOpen"
+    close:
+      - click "#carryCancel"
+states:
+  search:
+    apply:
+      - call boardState("search")
+  empty:
+    apply:
+      - call boardState("empty")
+  list:
+    apply:
+      - call boardState("list")

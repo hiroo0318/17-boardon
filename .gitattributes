@@ -1,0 +1,84 @@
+# living:start — Living Plan 하네스 관리 구간(고치지 않는다 — living upgrade가 갱신한다. 구간 밖은 자유)
+# 하네스가 해시로 대조하는 파일의 줄바꿈 고정: 기본 변환 없음(바이너리 그대로) · 텍스트 LF · .cmd CRLF
+/.living/** -text
+/.living/**/*.js text eol=lf
+/.living/**/*.cjs text eol=lf
+/.living/**/*.mjs text eol=lf
+/.living/**/*.ts text eol=lf
+/.living/**/*.json text eol=lf
+/.living/**/*.jsonl text eol=lf
+/.living/**/*.md text eol=lf
+/.living/**/*.markdown text eol=lf
+/.living/**/*.yml text eol=lf
+/.living/**/*.yaml text eol=lf
+/.living/**/*.html text eol=lf
+/.living/**/*.htm text eol=lf
+/.living/**/*.css text eol=lf
+/.living/**/*.svg text eol=lf
+/.living/**/*.txt text eol=lf
+/.living/**/*.sh text eol=lf
+/.living/**/*.map text eol=lf
+/.living/**/*.cmd text eol=crlf
+/.claude/skills/** -text
+/.claude/skills/**/*.js text eol=lf
+/.claude/skills/**/*.cjs text eol=lf
+/.claude/skills/**/*.mjs text eol=lf
+/.claude/skills/**/*.ts text eol=lf
+/.claude/skills/**/*.json text eol=lf
+/.claude/skills/**/*.jsonl text eol=lf
+/.claude/skills/**/*.md text eol=lf
+/.claude/skills/**/*.markdown text eol=lf
+/.claude/skills/**/*.yml text eol=lf
+/.claude/skills/**/*.yaml text eol=lf
+/.claude/skills/**/*.html text eol=lf
+/.claude/skills/**/*.htm text eol=lf
+/.claude/skills/**/*.css text eol=lf
+/.claude/skills/**/*.svg text eol=lf
+/.claude/skills/**/*.txt text eol=lf
+/.claude/skills/**/*.sh text eol=lf
+/.claude/skills/**/*.map text eol=lf
+/.claude/skills/**/*.cmd text eol=crlf
+/.agents/skills/** -text
+/.agents/skills/**/*.js text eol=lf
+/.agents/skills/**/*.cjs text eol=lf
+/.agents/skills/**/*.mjs text eol=lf
+/.agents/skills/**/*.ts text eol=lf
+/.agents/skills/**/*.json text eol=lf
+/.agents/skills/**/*.jsonl text eol=lf
+/.agents/skills/**/*.md text eol=lf
+/.agents/skills/**/*.markdown text eol=lf
+/.agents/skills/**/*.yml text eol=lf
+/.agents/skills/**/*.yaml text eol=lf
+/.agents/skills/**/*.html text eol=lf
+/.agents/skills/**/*.htm text eol=lf
+/.agents/skills/**/*.css text eol=lf
+/.agents/skills/**/*.svg text eol=lf
+/.agents/skills/**/*.txt text eol=lf
+/.agents/skills/**/*.sh text eol=lf
+/.agents/skills/**/*.map text eol=lf
+/.agents/skills/**/*.cmd text eol=crlf
+/binding/** -text
+/binding/**/*.js text eol=lf
+/binding/**/*.cjs text eol=lf
+/binding/**/*.mjs text eol=lf
+/binding/**/*.ts text eol=lf
+/binding/**/*.json text eol=lf
+/binding/**/*.jsonl text eol=lf
+/binding/**/*.md text eol=lf
+/binding/**/*.markdown text eol=lf
+/binding/**/*.yml text eol=lf
+/binding/**/*.yaml text eol=lf
+/binding/**/*.html text eol=lf
+/binding/**/*.htm text eol=lf
+/binding/**/*.css text eol=lf
+/binding/**/*.svg text eol=lf
+/binding/**/*.txt text eol=lf
+/binding/**/*.sh text eol=lf
+/binding/**/*.map text eol=lf
+/binding/**/*.cmd text eol=crlf
+/.living/bin/living text eol=lf
+/AGENTS.md text eol=lf
+/CLAUDE.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+# living:end

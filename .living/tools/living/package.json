@@ -1,0 +1,9 @@
+{
+  "name": "living",
+  "version": "1.0.0",
+  "private": true,
+  "description": "통합 명령 living과 공통 관문·프로젝트 잠금·작업 등록 (계약 §3-4-3·§3-4-4). 도구 8개의 모든 변경 경로가 이 관문을 거친다",
+  "bin": { "living": "bin/living.js" },
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test \"test/*.test.js\"" }
+}

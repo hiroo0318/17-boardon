@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 연동 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.1.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.1.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.1.0">
+<link rel="stylesheet" href="resources/css/settings.css?v=1.1.0">
+<script src="resources/js/common.js?v=1.1.0" defer></script>
+<script src="resources/js/settings.js?v=1.1.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="admin">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
+  <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
+  <div class="gnb__body" id="gnbBody">
+  <div class="gnb__areas" role="tablist" aria-label="영역">
+    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="false">업무</button>
+    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="false">업무 구조</button>
+    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="true">관리</button>
+  </div>
+  <button type="button" class="gnb__back" hidden>지금 화면: 관리 › AI 연동 — 돌아가기</button>
+  <div class="gnb__menu" data-area="work" hidden>
+    <a class="gnb__link" href="board.html">내 업무</a>
+    <a class="gnb__link" href="my-weekly.html">내 위클리</a>
+    <a class="gnb__link" href="team-weekly.html">팀 위클리</a>
+    <a class="gnb__link" href="division-weekly.html">본부 위클리</a>
+    <a class="gnb__link" href="company.html">전사 정리</a>
+  </div>
+  <div class="gnb__menu" data-area="struct" hidden>
+    <a class="gnb__link" href="kpi-personal.html">KPI · 과제</a>
+    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
+  </div>
+  <div class="gnb__menu" data-area="admin">
+    <a class="gnb__link" href="accounts.html">계정 · 조직</a>
+    <a class="gnb__link" href="ai-connect.html" aria-current="page">AI 연동</a>
+  </div>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">김</span>
+    <span class="gnb__who"><b>김하늘</b><span>서비스기획팀</span></span>
+    <a class="gnb__logout" href="login.html">로그아웃</a>
+  </div>
+  </div>
+</nav>
+<main class="page ai" id="ai">
+  <header class="page-head">
+    <h1 class="page-title">AI 연동</h1>
+  </header>
+  <nav class="tabs" id="aiTabs" aria-label="연동 방식"><a href="ai-connect.html" aria-current="page">가. AI 앱에서 직접 올리기</a><a href="import.html">나. 사이트에서 요청하기 (업무 가져오기)</a></nav>
+
+  <div class="notice notice--info" id="usePolicy">
+    <span><b>유료 계정</b> 메일·Jira·위키 조회해 올리기 사용 · <b>무료 계정</b> 본인이 쓴 업무 요약만(조회해 올리기 제외) · 유료 계정도 모델 개선(학습) 설정을 확인하세요</span>
+    <span class="notice__actions"><a class="btn btn--sm btn--ghost" href="#">사용 규칙 보기</a></span>
+  </div>
+
+  <section class="box" aria-labelledby="keyT">
+    <div class="box__head"><h2 class="box__title" id="keyT">내 연결 키</h2></div>
+    <div class="keyrow">
+      <span class="key" id="keyShow"><code id="keyVal">swb_••••••••••3f2a</code><button type="button" class="btn btn--sm" id="keyCopy">복사</button></span>
+      <button type="button" class="btn btn--sm btn--primary" id="keyIssue" hidden>발급</button>
+      <button type="button" class="btn btn--sm" id="keyReissue">재발급</button>
+      <button type="button" class="btn btn--sm btn--danger" id="keyRevoke">연결 해제</button>
+    </div>
+  </section>
+
+  <div class="ai-grid">
+    <section class="box" id="howTo" aria-labelledby="howT">
+      <div class="box__head"><h2 class="box__title" id="howT">연결 방법</h2><span class="box__sub">Claude 앱 · Codex 앱</span></div>
+      <!-- CHG v1.1.0: 설정 블록의 키는 발급 직후에만 채우고 평소에는 비워 두며, 주소는 예시 자리로 표시 -->
+      <p class="muted">쓰는 앱의 MCP 설정에 넣어요. 두 앱 모두 같은 주소·본인 키를 써요. <span id="keyBlockNote">키는 발급 직후에만 채워져요 — 지금은 키 자리를 비워 두었어요.</span></p>
+<pre class="code"><code>{
+  "mcpServers": {
+    "worklog": {
+      "url": "(사이트 주소)/mcp",
+      "headers": { "Authorization": "Bearer <span id="keyInCode">(연결 키)</span>" }
+    }
+  }
+}</code></pre>
+    </section>
+
+    <section class="box" id="toolList" aria-labelledby="toolT">
+      <div class="box__head"><h2 class="box__title" id="toolT">제공 기능</h2></div>
+      <ul class="tools">
+        <li><code>add_card</code> 계획·한 일 카드 올리기 <span class="muted">(출처: 메일·Jira·위키, 과제·Action plan 선택, 주간 반영)</span></li>
+        <li><code>update_card</code> 내 카드 수정 <span class="muted">(내용·구분·날짜·과제 연결·주간 반영)</span></li>
+        <li><code>list_cards</code> 내 카드 조회</li>
+        <li><code>list_my_tasks</code> 내 KPI 과제 목록 조회 <span class="muted">(담당자는 개인 과제, 직책자는 맡은 조직의 과제 · 과제 n·과제명·Action plan)</span></li>
+        <li><code>get_weekly</code> 내 위클리 조회</li>
+        <!-- CHG v1.1.0: 같은 주 요약을 다시 올리면 새 요약으로 바뀌고 이전 요약은 이력으로 남는다는 설명 추가 -->
+        <li><code>save_weekly_summary</code> 내 위클리 요약 올리기 <span class="muted">(같은 주에 다시 올리면 새 요약으로 바뀌고 이전 요약은 이력)</span> <span class="chip chip--warn">검토안</span></li>
+        <li><code>get_kpi</code> KPI 조회 <span class="muted">(볼 수 있는 범위)</span></li>
+        <li><code>save_task</code> 과제 등록·수정 <span class="muted">(권한이 있는 레벨)</span></li>
+        <li><code>set_task_mapping</code> 과제 상위 매핑 지정·변경</li>
+      </ul>
+      <p class="tools__note muted">기능 이름은 예시예요. KPI 내용도 AI 앱을 거쳐 모델 제공사로 전달될 수 있어요 — 계정의 학습 설정을 확인하세요(시연은 가상 KPI).</p>
+    </section>
+  </div>
+
+  <section class="box" id="uploadLog" aria-labelledby="logT">
+    <div class="box__head"><h2 class="box__title" id="logT">업로드 이력</h2><span class="box__sub">최근 30일</span></div>
+    <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">일시</th><th scope="col">기능</th><th scope="col">건수</th><th scope="col">출처</th></tr></thead>
+      <tbody>
+        <tr><td>11/24 09:00</td><td><code>add_card</code></td><td>4건 <span class="muted">(한 일 3 · 계획 1)</span></td><td>보낸 메일 2 · Jira 1 · 받은 메일 1</td></tr>
+        <tr><td>11/23 18:30</td><td><code>add_card</code></td><td>1건 <span class="muted">(한 일 1)</span></td><td>위키 1</td></tr>
+      </tbody></table></div>
+  </section>
+</main>
+</div>
+</body>
+</html>

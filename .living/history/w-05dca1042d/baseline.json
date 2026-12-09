@@ -1,0 +1,18 @@
+{
+  "at": "2026-11-24T13:35:53.767Z",
+  "items": [
+    "2"
+  ],
+  "files": {},
+  "components": {},
+  "parts": {},
+  "binding": {
+    "log": {
+      "size": 0,
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "registry": "sha256:cff17de263f37391bc5a567674b144c89fbcc732b9081682a0198ace812feb9b",
+    "manifests": {},
+    "operation": null
+  }
+}

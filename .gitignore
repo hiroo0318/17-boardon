@@ -1,0 +1,19 @@
+# living:start — Living Plan 하네스 관리 구간(고치지 않는다 — living upgrade가 갱신한다. 구간 밖은 자유)
+# 저장소에 넣는 것: .living/(project.json·obligations*·publish.journal.jsonl·history/·bin/·tools/·skills/), binding/, 등록한 도구의 스킬 폴더, 정책 파일, 기획서·퍼블 폴더, 출력 폴더(out/·dist/ 등)
+# 넣지 않는 것: 이 PC에 묶인 것(작업 등록·잠금)과 재생성·복구용 임시물
+/.living/active/
+/.living/project.lock
+/.living/released/
+/.living/work-release.log
+/.living/backups/
+/binding/registry.lock
+/.sync-backup/
+/.sync-work/
+**/.tmp-*
+**/.bak-*
+**/.recovered-*
+*.tmp-*
+.DS_Store
+!/.living/tools/
+!/.living/tools/**/node_modules/
+# living:end
