@@ -10,7 +10,7 @@
     {
       "name": "boardon-web",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "8790", "--bind", "127.0.0.1", "--directory", "dev/web"],
+      "runtimeArgs": ["dev/tools/serve.py", "8790", "dev/web"],
       "port": 8790
     }
   ]

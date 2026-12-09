@@ -238,7 +238,7 @@
   function initQuick() {
     $$('.quick input').forEach(function (inp) {
       inp.addEventListener('keydown', async function (e) {
-        if (e.key !== 'Enter' || !inp.value.trim() || e.isComposing) return;
+        if (e.key !== 'Enter' || !inp.value.trim() || e.isComposing || !S.structure) return;
         e.preventDefault();
         var p = parse(inp.value), isPlan = !!inp.closest('#planCol');
         var body = { kind: isPlan ? 'plan' : 'done', work_group: S.structure.default_work_group, title: p.title, creation_method: 'quick' };

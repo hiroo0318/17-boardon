@@ -59,6 +59,21 @@
     return me();
   }
 
-  window.Boardon = { rpc: rpc, login: login, logout: logout, me: me, requireLogin: requireLogin,
+  /* 날짜 — 주는 월요일 시작, 주차는 그 주 목요일이 속한 달 기준(퍼블 예시: 11/30~12/6 = 12월 1주차) */
+  var DAYS = '일월화수목금토';
+  var D = {
+    today: function () { var d = new Date(); d.setHours(0, 0, 0, 0); return d; },
+    parse: function (s) { if (s instanceof Date) return s; var p = String(s).slice(0, 10).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); },
+    iso: function (d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); },
+    add: function (d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; },
+    weekStart: function (d) { var x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; },
+    md: function (s) { if (!s) return ''; var d = D.parse(s); return (d.getMonth() + 1) + '/' + d.getDate(); },
+    mdw: function (s) { var d = D.parse(s); return D.md(d) + '(' + DAYS[d.getDay()] + ')'; },
+    hm: function (ts) { var d = new Date(ts); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); },
+    weekName: function (ws) { var th = D.add(ws, 3); return (th.getMonth() + 1) + '월 ' + Math.ceil(th.getDate() / 7) + '주차'; },
+    weekLabel: function (ws) { return D.weekName(ws) + ' (' + D.md(ws) + '~' + D.md(D.add(ws, 6)) + ')'; }
+  };
+
+  window.Boardon = { rpc: rpc, login: login, logout: logout, me: me, requireLogin: requireLogin, date: D,
                      firstPage: function (role) { return FIRST_PAGE[role] || 'board.html'; } };
 })();

@@ -122,7 +122,7 @@
   /* 위클리 화면 주 이동 — 지난 주는 정리된 그대로 읽기만(확정·수정 버튼 숨김), 다음 주는 이번 주까지 */
   function initWeekNav() {
     Array.prototype.slice.call(document.querySelectorAll('.week')).forEach(function (w) {
-      if (w.closest('#board')) return; // 보드는 board.js가 맡는다
+      if (w.closest('#board') || w.hasAttribute('data-live')) return; // 보드·실데이터 연결 화면은 각 화면 JS가 맡는다
       var btns = w.querySelectorAll('button'), label = w.querySelector('.week__label');
       if (btns.length < 2 || !label) return;
       var cur = label.textContent, past = '11월 3주차 (11/16~11/22)';
