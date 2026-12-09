@@ -831,7 +831,11 @@ language sql stable set search_path = '' as $$
     'parent_id', k.parent_id, 'ai_updated_at', k.ai_updated_at,
     'action_items', (select coalesce(json_agg(json_build_object('id', i.id, 'text', i.text) order by i.sort_order), '[]')
                        from boardon.kpi_action_item i where i.task_id = k.id),
-    'linked_cards', (select count(*) from boardon.card c where c.task_id = k.id and c.deleted_at is null))
+    -- 연결 기록 수: 아래 레벨 과제에 연결된 기록을 매핑을 따라 합산(08 ⑤ — 013 이후 추가)
+    'linked_cards', (with recursive d(id) as (select k.id union all
+                       select t.id from boardon.kpi_task t join d on t.parent_id = d.id)
+                     select count(*) from boardon.card c where c.task_id in (select id from d) and c.deleted_at is null),
+    'own_cards', (select count(*) from boardon.card c where c.task_id = k.id and c.deleted_at is null))
 $$;
 
 -- 레벨·대상별 과제 목록. 볼 수 없는 하위 과제는 건수만(08 ⑱㉔)

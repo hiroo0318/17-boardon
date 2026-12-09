@@ -9,6 +9,9 @@
 <link rel="stylesheet" href="resources/css/app.css?v=1.1.0">
 <link rel="stylesheet" href="resources/css/kpi.css?v=1.1.0">
 <script src="resources/js/common.js?v=1.1.0" defer></script>
+<script src="resources/js/config.js?v=1.1.0" defer></script>
+<script src="resources/js/api.js?v=1.1.0" defer></script>
+<script src="resources/js/shell.js?v=1.1.0" defer></script>
 <script src="resources/js/kpi.js?v=1.1.0" defer></script>
 </head>
 <body>
@@ -48,40 +51,15 @@
 </nav>
 <main class="page kpi" id="kpi">
   <header class="page-head">
-    <h1 class="page-title">본부 KPI · 플랫폼사업본부</h1><span class="chip chip--warn" id="virtualTag">가상 데이터</span>
+    <h1 class="page-title" id="kpiTitle">본부 KPI · 플랫폼사업본부</h1><span class="chip chip--warn" id="virtualTag">가상 데이터</span>
     <div class="seg seg--white" id="yearPick" role="group" aria-label="연도"><button type="button" aria-pressed="true" data-year="2026">2026년</button><button type="button" aria-pressed="false" data-year="2027">2027년</button></div>
     <div class="page-head__end"><button type="button" class="btn btn--primary" id="addTask" data-kpi-add>+ 과제 추가</button></div>
   </header>
   <nav class="tabs" id="levelTabs" aria-label="KPI 레벨"><a class="tabs__link" href="kpi-personal.html">개인</a><a class="tabs__link" href="kpi-team.html">팀</a><a class="tabs__link" href="kpi-division.html" aria-current="page">본부</a><a class="tabs__link" href="kpi-company.html">전사</a></nav>
   <div class="notice notice--info k-rule" id="weightRule">사업 조직 · 재무실적 70% + 비재무 과제 30% · 합계 <b>100%</b><span class="k-diff" id="ruleDiff" hidden></span></div>
-  <section class="box year-2026" id="taskList" aria-labelledby="taskT"><div class="box__head"><h2 class="box__title" id="taskT">본부 과제</h2><span class="box__sub">2026년</span></div><ol class="tasks">
-<li class="task" data-key="k1" data-type="재무실적" data-weight="70" data-target="매출 80억 · 직접이익 15억" data-basis="&#x27;26년 전사 KPI(전사 과제 1)" data-upper="전사 과제 1 전사 매출·영업이익" data-ap="신규 상품 매출 확대|원가 관리" data-linked="1">
-<div class="task__row"><button type="button" class="expander__toggle" data-expand="tb-d-k1" aria-expanded="true" aria-label="상세 펼치기">▾</button><span class="task__no">과제 1</span><span><span class="chip chip--kpi task__type">재무실적</span></span><button type="button" class="task__t" data-expand="tb-d-k1" aria-expanded="true">본부 매출·직접이익</button><span class="task__w">가중치 70% (매출 30 · 직접이익 40)</span><span class="task__up" id="taskUpper">→ 전사 과제 1 전사 매출·영업이익</span><span class="task__cnt">연결 기록 <b>0</b></span><button type="button" class="btn btn--sm btn--ghost" data-kpi-edit="본부 매출·직접이익">수정</button></div>
-<div class="expander__body task__body" id="tb-d-k1">
-<p class="task__target"><b>Target</b> 매출 80억 · 직접이익 15억 <span class="muted">· 설정근거: &#x27;26년 전사 KPI(전사 과제 1)</span></p>
-<div class="ap"><span class="ap__label">Action plan</span><ol class="ap__list"><li>신규 상품 매출 확대</li><li>원가 관리</li></ol>
-</div>
-<p class="task__sub"><span class="muted">연결된 하위 과제</span> 서비스기획팀 과제 1</p>
-</div></li>
-<li class="task" data-key="k2" data-type="전략과제" data-weight="20" data-target="출시 2건" data-basis="&#x27;26년 전사 KPI(전사 과제 2)" data-upper="전사 과제 2 구독 서비스 성장" data-ap="구독 상품 B 출시|구독 상품 A 리뉴얼" data-linked="1">
-<div class="task__row"><button type="button" class="expander__toggle" data-expand="tb-d-k2" aria-expanded="true" aria-label="상세 펼치기">▾</button><span class="task__no">과제 2</span><span id="taskType"><span class="chip chip--kpi task__type">전략과제</span></span><button type="button" class="task__t" data-expand="tb-d-k2" aria-expanded="true">신규 구독 상품 2건 출시</button><span class="task__w">가중치 20%</span><span class="task__up">→ 전사 과제 2 구독 서비스 성장</span><span class="task__cnt">연결 기록 <b>8</b></span><button type="button" class="btn btn--sm btn--ghost" data-kpi-edit="신규 구독 상품 2건 출시">수정</button></div>
-<div class="expander__body task__body" id="tb-d-k2">
-<p class="task__target" id="taskTarget"><b>Target</b> 출시 2건 <span class="muted">· 설정근거: &#x27;26년 전사 KPI(전사 과제 2)</span></p>
-<div class="ap" id="taskAp"><span class="ap__label">Action plan</span><ol class="ap__list"><li>구독 상품 B 출시</li><li>구독 상품 A 리뉴얼</li></ol>
-</div>
-<p class="task__sub" id="taskSub"><span class="muted">연결된 하위 과제</span> 서비스기획팀 과제 2 · 개발팀 과제 1</p>
-</div></li>
-<li class="task" data-key="k3" data-type="전략과제" data-weight="10" data-target="Demo Day 시연" data-basis="&#x27;26년 전사 KPI(전사 과제 3)" data-upper="전사 과제 3 업무 효율화(AX) 확산" data-ap="업무관리 PoC 시연" data-linked="1">
-<div class="task__row"><button type="button" class="expander__toggle" data-expand="tb-d-k3" aria-expanded="false" aria-label="상세 펼치기">▸</button><span class="task__no">과제 3</span><span><span class="chip chip--kpi task__type">전략과제</span></span><button type="button" class="task__t" data-expand="tb-d-k3" aria-expanded="false">AX 과제 시연</button><span class="task__w">가중치 10%</span><span class="task__up">→ 전사 과제 3 업무 효율화(AX) 확산</span><span class="chip chip--source">AI에서 올림 · 11/23 18:30</span><span class="task__cnt">연결 기록 <b>3</b></span><button type="button" class="btn btn--sm btn--ghost" data-kpi-edit="AX 과제 시연">수정</button></div>
-<div class="expander__body task__body" id="tb-d-k3" hidden>
-<p class="task__target"><b>Target</b> Demo Day 시연 <span class="muted">· 설정근거: &#x27;26년 전사 KPI(전사 과제 3)</span></p>
-<div class="ap"><span class="ap__label">Action plan</span><ol class="ap__list"><li>업무관리 PoC 시연</li></ol>
-</div>
-<p class="task__sub"><span class="muted">연결된 하위 과제</span> 서비스기획팀 과제 3</p>
-</div></li>
-</ol></section>
+  <section class="box year-2026" id="taskList" aria-labelledby="taskT"><div class="box__head"><h2 class="box__title" id="taskT">본부 과제</h2><span class="box__sub">2026년</span></div><ol class="tasks"></ol></section>
   <section class="box box--dashed year-2027" hidden><div class="empty"><div class="empty__txt"><b>2027년 과제가 아직 없어요</b><span class="muted">직전 연도 과제를 복사해 시작할 수 있어요.</span></div><button type="button" class="btn" id="copyYear">2026년 과제 복사</button></div></section>
-  <section class="box year-2026" id="mapTable" aria-labelledby="mapT"><div class="box__head"><h2 class="box__title" id="mapT">팀 과제 매핑</h2></div><div class="tbl-wrap"><table class="tbl map-tbl"><thead><tr><th scope="col">팀</th><th scope="col">팀 과제</th><th scope="col">유형</th><th scope="col">상위(본부 과제)</th></tr></thead><tbody><tr><td>서비스기획팀</td><td>과제 1 구독 매출·직접이익</td><td>재무실적</td><td><span class="map-cell"><select class="select select--sm map-sel" aria-label="과제 1 구독 매출·직접이익 상위 과제"><option selected>과제 1 본부 매출·직접이익</option><option>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>상위 없음</option></select></span></td></tr><tr><td>서비스기획팀</td><td>과제 2 구독 상품 기획 완료</td><td>전략과제</td><td><span class="map-cell" id="mapChange"><select class="select select--sm map-sel" aria-label="과제 2 구독 상품 기획 완료 상위 과제"><option>과제 1 본부 매출·직접이익</option><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>상위 없음</option></select></span></td></tr><tr><td>서비스기획팀</td><td>과제 3 업무관리 PoC 12월 시연</td><td>전략과제</td><td><span class="map-cell"><select class="select select--sm map-sel" aria-label="과제 3 업무관리 PoC 12월 시연 상위 과제"><option>과제 1 본부 매출·직접이익</option><option>과제 2 신규 구독 상품 2건 출시</option><option selected>과제 3 AX 과제 시연</option><option>상위 없음</option></select></span></td></tr><tr><td>서비스기획팀</td><td>과제 4 협력사 운영 품질</td><td>전략과제</td><td><span class="map-cell"><select class="select select--sm map-sel" aria-label="과제 4 협력사 운영 품질 상위 과제"><option>과제 1 본부 매출·직접이익</option><option>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option selected>상위 없음</option></select></span> <span class="chip chip--warn" id="mapUnlinked">상위 미연결</span></td></tr><tr><td>개발팀</td><td>과제 1 결제 모듈 개선</td><td>전략과제</td><td><span class="map-cell"><select class="select select--sm map-sel" aria-label="과제 1 결제 모듈 개선 상위 과제"><option>과제 1 본부 매출·직접이익</option><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>상위 없음</option></select></span></td></tr></tbody></table></div></section>
+  <section class="box year-2026" id="mapTable" aria-labelledby="mapT"><div class="box__head"><h2 class="box__title" id="mapT">팀 과제 매핑</h2></div><div class="tbl-wrap"><table class="tbl map-tbl"><thead><tr><th scope="col">팀</th><th scope="col">팀 과제</th><th scope="col">유형</th><th scope="col">상위(본부 과제)</th></tr></thead><tbody></tbody></table></div></section>
 </main>
 <div class="panel" id="kpiPanel" role="dialog" aria-modal="true" aria-labelledby="kpiPanelT" hidden>
   <div class="panel__head"><h2 class="panel__title" id="kpiPanelT">과제 추가</h2><button type="button" class="btn btn--icon" data-ui-close="kpiPanel" aria-label="닫기">✕</button></div>
