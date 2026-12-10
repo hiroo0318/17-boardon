@@ -119,13 +119,35 @@ function Quote-Arg([string]$a) {
   $s = [regex]::Replace($s, '(\\+)$', { param($m) $m.Groups[1].Value * 2 })
   return '"' + $s + '"'
 }
+# 설치 뒤 로그인을 다시 안 했으면 작업 표시줄이 옛 PATH를 갖고 있으므로, 레지스트리에서 PATH를 새로 읽는다
+function Refresh-Path {
+  $m = [Environment]::GetEnvironmentVariable('Path', 'Machine'); $u = [Environment]::GetEnvironmentVariable('Path', 'User')
+  $env:Path = (@($m, $u) | Where-Object { $_ }) -join ';'
+}
 function Find-Claude {
   $p = CfgStr 'claudePath'
   if ($p -and $p -ne 'claude') { if (Test-Path $p) { return $p } else { return $null } }
-  foreach ($x in @((Join-Path $env:USERPROFILE '.local\bin\claude.exe'), (Join-Path $env:APPDATA 'npm\claude.cmd'))) { if (Test-Path $x) { return $x } }
-  $c = Get-Command claude -ErrorAction SilentlyContinue | Select-Object -First 1
+  Refresh-Path
+  $cands = @(
+    (Join-Path $env:USERPROFILE '.local\bin\claude.exe'),
+    (Join-Path $env:USERPROFILE '.claude\local\claude.exe'), (Join-Path $env:USERPROFILE '.claude\local\claude.cmd'),
+    (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\claude.exe'),
+    (Join-Path $env:LOCALAPPDATA 'Programs\claude-code\claude.exe'),
+    (Join-Path $env:APPDATA 'npm\claude.cmd'))
+  foreach ($x in $cands) { if ($x -and (Test-Path $x)) { return $x } }
+  $c = Get-Command claude -CommandType Application -ErrorAction SilentlyContinue | Where-Object { $_.Source -match '\.(exe|cmd|bat)$' } | Select-Object -First 1
   if ($c) { return $c.Source }
+  try { $w = (& where.exe claude 2>$null) | Where-Object { $_ -match '\.(exe|cmd|bat)$' } | Select-Object -First 1; if ($w) { return $w } } catch {}
   return $null
+}
+# 자동으로 못 찾을 때 — claude.exe(또는 claude.cmd)를 직접 고른다
+function Pick-Claude {
+  $d = New-Object System.Windows.Forms.OpenFileDialog
+  $d.Title = 'Claude Code 실행 파일(claude.exe) 고르기'; $d.Filter = 'Claude Code (claude.exe;claude.cmd)|claude.exe;claude.cmd|모든 파일|*.*'
+  $d.InitialDirectory = $env:USERPROFILE
+  if ($d.ShowDialog() -ne 'OK') { return }
+  $c = Load-Config; $c['claudePath'] = $d.FileName; Save-Config $c
+  Write-Log 'Claude Code 위치 지정'; Start-Connector
 }
 function New-Psi([string[]]$argv) {
   $psi = New-Object System.Diagnostics.ProcessStartInfo
@@ -420,7 +442,11 @@ function Show-Token {
 }
 function Start-Login {
   if (-not $script:claudeExe) { $script:claudeExe = Find-Claude }
-  if (-not $script:claudeExe) { Show-Msg '이 PC에 Claude Code가 없어요' "PowerShell에서 아래 명령으로 설치한 뒤, 메뉴의 '다시 연결'을 누르세요.`n`nirm https://claude.ai/install.ps1 | iex"; return }
+  if (-not $script:claudeExe) {
+    $r = [System.Windows.Forms.MessageBox]::Show("이 PC에서 Claude Code(터미널용 claude 명령)를 찾지 못했어요.`n`n· 설치돼 있으면 '예'를 눌러 claude.exe 위치를 직접 고르세요.`n  (명령 프롬프트에서 where claude 로 위치를 볼 수 있어요)`n· 없으면 PowerShell에서 아래 명령으로 설치한 뒤 '더 보기 > 다시 연결'을 누르세요.`n  irm https://claude.ai/install.ps1 | iex`n`n※ Claude 데스크톱 앱의 Code 탭과 터미널용 Claude Code는 따로예요.", '보드온 연결', 'YesNo')
+    if ($r -eq 'Yes') { Pick-Claude }
+    return
+  }
   Start-Process -FilePath $env:ComSpec -ArgumentList ('/k ' + (Quote-Arg $script:claudeExe) + ' auth login')
   $script:lastCliCheck = (Get-Date).AddSeconds(-25)
 }
@@ -459,6 +485,7 @@ function Build-Menu($menu) {
   [void]$more.DropDownItems.Add('위클리 요약 토큰…', $null, { Show-Token })
   [void]$more.DropDownItems.Add('기록 보기', $null, { if (-not (Test-Path $LOG_FILE)) { [IO.File]::WriteAllText($LOG_FILE, '', $UTF8) }; Start-Process notepad.exe -ArgumentList ('"' + $LOG_FILE + '"') })
   [void]$more.DropDownItems.Add('다시 연결', $null, { Write-Log '다시 연결'; Start-Connector })
+  [void]$more.DropDownItems.Add('Claude Code 위치 지정…', $null, { Pick-Claude })
   $v = $more.DropDownItems.Add('버전 ' + $VERSION); $v.Enabled = $false
   [void]$menu.Items.Add($more)
   [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
