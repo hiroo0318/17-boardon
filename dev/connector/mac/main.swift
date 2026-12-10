@@ -378,7 +378,10 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
     var args = ["-p", promptFor(conv, text), "--output-format", "json", "--no-session-persistence",
                 "--tools", "", "--permission-mode", "dontAsk", "--allowedTools", cfg.allowedTools.joined(separator: ","),
-                "--mcp-config", MCP_FILE, "--append-system-prompt", systemPrompt()]
+                "--mcp-config", MCP_FILE, "--append-system-prompt", systemPrompt(),
+                "--setting-sources", "project,local"]   // 내 전역 설정(훅·플러그인)은 읽지 않는다
+    /* 보드온 MCP만 쓰면 내 PC의 다른 MCP는 띄우지 않는다(문서 폴더 접근 창 방지). 메일·Jira 도구를 허용했을 때만 불러온다 */
+    if cfg.allowedTools.allSatisfy({ $0 == "mcp__boardon" || $0.hasPrefix("mcp__boardon__") }) { args.append("--strict-mcp-config") }
     if let m = cfg.model { args += ["--model", m] }
     let a2 = args, env = childEnv, t = Double(cfg.timeoutSec)
     let r = await Task.detached { runProcess(exe, a2, cwd: WORK_DIR, env: env, timeout: t) }.value
@@ -414,7 +417,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     do {
       guard let exe = claudeExe ?? findClaude() else { throw Msg("Claude Code를 찾지 못함") }
       var args = ["-p", try summaryPrompt(job), "--output-format", "json", "--no-session-persistence", "--tools", "",
-                  "--strict-mcp-config", "--permission-mode", "dontAsk"]
+                  "--strict-mcp-config", "--permission-mode", "dontAsk", "--setting-sources", "project,local"]
       if let m = cfg.model { args += ["--model", m] }
       let a2 = args, env = childEnv, t = Double(cfg.timeoutSec)
       let r = await Task.detached { runProcess(exe, a2, cwd: WORK_DIR, env: env, timeout: t) }.value

@@ -118,7 +118,8 @@ setInterval(() => { const cut = Date.now() - 30 * 60e3; for (const [k, s] of con
 async function ask(conv, text) {
   const args = ['-p', promptFor(conv, text), '--output-format', 'json', '--no-session-persistence',
     '--tools', '', '--permission-mode', 'dontAsk', '--allowedTools', C.allowedTools.join(','),
-    '--mcp-config', MCP_FILE, '--append-system-prompt', SYSTEM()];
+    '--mcp-config', MCP_FILE, '--append-system-prompt', SYSTEM(), '--setting-sources', 'project,local'];
+  if (C.allowedTools.every(t => t === 'mcp__boardon' || t.startsWith('mcp__boardon__'))) args.push('--strict-mcp-config');
   if (C.model) args.push('--model', C.model);
   const r = await run(C.claudePath, args, { cwd: WORK, timeoutSec: C.timeoutSec });
   let j = null; try { j = JSON.parse(r.out); } catch (e) { /* not json */ }
@@ -160,7 +161,7 @@ function checkShape(scope, v) {
 async function summarize(job) {
   log('← 요약 요청 (' + job.scope + ', ' + job.week_start + ')');
   const args = ['-p', summaryPrompt(job), '--output-format', 'json', '--no-session-persistence', '--tools', '',
-    '--strict-mcp-config', '--permission-mode', 'dontAsk'];
+    '--strict-mcp-config', '--permission-mode', 'dontAsk', '--setting-sources', 'project,local'];
   if (C.model) args.push('--model', C.model);
   const r = await run(C.claudePath, args, { cwd: WORK, timeoutSec: C.timeoutSec });
   let out = null, error = null;
