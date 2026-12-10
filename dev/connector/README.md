@@ -28,6 +28,14 @@ node boardon-connector.mjs
 
 켜 둔 동안 사이트 어느 화면에서든 AI 창을 열어 쓸 수 있습니다. 끄면(Ctrl+C) AI 창에 '연결 안 됨'이 보입니다.
 
+## 위클리 AI 요약을 맡는 PC (시연 PC 한 대만)
+
+팀·본부 위클리와 전사 정리의 'AI 요약'은 이 연결 프로그램이 처리합니다. 요약을 맡을 PC 한 대에만 설정합니다.
+
+1. 관리자가 Supabase SQL Editor에서 `dev/db/019_demo_connector.sql`을 실행하고, 결과의 token 값을 복사합니다.
+2. 그 PC의 `~/.boardon/connector.json`에 `"summaryToken": "<복사한 값>"`을 더하고 연결 프로그램을 다시 켭니다.
+3. 시작 줄에 `위클리 요약 처리: 켬`이 보이면 됩니다. 요약은 도구·MCP 없이 사이트가 넘긴 기록만으로 만듭니다.
+
 ## 허용 도구(allowedTools)
 
 - Claude Code의 기본 도구(파일 읽기·쓰기, 명령 실행, 웹 가져오기 등)는 **모두 끈 채** 실행합니다.

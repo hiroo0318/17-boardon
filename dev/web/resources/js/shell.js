@@ -14,7 +14,7 @@
     if (av) av.textContent = (me.name || '?').charAt(0);
     var out = document.querySelector('.gnb__logout');
     if (out) out.addEventListener('click', function (e) { e.preventDefault(); Boardon.logout(); });
-    if (out) addPasswordChange(out);
+    addPasswordChange();
 
     document.querySelectorAll('.gnb__link').forEach(function (a) {
       var href = a.getAttribute('href');
@@ -26,55 +26,27 @@
     if (logo) logo.setAttribute('href', Boardon.firstPage(me.role));
   });
 
-  /* 비밀번호 변경 — 이름 영역에서 오버레이로(2026-12-10 노완순 결정: 본인 변경만, 8자 이상, 로그인 유지) */
-  function addPasswordChange(out) {
-    var acts = document.createElement('span'); acts.className = 'gnb__acts';
-    out.parentNode.insertBefore(acts, out);
-    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'gnb__pw'; btn.textContent = '비밀번호 변경';
-    acts.appendChild(btn); acts.appendChild(out);
-
-    var m = document.createElement('div');
-    m.className = 'modal'; m.id = 'pwModal'; m.hidden = true;
-    m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'pwTitle');
-    m.innerHTML =
-      '<div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b>' +
-      '<button type="button" class="btn btn--icon" data-ui-close="pwModal" aria-label="닫기">✕</button></div>' +
-      '<form class="modal__body" id="pwForm" novalidate>' +
-      field('pwCur', '현재 비밀번호', 'current-password') +
-      field('pwNew', '새 비밀번호', 'new-password', '8자 이상') +
-      field('pwNew2', '새 비밀번호 확인', 'new-password') +
-      '</form>' +
-      '<div class="modal__foot"><button type="button" class="btn" data-ui-close="pwModal">취소</button>' +
-      '<button type="submit" form="pwForm" class="btn btn--primary" id="pwSave">저장</button></div>';
-    document.body.appendChild(m);
-
-    function field(id, label, ac, ph) {
-      return '<div class="field"><label class="field__label" for="' + id + '">' + label + '</label>' +
-        '<input class="input" type="password" id="' + id + '" autocomplete="' + ac + '"' + (ph ? ' placeholder="' + ph + '"' : '') + '>' +
-        '<span class="field__error" id="' + id + 'Err" hidden></span></div>';
-    }
+  /* 비밀번호 변경 — 퍼블 1.2.0의 이름 영역 링크·모달(#pwModal)에 연결(2026-12-10 노완순 결정: 본인 변경만, 8자 이상, 로그인 유지) */
+  function addPasswordChange() {
+    var f = function (id) { return document.getElementById(id); };
+    var open = f('pwChangeOpen'), save = f('pwSave');
+    if (!open || !save) return;
+    var ids = ['pwCur', 'pwNew', 'pwNew2'];
     function err(id, msg) {
-      var i = document.getElementById(id), e = document.getElementById(id + 'Err');
+      var i = f(id), e = f(id + 'Err');
       e.textContent = msg || ''; e.hidden = !msg;
       if (msg) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
     }
-    var ids = ['pwCur', 'pwNew', 'pwNew2'];
-    ids.forEach(function (id) { document.getElementById(id).addEventListener('input', function () { err(id); }); });
-
-    btn.addEventListener('click', function () {
-      ids.forEach(function (id) { document.getElementById(id).value = ''; err(id); });
-      UI.open('pwModal');
-    });
-    document.getElementById('pwForm').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      var cur = document.getElementById('pwCur').value, nw = document.getElementById('pwNew').value,
-          nw2 = document.getElementById('pwNew2').value, ok = true;
+    ids.forEach(function (id) { f(id).addEventListener('input', function () { err(id); }); });
+    open.addEventListener('click', function () { ids.forEach(function (id) { f(id).value = ''; err(id); }); });
+    async function submit() {
+      var cur = f('pwCur').value, nw = f('pwNew').value, nw2 = f('pwNew2').value, ok = true;
       ids.forEach(function (id) { err(id); });
       if (!cur) { err('pwCur', '현재 비밀번호를 적어 주세요.'); ok = false; }
       if (nw.length < 8) { err('pwNew', '8자 이상으로 적어 주세요.'); ok = false; }
       if (nw !== nw2) { err('pwNew2', '새 비밀번호와 같게 적어 주세요.'); ok = false; }
       if (!ok) return;
-      var save = document.getElementById('pwSave'); save.disabled = true;
+      save.disabled = true;
       try {
         await Boardon.rpc('change_password', { p_current: cur, p_new: nw });
         UI.close('pwModal'); UI.toast('비밀번호를 바꿨어요');
@@ -84,6 +56,8 @@
         else UI.toast(x.message || '바꾸지 못했어요');
       }
       save.disabled = false;
-    });
+    }
+    save.addEventListener('click', submit);
+    f('pwModal').addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); submit(); } });
   }
 })();

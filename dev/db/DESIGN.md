@@ -36,6 +36,7 @@
 | `016_admin.sql` | 추가(12/10): 계정·조직 관리 — admin_overview, admin_save_account(아이디 중복·팀장/본부장 중복 확인·소속-역할 맞춤·비활성화 시 로그아웃), admin_save_org(추가·이름 변경), admin_set_close. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `017_reset_password.sql` | 추가(12/10): 관리자 비밀번호 초기화 admin_reset_password — 무작위 10자리를 한 번만 돌려줌. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `018_ai_chat.sql` | 추가(12/10): 사이트 안 AI 창 전달 — chat_relay·pc_link, chat_status·chat_send·chat_poll(사이트), pc_pull·pc_reply·pc_bye(연결 프로그램, 연결 키). 전달 즉시 삭제·10분 뒤 정리 (apply_all.sql에는 반영) |
+| `019_demo_connector.sql` | 추가(12/10): 위클리 AI 요약용 시연 PC 연결 프로그램 토큰 발급(데이터 1행, 실행 결과의 token을 connector.json summaryToken에) |
 | `900_seed_demo.sql` | 가상 조직 2본부 4팀, 데모 계정 12개(비밀번호 demo1234), 가상 KPI·카드 |
 | `test/local-check.mjs` | 로컬 임시 Postgres(PGlite)에서 적용·시나리오 26건 점검 |
 

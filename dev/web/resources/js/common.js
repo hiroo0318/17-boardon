@@ -142,5 +142,7 @@
   }
   document.addEventListener('DOMContentLoaded', initWeekNav);
 
-  window.UI = { open: open, close: close, toast: toast, expandAll: expandAll, setExpanded: setExpanded };
+  /* 비밀번호 변경은 shell.js, AI 창은 ai-panel.js(실데이터) */
+
+  window.UI ={ open: open, close: close, toast: toast, expandAll: expandAll, setExpanded: setExpanded };
 })();

@@ -32,7 +32,8 @@ const DEFAULTS = {
   model: null,
   pollMs: 2000,
   timeoutSec: 180,
-  keepTurns: 10
+  keepTurns: 10,
+  summaryToken: null   // 위클리 AI 요약을 맡는 시연 PC만 — 관리자가 발급한 연결 프로그램 토큰
 };
 
 function log(...a) { console.log(new Date().toLocaleTimeString('ko-KR', { hour12: false }), ...a); }
@@ -52,9 +53,10 @@ function loadConfig() {
 const C = loadConfig();
 
 /* ───── 사이트(DB 함수) 호출 ───── */
-async function rpc(fn, body) {
+async function rpc(fn, body, asConnector) {
+  const auth = asConnector ? { 'x-boardon-connector': C.summaryToken } : { 'x-boardon-key': C.key };
   const r = await fetch(C.supabaseUrl + '/rest/v1/rpc/' + fn, { method: 'POST',
-    headers: { apikey: C.publishableKey, 'Content-Type': 'application/json', 'Content-Profile': 'boardon', 'Accept-Profile': 'boardon', 'x-boardon-key': C.key },
+    headers: Object.assign({ apikey: C.publishableKey, 'Content-Type': 'application/json', 'Content-Profile': 'boardon', 'Accept-Profile': 'boardon' }, auth),
     body: JSON.stringify(body || {}) });
   const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { d = t; }
   if (!r.ok) { const e = new Error((d && d.message) || 'HTTP ' + r.status); e.code = d && d.message; throw e; }
@@ -127,6 +129,50 @@ async function ask(conv, text) {
   return { kind: 'error', text: '답을 만들지 못했어요: ' + why.slice(0, 300) };
 }
 
+/* ───── 위클리 AI 요약(05·06·07 — 시연 PC 한 대, 설정에 summaryToken이 있을 때만) ─────
+ * 사이트가 쌓은 요약 요청을 가져가 Claude Code로 요약을 만들어 돌려준다. 도구·MCP는 쓰지 않는다(입력만으로 요약). */
+const SUM_RULE = {
+  team: { field: 'team_task_id', shape: '[{"task_id": "<items의 team_task_id 값, 과제가 없으면 null>", "text": "그 과제의 이번 주 요약 1~3문장"}]' },
+  division: { field: 'division_task_id', shape: '[{"task_id": "<items의 division_task_id 값, 과제가 없으면 null>", "text": "그 과제의 이번 주 요약 1~3문장"}]' },
+  company: { field: null, shape: '{"divisions": [{"division_id": "<divisions의 division_id>", "text": "그 본부의 이번 주 요약 2~4문장"}], "issues": [{"text": "전사가 알아야 할 이슈 한 줄", "note": "어느 본부·과제인지"}]}' }
+};
+function summaryPrompt(job) {
+  const r = SUM_RULE[job.scope];
+  return [
+    '아래 JSON은 보드온 ' + ({ team: '팀', division: '본부', company: '전사' })[job.scope] + ' 위클리(' + job.week_start + ' 주)의 기록이다.',
+    r.field ? '- items를 ' + r.field + '별로 묶어, 과제마다 한 줄 요약을 만든다. excluded가 true인 항목은 뺀다. 과제가 없는 항목은 task_id null(기타·일상 업무)로 묶는다.'
+            : '- 확정된 본부(confirmed_at이 있는 divisions)만 본부별로 요약하고, 전사가 알아야 할 이슈를 고른다.',
+    '- 기록에 없는 내용은 지어내지 않는다. 진척률(%) 표현은 쓰지 않는다. 한국어, 짧고 쉬운 문장.',
+    '- 답은 다른 말 없이 JSON 하나만: ' + r.shape,
+    '', JSON.stringify(job.input)
+  ].join('\n');
+}
+function parseJson(t) {
+  const m = String(t || '').replace(/```(?:json)?/g, '').trim();
+  const a = m.search(/[\[{]/); if (a < 0) throw new Error('JSON이 없음');
+  return JSON.parse(m.slice(a, Math.max(m.lastIndexOf(']'), m.lastIndexOf('}')) + 1));
+}
+function checkShape(scope, v) {
+  if (scope === 'company') { if (!v || !Array.isArray(v.divisions)) throw new Error('형식이 다름'); v.issues = Array.isArray(v.issues) ? v.issues : []; return v; }
+  if (!Array.isArray(v) || v.some(x => typeof x.text !== 'string')) throw new Error('형식이 다름');
+  return v.map(x => ({ task_id: x.task_id || null, text: x.text }));
+}
+async function summarize(job) {
+  log('← 요약 요청 (' + job.scope + ', ' + job.week_start + ')');
+  const args = ['-p', summaryPrompt(job), '--output-format', 'json', '--no-session-persistence', '--tools', '',
+    '--strict-mcp-config', '--permission-mode', 'dontAsk'];
+  if (C.model) args.push('--model', C.model);
+  const r = await run(C.claudePath, args, { cwd: WORK, timeoutSec: C.timeoutSec });
+  let out = null, error = null;
+  try {
+    const j = JSON.parse(r.out);
+    if (j.is_error) throw new Error(String(j.result).slice(0, 200));
+    out = checkShape(job.scope, parseJson(j.result));
+  } catch (e) { error = 'summary_failed: ' + (e.message || (r.err || '').slice(-200)); }
+  await rpc('connector_finish_job', { p_job: job.id, p_output: out, p_error: error }, true).catch(e => log('✗ 요약 돌려주기 실패:', e.message));
+  log('→ 요약 ' + (error ? '실패 (' + error + ')' : '보냄'));
+}
+
 /* ───── 돌기 ───── */
 const queue = []; let busy = false;
 async function work() {
@@ -144,12 +190,18 @@ async function work() {
   } finally { busy = false; }
 }
 
-let lastErr = '';
+let lastErr = '', sumBusy = false;
 async function tick() {
   try {
     const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk });
     if (lastErr) { log('✓ 사이트에 다시 연결됐어요'); lastErr = ''; }
     if (got && got.length) { queue.push(...got); work(); }
+    if (C.summaryToken && !sumBusy) {
+      sumBusy = true;
+      try { const job = await rpc('connector_claim_job', {}, true); if (job) await summarize(job); }
+      catch (e) { if (e.code === 'CONNECTOR_AUTH') log('✗ summaryToken이 맞지 않아요 — 위클리 요약은 건너뛰어요'); }
+      finally { sumBusy = false; }
+    }
   } catch (e) {
     const msg = e.code === 'AUTH_REQUIRED' ? '연결 키가 맞지 않거나 폐기됐어요 — 사이트 > AI 연동에서 키를 확인하고 설정을 고치세요.' : e.message;
     if (msg !== lastErr) { log('✗ ' + msg); lastErr = msg; }
@@ -157,7 +209,7 @@ async function tick() {
 }
 
 async function main() {
-  log('보드온 연결 프로그램 ' + VERSION + ' — PC: ' + C.pcName + ', 허용 도구: ' + C.allowedTools.join(', '));
+  log('보드온 연결 프로그램 ' + VERSION + ' — PC: ' + C.pcName + ', 허용 도구: ' + C.allowedTools.join(', ') + (C.summaryToken ? ', 위클리 요약 처리: 켬' : ''));
   writeMcpConfig();
   await checkCli();
   if (process.argv.includes('--check')) {

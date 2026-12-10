@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>팀 KPI · 서비스기획팀 — 보드온</title>
-<link rel="stylesheet" href="resources/css/reset.css?v=1.1.0">
-<link rel="stylesheet" href="resources/css/base.css?v=1.1.0">
-<link rel="stylesheet" href="resources/css/app.css?v=1.1.0">
-<link rel="stylesheet" href="resources/css/kpi.css?v=1.1.0">
-<script src="resources/js/common.js?v=1.1.0" defer></script>
-<script src="resources/js/config.js?v=1.1.0" defer></script>
-<script src="resources/js/api.js?v=1.1.0" defer></script>
-<script src="resources/js/shell.js?v=1.1.0" defer></script>
-<script src="resources/js/kpi.js?v=1.1.0" defer></script>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/kpi.css?v=1.2.0">
+<script src="resources/js/common.js?v=1.2.0" defer></script>
+<script src="resources/js/config.js?v=1.2.0" defer></script>
+<script src="resources/js/api.js?v=1.2.0" defer></script>
+<script src="resources/js/shell.js?v=1.2.0" defer></script>
+<script src="resources/js/ai-panel.js?v=1.2.0" defer></script>
+<script src="resources/js/kpi.js?v=1.2.0" defer></script>
 </head>
 <body>
 <div class="app">
@@ -42,10 +43,16 @@
     <a class="gnb__link" href="accounts.html">계정 · 조직</a>
     <a class="gnb__link" href="ai-connect.html">AI 연동</a>
   </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
   <div class="gnb__user">
     <span class="gnb__avatar" aria-hidden="true">박</span>
     <span class="gnb__who"><b>박도윤</b><span>서비스기획팀장</span></span>
-    <a class="gnb__logout" href="login.html">로그아웃</a>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
   </div>
   </div>
 </nav>
@@ -74,5 +81,25 @@
   <div class="panel__foot" id="kpiActions"><button type="button" class="btn btn--danger k-del" id="kpiDel" hidden>삭제</button><span class="k-del-note muted" id="kpiDelNote" hidden>연결 기록·하위 과제가 있어 삭제할 수 없어요</span><button type="button" class="btn" id="kpiCancel" data-ui-close="kpiPanel">취소</button><button type="button" class="btn btn--primary" id="kpiSave">저장</button></div>
 </div>
 </div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <div class="aip__setup" id="aiSetup" hidden><p>내 PC의 연결 프로그램에 닿지 않아요. AI 창을 쓰려면 준비가 필요해요.</p><ol><li>내 PC의 CLI에 본인 계정으로 로그인</li><li>CLI에 보드온 MCP 등록</li><li>연결 프로그램 실행</li><li>메일·Jira를 불러오려면 CLI에 메일·Jira 로컬 MCP 연결</li></ol><a class="btn btn--sm" href="ai-connect.html">AI 연동에서 준비하기</a></div>
+  <div class="aip__log" id="aiLog" aria-live="polite"></div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
 </body>
 </html>

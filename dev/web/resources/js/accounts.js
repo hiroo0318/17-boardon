@@ -19,7 +19,7 @@
   }
   function renderTree() {
     var co = company(), root = $('.org__root'); root.innerHTML = '';
-    if (co) root.appendChild(nodeBtn(co, co.name + ' · 전사'));
+    if (co) { var rb = nodeBtn(co, co.name); rb.classList.add('org__team--root'); root.appendChild(rb); }
     var ul = $('#orgList'); ul.innerHTML = '';
     kids(co && co.id).forEach(function (d) {
       var li = el('li'); li.appendChild(nodeBtn(d, d.name)); li.firstChild.classList.add('org__div');
@@ -28,7 +28,7 @@
       li.appendChild(sub); ul.appendChild(li);
     });
     var noOrg = S.accs.some(function (a) { return !a.org_unit_id; });
-    if (noOrg) { var li2 = el('li'), b = el('button', 'org__team', '소속 없음(관리자)'); b.type = 'button'; b.dataset.org = '';
+    if (noOrg) { var li2 = el('li', 'org__none'), b = el('button', 'org__team', '소속 없음(관리자)'); b.type = 'button'; b.dataset.org = '';
       b.setAttribute('aria-pressed', String(S.sel === '')); li2.appendChild(b); ul.appendChild(li2); }
   }
 
@@ -36,17 +36,18 @@
   function renderList() {
     var o = org(S.sel), list = S.accs.filter(function (a) { return (a.org_unit_id || '') === (S.sel || ''); });
     $('#accT').textContent = o ? (o.level === 'company' ? '전사' : o.name) : '소속 없음';
-    $('#accN').textContent = '계정 ' + list.filter(function (a) { return a.is_active; }).length +
+    $('#accCount').textContent = '계정 ' + list.filter(function (a) { return a.is_active; }).length +
       (list.some(function (a) { return !a.is_active; }) ? ' · 비활성 ' + list.filter(function (a) { return !a.is_active; }).length : '');
     $('#orgRename').hidden = !o;
     var tb = $('#accRows'); tb.innerHTML = '';
     if (!list.length) { var tr0 = el('tr'), td0 = el('td', 'muted', '계정이 없어요.'); td0.colSpan = 5; tr0.appendChild(td0); tb.appendChild(tr0); }
     list.forEach(function (a) {
-      var tr = el('tr'); if (!a.is_active) tr.className = 'muted';
-      var nm = el('td', null, a.name); if (a.is_demo) { nm.appendChild(document.createTextNode(' ')); nm.appendChild(el('span', 'chip chip--empty', '데모')); }
+      var tr = el('tr'); if (!a.is_active) tr.className = 'acc-off-row';
+      var nm = el('td', null, a.name);
+      if (a.is_demo) { nm.appendChild(document.createTextNode(' ')); nm.appendChild(el('span', 'chip chip--empty', '데모')); }
+      if (!a.is_active) { nm.appendChild(document.createTextNode(' ')); nm.appendChild(el('span', 'chip chip--empty', '비활성')); }
       tr.appendChild(nm); tr.appendChild(el('td', null, a.login_id)); tr.appendChild(el('td', null, orgLabel(org(a.org_unit_id))));
       var rc = el('td'); rc.appendChild(el('span', a.role === 'member' ? 'chip' : 'chip chip--kpi', ROLE[a.role]));
-      if (!a.is_active) { rc.appendChild(document.createTextNode(' ')); rc.appendChild(el('span', 'chip chip--warn', '비활성')); }
       tr.appendChild(rc);
       var ec = el('td'), b = el('button', 'btn btn--sm btn--ghost', '수정'); b.type = 'button'; b.dataset.accEdit = a.id; ec.appendChild(b); tr.appendChild(ec);
       tb.appendChild(tr);
@@ -112,7 +113,8 @@
 
   /* 초기 비밀번호 안내 — 한 번만 보이고 복사할 수 있음 */
   function showPw(msg, pw) {
-    $('#pwMsg').textContent = msg; $('#pwVal').textContent = pw; $('#pwNotice').hidden = false;
+    var m = $('#pwMsg'); m.textContent = msg + ' 초기 비밀번호 '; var c = document.createElement('code'); c.id = 'pwVal'; c.textContent = pw; m.appendChild(c);
+    $('#pwNotice').hidden = false;
     $('#pwNotice').scrollIntoView({ block: 'nearest' });
   }
   /* 비밀번호 초기화(2026-12-10 노완순 결정) — 무작위 새 비밀번호를 만들어 관리자에게 한 번만 보임 */
@@ -167,7 +169,7 @@
       try { await navigator.clipboard.writeText(v); UI.toast('비밀번호를 복사했어요'); }
       catch (e) { var r = document.createRange(); r.selectNodeContents($('#pwVal')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); UI.toast('선택해 뒀어요 — Ctrl/⌘+C로 복사하세요'); }
     });
-    $('#pwClose').addEventListener('click', function () { $('#pwNotice').hidden = true; $('#pwVal').textContent = ''; });
+    $('#pwClose').addEventListener('click', function () { $('#pwNotice').hidden = true; $('#pwMsg').textContent = ''; });
     $('#orgAdd').addEventListener('click', addOrg);
     $('#orgRename').addEventListener('click', renameOrg);
     $('#closeSave').addEventListener('click', async function () {
