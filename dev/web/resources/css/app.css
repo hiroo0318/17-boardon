@@ -137,3 +137,13 @@ body.has-aip .page { flex-basis: 0; min-width: 0; }
   .panel__foot, .modal__foot { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
   .panel__foot .btn, .modal__foot .btn { flex: 1 1 0; height: 44px; }
 }
+
+/* dev 추가: 연결 프로그램 받기·켜기 (정책 세션 반영 전) */
+.aip__note { margin: 8px 0 0; font-size: var(--fs-sm); }
+.aip__sub { margin: 14px 0 6px; }
+.aip__dl { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.aip__guide { display: inline-block; margin-top: 10px; font-size: var(--fs-sm); text-decoration: underline; }
+.aps-run { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.aps-run .aip__dl { margin-left: 4px; }
+.aps-note { margin: 8px 0 12px; font-size: var(--fs-md); line-height: 1.6; }
+.aps-h { margin: 14px 0 6px; font-size: var(--fs-md); font-weight: 700; }

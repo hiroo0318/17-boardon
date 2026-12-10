@@ -60,3 +60,11 @@
     try { await load(); } catch (e) { fail(e); }
   });
 })();
+
+/* 사이트 AI 창 준비 — 연결 프로그램 받기·켜기(ai-panel.js의 BoardonConnector) */
+document.addEventListener('DOMContentLoaded', function () {
+  var dl = document.getElementById('apsDl'), btn = document.getElementById('apsLaunch'), note = document.getElementById('apsNote');
+  if (!window.BoardonConnector || !dl || !btn) return;
+  dl.appendChild(window.BoardonConnector.dlLinks());
+  btn.addEventListener('click', function () { window.BoardonConnector.launch(note); });
+});

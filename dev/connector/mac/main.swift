@@ -245,6 +245,12 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
   }
 
+  /* 사이트의 '연결 프로그램 켜기'(boardon://open) — 꺼져 있으면 macOS가 앱을 켜고, 켜져 있으면 바로 다시 연결 */
+  func application(_ application: NSApplication, open urls: [URL]) {
+    log("사이트에서 켜기 요청")
+    if envReady && !online { start() }
+  }
+
   /* 편집 메뉴가 있어야 입력 칸에서 ⌘V(붙여 넣기)가 된다 — 메뉴 막대 앱이라 화면엔 안 보임 */
   func installEditMenu() {
     let main = NSMenu(), editItem = NSMenuItem(); main.addItem(editItem)

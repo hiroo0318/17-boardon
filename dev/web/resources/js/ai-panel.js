@@ -19,10 +19,46 @@
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   if (nav && nav.type === 'reload') sessionStorage.removeItem(KEY);
 
+  /* 연결 프로그램 받기·켜기 — AI 창 준비 안내와 AI 연동 화면이 같이 쓴다 */
+  var DL = { mac: 'downloads/boardon-connector-mac.zip', win: 'downloads/boardon-connector-windows.zip' };
+  var IS_WIN = /win/i.test(navigator.platform || '') || /windows/i.test(navigator.userAgent);
+  function dlLinks() {
+    var w = document.createElement('span'); w.className = 'aip__dl';
+    [['mac', 'Mac용 받기'], ['win', 'Windows용 받기']].sort(function (a) { return (a[0] === 'win') === IS_WIN ? -1 : 1; }).forEach(function (x) {
+      var a = document.createElement('a'); a.className = 'btn btn--sm'; a.href = DL[x[0]]; a.setAttribute('download', ''); a.textContent = x[1]; w.appendChild(a);
+    });
+    return w;
+  }
+  /* boardon:// 주소로 내 PC의 연결 프로그램을 켠다(설치돼 있을 때만). 켜졌는지는 사이트 연결 상태로 확인 */
+  function launch(note, onOnline) {
+    window.location.href = 'boardon://open';
+    note.hidden = false; note.textContent = '켜는 중이에요… 브라우저가 열지 물으면 열기를 누르세요.';
+    var n = 0, t = setInterval(async function () {
+      n++; var on = false;
+      try { on = (await Boardon.rpc('chat_status')).online; } catch (e) { /* 다음에 */ }
+      if (on) { clearInterval(t); note.textContent = '켜졌어요.'; if (onOnline) onOnline(); }
+      else if (n >= 8) { clearInterval(t); note.textContent = '켜지지 않았어요. 처음이면 연결 프로그램을 받아 설치하세요.'; }
+    }, 2000);
+  }
+  window.BoardonConnector = { dlLinks: dlLinks, launch: launch };
+
   document.addEventListener('DOMContentLoaded', function () {
     var p = $('aiPanel'), tg = $('aiToggle'), log = $('aiLog'), form = $('aiForm'), inp = $('aiInput'), setup = $('aiSetup');
     if (!p || !tg) return;
     var sendBtn = form.querySelector('[type="submit"]');
+    /* 준비 안내: 켜기 · 받기 · 설치 방법 */
+    setup.innerHTML = '';
+    (function () {
+      function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+      setup.appendChild(el('p', null, '내 PC의 연결 프로그램이 꺼져 있어요. 켜면 AI 창을 쓸 수 있어요.'));
+      var b = el('button', 'btn btn--primary btn--sm', '연결 프로그램 켜기'); b.type = 'button'; b.id = 'aiLaunch';
+      var note = el('p', 'muted aip__note'); note.hidden = true;
+      b.addEventListener('click', function () { launch(note, function () { checkPc(); }); });
+      setup.appendChild(b); setup.appendChild(note);
+      setup.appendChild(el('p', 'aip__sub', '처음이면 받아서 설치하세요.'));
+      setup.appendChild(dlLinks());
+      var g = el('a', 'aip__guide', '설치·설정 방법 보기'); g.href = 'ai-connect.html#aiPanelSetup'; setup.appendChild(g);
+    })();
     S = load() || fresh();
 
     function setVisible(open) {
