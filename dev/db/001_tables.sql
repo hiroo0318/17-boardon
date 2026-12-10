@@ -348,6 +348,29 @@ create table boardon.notification (
 -- ───────── 접근 차단 ─────────
 -- 모든 테이블 RLS 켬, 정책 없음 = 브라우저 키로는 테이블을 직접 못 읽고 못 쓴다.
 -- 화면·MCP는 002·003 의 DB 함수로만 쓴다.
+-- ───────── 사이트 안 AI 창 전달(018, 2026-12-10) ─────────
+create table boardon.chat_relay (
+  id          bigint generated always as identity primary key,
+  account_id  uuid not null references boardon.account(id),
+  conv        uuid not null,                       -- 창 하나의 대화 구분(브라우저가 만듦)
+  direction   text not null check (direction in ('to_pc','to_web')),
+  kind        text not null default 'text' check (kind in ('text','working','error')),
+  body        text not null,
+  created_at  timestamptz not null default now()
+);
+create index chat_relay_pick on boardon.chat_relay(account_id, direction, id);
+alter table boardon.chat_relay enable row level security;
+
+create table boardon.pc_link (
+  account_id   uuid primary key references boardon.account(id),
+  pc_name      text,
+  cli          text,
+  cli_ok       boolean,
+  last_seen_at timestamptz not null default now()
+);
+alter table boardon.pc_link enable row level security;
+
+
 do $$
 declare t record;
 begin

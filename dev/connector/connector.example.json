@@ -1,0 +1,9 @@
+{
+  "key": "swb_여기에_본인_연결_키",
+  "pcName": "내 PC 이름(사이트에 보임)",
+  "cli": "claude",
+  "claudePath": "claude",
+  "allowedTools": [
+    "mcp__boardon"
+  ]
+}
