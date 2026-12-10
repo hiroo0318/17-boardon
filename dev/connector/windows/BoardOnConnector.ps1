@@ -207,8 +207,9 @@ Write-Host '보드온 연결 — Claude Code 설치' -ForegroundColor Cyan
 Write-Host ''
 try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression }
 catch { Write-Host ''; Write-Host ('설치하지 못했어요: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '회사 네트워크·보안 프로그램이 막았을 수 있어요. 창을 닫고 보드온 아이콘 > Claude Code 설치를 다시 눌러 보세요.'; return }
-$bin = Join-Path $env:USERPROFILE '.localin'
+$bin = Join-Path $env:USERPROFILE '.local\bin'
 $u = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $u) { $u = '' }
+$u = (($u -split ';') | Where-Object { $_ -and $_ -notmatch [char]8 }) -join ';'   # 이전 버전이 잘못 넣은 경로 정리
 if (-not (($u -split ';') -contains $bin)) { [Environment]::SetEnvironmentVariable('Path', ($u.TrimEnd(';') + ';' + $bin).TrimStart(';'), 'User'); Write-Host '경로 등록 끝' }
 $env:Path = $env:Path + ';' + $bin
 $exe = Join-Path $bin 'claude.exe'
