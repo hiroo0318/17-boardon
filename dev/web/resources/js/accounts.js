@@ -82,6 +82,7 @@
     $('#accOrg').value = a ? (a.org_unit_id || '') : (S.sel || '');
     var off = $('#accOff'); off.hidden = !a || a.id === window.BoardonMe.id;
     off.textContent = a && !a.is_active ? '다시 활성화' : '비활성화';
+    $('#accReset').hidden = !a;
     UI.open('accPanel');
   }
   async function save(active, replace) {
@@ -95,7 +96,7 @@
     try {
       var r = await Boardon.rpc('admin_save_account', args);
       UI.close('accPanel');
-      if (r.initial_password) { $('#pwVal').textContent = r.initial_password; $('#pwNotice').hidden = false; }
+      if (r.initial_password) showPw(name + ' 계정을 만들었어요.', r.initial_password);
       else UI.toast(active === false ? '비활성화했어요 — 기록은 남아요' : active === true ? '다시 활성화했어요' : '저장했어요');
       S.sel = args.p_org || ''; await load();
     } catch (e) {
@@ -107,6 +108,21 @@
       } else fail(e);
     }
     btn.disabled = false;
+  }
+
+  /* 초기 비밀번호 안내 — 한 번만 보이고 복사할 수 있음 */
+  function showPw(msg, pw) {
+    $('#pwMsg').textContent = msg; $('#pwVal').textContent = pw; $('#pwNotice').hidden = false;
+    $('#pwNotice').scrollIntoView({ block: 'nearest' });
+  }
+  /* 비밀번호 초기화(2026-12-10 노완순 결정) — 무작위 새 비밀번호를 만들어 관리자에게 한 번만 보임 */
+  async function resetPw() {
+    var a = S.editing; if (!a) return;
+    if (!window.confirm(a.name + ' 계정의 비밀번호를 초기화할까요? 지금 비밀번호로는 더 이상 로그인할 수 없어요.')) return;
+    try {
+      var r = await Boardon.rpc('admin_reset_password', { p_id: a.id });
+      UI.close('accPanel'); showPw(a.name + ' 계정의 비밀번호를 초기화했어요.', r.initial_password);
+    } catch (e) { fail(e); }
   }
 
   /* ① 본부·팀 추가, 이름 변경 */
@@ -144,6 +160,12 @@
       var a = S.editing; if (!a) return;
       if (a.is_active && !window.confirm(a.name + ' 계정을 비활성화할까요? 로그인할 수 없게 되고, 기록은 남아요.')) return;
       save(!a.is_active);
+    });
+    $('#accReset').addEventListener('click', resetPw);
+    $('#pwCopy').addEventListener('click', async function () {
+      var v = $('#pwVal').textContent;
+      try { await navigator.clipboard.writeText(v); UI.toast('비밀번호를 복사했어요'); }
+      catch (e) { var r = document.createRange(); r.selectNodeContents($('#pwVal')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); UI.toast('선택해 뒀어요 — Ctrl/⌘+C로 복사하세요'); }
     });
     $('#pwClose').addEventListener('click', function () { $('#pwNotice').hidden = true; $('#pwVal').textContent = ''; });
     $('#orgAdd').addEventListener('click', addOrg);

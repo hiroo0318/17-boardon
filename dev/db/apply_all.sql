@@ -639,6 +639,17 @@ begin
   update boardon.account set password_hash = extensions.crypt(p_new, extensions.gen_salt('bf')) where id = me;
 end $$;
 
+-- 관리자 비밀번호 초기화 (017, 2026-12-10)
+create or replace function boardon.admin_reset_password(p_id uuid) returns json
+language plpgsql volatile security definer set search_path = '' as $$
+declare pw text := substr(boardon._token(), 1, 10);
+begin
+  perform boardon._require_admin();
+  update boardon.account set password_hash = extensions.crypt(pw, extensions.gen_salt('bf')) where id = p_id;
+  if not found then raise exception 'NOT_FOUND' using errcode = 'P0002'; end if;
+  return json_build_object('id', p_id, 'initial_password', pw);
+end $$;
+
 -- ===== 003_cards_kpi.sql =====
 -- 보드온 PoC — 카드(02)·KPI(08·13·14·15) 함수
 -- 규칙: 카드는 본인만 읽고 쓴다(직책자·MCP 포함). 과제는 본인 KPI 과제에만 연결.
