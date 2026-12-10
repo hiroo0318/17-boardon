@@ -23,6 +23,11 @@
 .gnb__who span { font-size: var(--fs-sm); color: var(--c-muted); }
 .gnb__logout { margin-left: auto; font-size: var(--fs-sm); color: var(--c-muted); }
 .gnb__logout:hover { color: var(--c-text); text-decoration: underline; }
+/* 비밀번호 변경(2026-12-10) — 로그아웃 위에 작게 */
+.gnb__acts { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.gnb__acts .gnb__logout { margin-left: 0; }
+.gnb__pw { border: 0; background: none; padding: 0; font: inherit; font-size: var(--fs-sm); color: var(--c-muted); cursor: pointer; white-space: nowrap; }
+.gnb__pw:hover { color: var(--c-text); text-decoration: underline; }
 
 .page { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: var(--sp-2) var(--sp-1); }
 .page-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); }

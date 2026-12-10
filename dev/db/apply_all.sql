@@ -543,6 +543,19 @@ end $$;
 -- 외부에 열 함수: anon 이 부를 수 있게. 밑줄로 시작하는 내부 함수는 열지 않는다.
 -- (적용 순서상 003 이후에도 한 번 더 실행 — 004_grants.sql)
 
+-- 본인 비밀번호 변경 (015, 2026-12-10)
+create or replace function boardon.change_password(p_current text, p_new text) returns void
+language plpgsql volatile security definer set search_path = '' as $$
+declare me uuid := boardon._require(); h text;
+begin
+  select password_hash into h from boardon.account where id = me;
+  if h is null or h <> extensions.crypt(coalesce(p_current, ''), h) then
+    raise exception 'WRONG_PASSWORD' using errcode = '28P01'; end if;
+  if char_length(coalesce(p_new, '')) < 8 then
+    raise exception 'PASSWORD_TOO_SHORT' using errcode = '22023'; end if;
+  update boardon.account set password_hash = extensions.crypt(p_new, extensions.gen_salt('bf')) where id = me;
+end $$;
+
 -- ===== 003_cards_kpi.sql =====
 -- 보드온 PoC — 카드(02)·KPI(08·13·14·15) 함수
 -- 규칙: 카드는 본인만 읽고 쓴다(직책자·MCP 포함). 과제는 본인 KPI 과제에만 연결.

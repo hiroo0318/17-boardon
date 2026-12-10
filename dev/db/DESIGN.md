@@ -32,6 +32,7 @@
 | `012_division_summary.sql` | 수정(12/9): 본부 위클리 행이 없던 주에도 본부장이 요약을 직접 쓰게 edit_division_summary 보완. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `013_company_view.sql` | 추가(12/9): 전사 정리 조회에 기록별 팀 이름·정리 시점·요약 요청 가능 여부. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `014_kpi_rollup.sql` | 수정(12/9): KPI 연결 기록 수(linked_cards)를 하위 과제까지 합산, 직접 연결 수는 own_cards. 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
+| `015_change_password.sql` | 추가(12/10): 본인 비밀번호 변경 change_password(현재 비밀번호 확인, 8자 이상, 세션 유지). 기존 DB에 추가 실행 (apply_all.sql에는 반영) |
 | `900_seed_demo.sql` | 가상 조직 2본부 4팀, 데모 계정 12개(비밀번호 demo1234), 가상 KPI·카드 |
 | `test/local-check.mjs` | 로컬 임시 Postgres(PGlite)에서 적용·시나리오 26건 점검 |
 
