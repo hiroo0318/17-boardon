@@ -9,7 +9,10 @@
 <link rel="stylesheet" href="resources/css/app.css?v=1.1.0">
 <link rel="stylesheet" href="resources/css/settings.css?v=1.1.0">
 <script src="resources/js/common.js?v=1.1.0" defer></script>
-<script src="resources/js/settings.js?v=1.1.0" defer></script>
+<script src="resources/js/config.js?v=1.1.0" defer></script>
+<script src="resources/js/api.js?v=1.1.0" defer></script>
+<script src="resources/js/shell.js?v=1.1.0" defer></script>
+<script src="resources/js/ai-connect.js?v=1.1.0" defer></script>
 </head>
 <body>
 <div class="app">
@@ -60,10 +63,10 @@
   <section class="box" aria-labelledby="keyT">
     <div class="box__head"><h2 class="box__title" id="keyT">내 연결 키</h2></div>
     <div class="keyrow">
-      <span class="key" id="keyShow"><code id="keyVal">swb_••••••••••3f2a</code><button type="button" class="btn btn--sm" id="keyCopy">복사</button></span>
+      <span class="key" id="keyShow" hidden><code id="keyVal"></code><button type="button" class="btn btn--sm" id="keyCopy" hidden>복사</button></span>
       <button type="button" class="btn btn--sm btn--primary" id="keyIssue" hidden>발급</button>
-      <button type="button" class="btn btn--sm" id="keyReissue">재발급</button>
-      <button type="button" class="btn btn--sm btn--danger" id="keyRevoke">연결 해제</button>
+      <button type="button" class="btn btn--sm" id="keyReissue" hidden>재발급</button>
+      <button type="button" class="btn btn--sm btn--danger" id="keyRevoke" hidden>연결 해제</button><span class="muted" id="keyMeta"></span>
     </div>
   </section>
 
@@ -75,7 +78,7 @@
 <pre class="code"><code>{
   "mcpServers": {
     "worklog": {
-      "url": "(사이트 주소)/mcp",
+      "url": "<span id="mcpUrl">(사이트 주소)/mcp</span>",
       "headers": { "Authorization": "Bearer <span id="keyInCode">(연결 키)</span>" }
     }
   }
@@ -103,10 +106,7 @@
   <section class="box" id="uploadLog" aria-labelledby="logT">
     <div class="box__head"><h2 class="box__title" id="logT">업로드 이력</h2><span class="box__sub">최근 30일</span></div>
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">일시</th><th scope="col">기능</th><th scope="col">건수</th><th scope="col">출처</th></tr></thead>
-      <tbody>
-        <tr><td>11/24 09:00</td><td><code>add_card</code></td><td>4건 <span class="muted">(한 일 3 · 계획 1)</span></td><td>보낸 메일 2 · Jira 1 · 받은 메일 1</td></tr>
-        <tr><td>11/23 18:30</td><td><code>add_card</code></td><td>1건 <span class="muted">(한 일 1)</span></td><td>위키 1</td></tr>
-      </tbody></table></div>
+      <tbody id="logRows"></tbody></table></div>
   </section>
 </main>
 </div>
