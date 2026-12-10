@@ -9,7 +9,10 @@
 <link rel="stylesheet" href="resources/css/app.css?v=1.1.0">
 <link rel="stylesheet" href="resources/css/settings.css?v=1.1.0">
 <script src="resources/js/common.js?v=1.1.0" defer></script>
-<script src="resources/js/settings.js?v=1.1.0" defer></script>
+<script src="resources/js/config.js?v=1.1.0" defer></script>
+<script src="resources/js/api.js?v=1.1.0" defer></script>
+<script src="resources/js/shell.js?v=1.1.0" defer></script>
+<script src="resources/js/accounts.js?v=1.1.0" defer></script>
 </head>
 <body>
 <div class="app">
@@ -51,37 +54,27 @@
     <h1 class="page-title">계정 · 조직 관리</h1>
     <div class="page-head__end"><button type="button" class="btn btn--primary" id="addAccount" data-acc-add>+ 계정 추가</button></div>
   </header>
-  <div class="notice notice--ok" id="pwNotice" hidden><span>계정을 만들었어요. 초기 비밀번호 <code id="pwVal">Tq7m-2Lxa</code> — 이 안내를 닫으면 다시 볼 수 없어요. 처음 로그인할 때 바꾸게 돼요.</span><span class="notice__actions"><button type="button" class="btn btn--sm" id="pwClose">확인했어요</button></span></div>
+  <div class="notice notice--ok" id="pwNotice" hidden><span>계정을 만들었어요. 초기 비밀번호 <code id="pwVal"></code> — 이 안내를 닫으면 다시 볼 수 없어요. 로그인한 뒤 왼쪽 아래 '비밀번호 변경'에서 바꿀 수 있어요.</span><span class="notice__actions"><button type="button" class="btn btn--sm" id="pwClose">확인했어요</button></span></div>
 
   <div class="ac-grid">
     <section class="box org" id="orgTree" aria-label="조직">
-      <div class="org__root"><b>SKMNS(가상)</b></div>
-      <ul class="org__list">
-        <li><span class="org__div">플랫폼사업본부</span>
-          <ul><li><button type="button" class="org__team" aria-pressed="true">서비스기획팀</button></li><li><button type="button" class="org__team" aria-pressed="false">개발팀</button></li></ul></li>
-        <li><span class="org__div">운영지원본부</span>
-          <ul><li><button type="button" class="org__team" aria-pressed="false">정산팀</button></li><li><button type="button" class="org__team" aria-pressed="false">고객운영팀</button></li></ul></li>
-      </ul>
-      <button type="button" class="btn btn--sm btn--ghost org__add">+ 본부·팀 추가</button>
+      <div class="org__root"></div>
+      <ul class="org__list" id="orgList"></ul>
+      <button type="button" class="btn btn--sm btn--ghost org__add" id="orgAdd">+ 본부·팀 추가</button>
     </section>
 
     <section class="box" id="accountList" aria-labelledby="accT">
-      <div class="box__head"><h2 class="box__title" id="accT">서비스기획팀</h2><span class="box__sub">계정 4</span></div>
+      <div class="box__head"><h2 class="box__title" id="accT"></h2><span class="box__sub" id="accN"></span><span class="box__actions"><button type="button" class="btn btn--sm btn--ghost" id="orgRename" hidden>이름 변경</button></span></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">이름</th><th scope="col">아이디</th><th scope="col">소속</th><th scope="col"><span id="roleCol">역할</span></th><th scope="col"><span class="sr-only">수정</span></th></tr></thead>
-        <tbody>
-          <tr><td>박도윤</td><td>doyun.park</td><td>서비스기획팀</td><td><span class="chip chip--kpi">팀장</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="박도윤" data-acc-id="doyun.park" data-acc-org="서비스기획팀" data-acc-role="팀장">수정</button></td></tr>
-          <tr><td>김하늘</td><td>haneul.kim</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="김하늘" data-acc-id="haneul.kim" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
-          <tr><td>정유진</td><td>yujin.jung</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="정유진" data-acc-id="yujin.jung" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
-          <tr><td>한지호</td><td>jiho.han</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="한지호" data-acc-id="jiho.han" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
-        </tbody></table></div>
+        <tbody id="accRows"></tbody></table></div>
     </section>
   </div>
 
   <section class="box" id="closeTime" aria-labelledby="ctT">
     <div class="box__head"><h2 class="box__title" id="ctT">위클리 정리 시점</h2><span class="box__sub">전사 공통 · 모든 팀의 위클리가 이 시각에 모여요</span></div>
     <div class="inline-form">
-      <select class="select select--auto" aria-label="요일"><option>매주 금요일</option><option>매주 월요일</option><option>매주 목요일</option></select>
-      <select class="select select--auto" aria-label="시각"><option>17:00</option><option>12:00</option><option>09:00</option></select>
+      <select class="select select--auto" id="closeDay" aria-label="요일"><option value="1">매주 월요일</option><option value="2">매주 화요일</option><option value="3">매주 수요일</option><option value="4">매주 목요일</option><option value="5">매주 금요일</option><option value="6">매주 토요일</option><option value="7">매주 일요일</option></select>
+      <select class="select select--auto" id="closeHour" aria-label="시각"><option>07:00</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option></select>
       <button type="button" class="btn" id="closeSave">저장</button>
     </div>
   </section>
@@ -92,11 +85,11 @@
     <div class="field" id="accNameField"><span class="field__label">이름 · 아이디</span>
       <input class="input" id="accName" placeholder="이름" aria-label="이름">
       <input class="input" id="accId" placeholder="로그인 아이디" aria-label="아이디">
-      <span class="field__error" id="accIdErr" hidden>이미 있는 아이디예요.</span>
+      <span class="field__error" id="accNameErr" hidden>이름을 적어 주세요.</span><span class="field__error" id="accIdErr" hidden>이미 있는 아이디예요.</span>
     </div>
     <!-- CHG v1.1.0: 소속 선택지의 '(본부 직속)'을 '(본부장)'으로 변경 — 팀 없이 본부에 속한 일반 인원은 두지 않음 -->
-    <div class="field" id="accOrgField"><label class="field__label" for="accOrg">소속</label><select class="select" id="accOrg"><option>서비스기획팀</option><option>개발팀</option><option>정산팀</option><option>고객운영팀</option><option>플랫폼사업본부(본부장)</option><option>운영지원본부(본부장)</option><option>전사</option></select></div>
-    <div class="field" id="accRoleField"><label class="field__label" for="accRole">역할</label><select class="select" id="accRole"><option>담당자</option><option>팀장</option><option>본부장</option><option>대표</option><option>관리자</option></select></div>
+    <div class="field" id="accOrgField"><label class="field__label" for="accOrg">소속</label><select class="select" id="accOrg"></select></div>
+    <div class="field" id="accRoleField"><label class="field__label" for="accRole">역할</label><select class="select" id="accRole"><option value="member">담당자</option><option value="team_lead">팀장</option><option value="division_head">본부장</option><option value="ceo">대표</option><option value="admin">관리자</option></select><span class="field__error" id="accRoleErr" hidden></span></div>
   </div>
   <div class="panel__foot" id="accActions"><button type="button" class="btn btn--danger acc-off" id="accOff" hidden>비활성화</button><button type="button" class="btn" id="accCancel" data-ui-close="accPanel">취소</button><button type="button" class="btn btn--primary" id="accSave">저장</button></div>
 </div>
