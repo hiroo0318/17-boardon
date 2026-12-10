@@ -1,5 +1,5 @@
 {
-  "revision": 1522,
+  "revision": 1660,
   "nextScreenNo": {
     "SW-WB": 16
   },
@@ -234,9 +234,49 @@
           "title": "리스트에서 한 일로",
           "actorRoom": 2,
           "issuedBy": "g20-005"
+        },
+        "39": {
+          "title": "비밀번호 변경 링크",
+          "actorRoom": 2,
+          "issuedBy": "g34-002"
+        },
+        "40": {
+          "title": "비밀번호 입력",
+          "actorRoom": 2,
+          "issuedBy": "g34-003"
+        },
+        "41": {
+          "title": "오류 문구",
+          "actorRoom": 2,
+          "issuedBy": "g34-004"
+        },
+        "42": {
+          "title": "저장·취소",
+          "actorRoom": 2,
+          "issuedBy": "g34-005"
+        },
+        "43": {
+          "title": "AI 창 열기",
+          "actorRoom": 2,
+          "issuedBy": "g35-002"
+        },
+        "44": {
+          "title": "대화",
+          "actorRoom": 2,
+          "issuedBy": "g35-003"
+        },
+        "45": {
+          "title": "입력",
+          "actorRoom": 2,
+          "issuedBy": "g35-004"
+        },
+        "46": {
+          "title": "올린 결과",
+          "actorRoom": 2,
+          "issuedBy": "g35-005"
         }
       },
-      "nextAvailable": 39,
+      "nextAvailable": 47,
       "states": {
         "search": {
           "label": null,
@@ -264,6 +304,16 @@
           "label": null,
           "actorRoom": 2,
           "issuedBy": "r-0012"
+        },
+        "SW-WB-02-00--password-change": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g34-001"
+        },
+        "SW-WB-02-00--ai-panel": {
+          "label": null,
+          "actorRoom": 2,
+          "issuedBy": "g35-001"
         }
       }
     },
@@ -883,9 +933,29 @@
           "title": "저장·취소",
           "actorRoom": 2,
           "issuedBy": "r-0121"
+        },
+        "10": {
+          "title": "비밀번호 초기화",
+          "actorRoom": 2,
+          "issuedBy": "g34-006"
+        },
+        "11": {
+          "title": "비밀번호 안내",
+          "actorRoom": 2,
+          "issuedBy": "g34-007"
+        },
+        "12": {
+          "title": "본부·팀 추가",
+          "actorRoom": 2,
+          "issuedBy": "g34-008"
+        },
+        "13": {
+          "title": "이름 변경",
+          "actorRoom": 2,
+          "issuedBy": "g34-009"
         }
       },
-      "nextAvailable": 10,
+      "nextAvailable": 14,
       "states": {},
       "overlays": {
         "SW-WB-10-00--account-edit": {
@@ -939,9 +1009,14 @@
           "title": "계정별 사용 범위 안내",
           "actorRoom": 2,
           "issuedBy": "g17-028"
+        },
+        "9": {
+          "title": "사이트 AI 창 준비",
+          "actorRoom": 2,
+          "issuedBy": "g35-006"
         }
       },
-      "nextAvailable": 9,
+      "nextAvailable": 10,
       "states": {},
       "overlays": {}
     },
@@ -1476,5 +1551,5 @@
       }
     }
   },
-  "hash": "sha256:0ea2a804da24a5d2122f47d856e7a94389d2a78b18b67e2a7b6878279d4e4178"
+  "hash": "sha256:4b1ea24e6dd712bf25072c2dd6b79a4747b297db052009f6cf3c512d7bdfcf0e"
 }
