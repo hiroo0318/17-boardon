@@ -28,6 +28,20 @@ let LOG_FILE = BOARDON_HOME + "/connector.log"
 let WORK_DIR = BOARDON_HOME + "/work"
 let MCP_FILE = BOARDON_HOME + "/mcp-boardon.json"
 let fm = FileManager.default
+/* 사내 로컬 MCP — Claude 데스크톱 앱에 등록된 것을 그대로 불러온다(키·토큰은 데스크톱 앱 설정에서 읽어 이 PC의 임시 설정에만 둔다) */
+let DESKTOP_CONFIG = NSHomeDirectory() + "/Library/Application Support/Claude/claude_desktop_config.json"
+let DEF_IMPORT = ["naverworks-mail", "mcp-atlassian-jira", "mcp-atlassian-skmns"]
+/* 허용 도구 — 메일은 조회만(보내기 없음), Jira·위키는 조회 + 올리기(만들기·수정·댓글). 지우기·옮기기는 넣지 않는다 */
+let DEF_TOOLS = [
+  "mcp__boardon",
+  "mcp__naverworks-mail__list_mail_folders", "mcp__naverworks-mail__list_mails", "mcp__naverworks-mail__count_unread_mails", "mcp__naverworks-mail__get_mail",
+  "mcp__mcp-atlassian-jira__jira_search", "mcp__mcp-atlassian-jira__jira_get_issue", "mcp__mcp-atlassian-jira__jira_get_project_issues",
+  "mcp__mcp-atlassian-jira__jira_get_all_projects", "mcp__mcp-atlassian-jira__jira_get_transitions", "mcp__mcp-atlassian-jira__jira_get_worklog",
+  "mcp__mcp-atlassian-jira__jira_create_issue", "mcp__mcp-atlassian-jira__jira_update_issue", "mcp__mcp-atlassian-jira__jira_add_comment",
+  "mcp__mcp-atlassian-skmns__confluence_search", "mcp__mcp-atlassian-skmns__confluence_get_page", "mcp__mcp-atlassian-skmns__confluence_get_page_children",
+  "mcp__mcp-atlassian-skmns__confluence_get_space_page_tree", "mcp__mcp-atlassian-skmns__confluence_get_comments", "mcp__mcp-atlassian-skmns__confluence_get_labels",
+  "mcp__mcp-atlassian-skmns__confluence_create_page", "mcp__mcp-atlassian-skmns__confluence_update_page", "mcp__mcp-atlassian-skmns__confluence_add_comment"
+]
 
 // MARK: - 기록 (~/.boardon/connector.log — 대화 내용은 남기지 않고 글자 수만)
 let logQueue = DispatchQueue(label: "boardon.log")
@@ -63,7 +77,8 @@ struct Config {
   var claudePath: String { s("claudePath") ?? "claude" }
   var model: String? { s("model") }
   var summaryToken: String? { s("summaryToken") }
-  var allowedTools: [String] { let a = (raw["allowedTools"] as? [String]) ?? []; return a.isEmpty ? ["mcp__boardon"] : a }
+  var allowedTools: [String] { let a = (raw["allowedTools"] as? [String]) ?? []; return a.isEmpty ? DEF_TOOLS : a }
+  var importMcp: [String] { (raw["importMcp"] as? [String]) ?? DEF_IMPORT }
   var pollMs: Int { max(1000, n("pollMs", 2000)) }
   var timeoutSec: Int { max(30, n("timeoutSec", 180)) }
   var keepTurns: Int { max(1, n("keepTurns", 10)) }
@@ -77,7 +92,6 @@ struct Config {
     try fm.createDirectory(atPath: (CONFIG_FILE as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
     var r = raw
     if r["cli"] == nil { r["cli"] = "claude" }
-    if r["allowedTools"] == nil { r["allowedTools"] = ["mcp__boardon"] }
     let d = try JSONSerialization.data(withJSONObject: r, options: [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes])
     try d.write(to: URL(fileURLWithPath: CONFIG_FILE), options: .atomic)
     try? fm.setAttributes([.posixPermissions: 0o600], ofItemAtPath: CONFIG_FILE)
@@ -139,7 +153,8 @@ func systemPrompt() -> String {
     "오늘은 \(kstToday())(한국 시간)이다.",
     "- 사용자가 한 일·계획을 적고 등록을 부탁하면 정리해서 boardon MCP의 add_card로 바로 올린다. 확인을 따로 묻지 않는다. 한 일은 done, 계획은 plan.",
     "- 과제 연결이 필요하면 list_my_tasks로 과제 id를 찾는다. 맞는 과제가 없으면 과제 없이 올린다.",
-    "- 메일·Jira·위키는 허용된 조회 도구로만 읽는다. 원문을 바꾸거나 보내지 않는다.",
+    "- 메일은 읽기만 한다. 보내지 않는다.",
+    "- Jira·위키(Confluence)에 올리기(이슈·페이지 만들기, 수정, 댓글)는 사용자가 이번 말에서 분명히 부탁했을 때만 한다. 올린 뒤에는 무엇을 어디에 올렸는지와 링크를 알려 준다. 지우기·옮기기는 하지 않는다.",
     "- 올린 뒤에는 무엇을 올렸는지(구분·제목·날짜, 중복이면 기존 카드)를 짧게 알려 준다.",
     "- 한국어로, 짧고 쉽게 답한다. 답은 평문으로 쓰고 마크다운 기호(**, #, 표)는 쓰지 않는다."
   ].joined(separator: "\n")
@@ -210,6 +225,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var lastCliCheck = Date.distantPast
   var sigSrc: DispatchSourceSignal?
   var quitting = false
+  var imported: [String] = []
 
   func applicationDidFinishLaunching(_ n: Notification) {
     if let id = Bundle.main.bundleIdentifier, NSRunningApplication.runningApplications(withBundleIdentifier: id).count > 1 {
@@ -260,7 +276,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
   func writeMcpConfig() {
     try? fm.createDirectory(atPath: WORK_DIR, withIntermediateDirectories: true)
-    let o: [String: Any] = ["mcpServers": ["boardon": ["type": "http", "url": cfg.mcpUrl, "headers": ["Authorization": "Bearer " + (cfg.key ?? "")]]]]
+    var servers: [String: Any] = ["boardon": ["type": "http", "url": cfg.mcpUrl, "headers": ["Authorization": "Bearer " + (cfg.key ?? "")]]]
+    imported = []
+    if let d = fm.contents(atPath: DESKTOP_CONFIG), let c = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any],
+       let all = c["mcpServers"] as? [String: Any] {
+      for n in cfg.importMcp { if let v = all[n] { servers[n] = v; imported.append(n) } }
+    }
+    let o: [String: Any] = ["mcpServers": servers]
     if let d = try? JSONSerialization.data(withJSONObject: o, options: [.prettyPrinted, .withoutEscapingSlashes]) {
       fm.createFile(atPath: MCP_FILE, contents: d, attributes: [.posixPermissions: 0o600])
     }
@@ -273,7 +295,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let p = cfg.problem { log("설정 필요: \(p)"); refreshIcon(); return }
     writeMcpConfig()
     claudeExe = findClaude()
-    log("PC: \(cfg.pcName), 허용 도구: \(cfg.allowedTools.joined(separator: ", "))" + (cfg.summaryToken != nil ? ", 위클리 요약 처리: 켬" : ""))
+    log("PC: \(cfg.pcName), 불러온 MCP: \(imported.isEmpty ? "없음" : imported.joined(separator: ", ")), 허용 도구 \(cfg.allowedTools.count)개" + (cfg.summaryToken != nil ? ", 위클리 요약 처리: 켬" : ""))
     loop = Task {
       await checkCli()
       while !Task.isCancelled {
@@ -381,7 +403,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 "--mcp-config", MCP_FILE, "--append-system-prompt", systemPrompt(),
                 "--setting-sources", "project,local"]   // 내 전역 설정(훅·플러그인)은 읽지 않는다
     /* 보드온 MCP만 쓰면 내 PC의 다른 MCP는 띄우지 않는다(문서 폴더 접근 창 방지). 메일·Jira 도구를 허용했을 때만 불러온다 */
-    if cfg.allowedTools.allSatisfy({ $0 == "mcp__boardon" || $0.hasPrefix("mcp__boardon__") }) { args.append("--strict-mcp-config") }
+    args.append("--strict-mcp-config")   // 이 앱이 만든 MCP 설정(보드온 + 불러온 사내 MCP)만 쓴다
     if let m = cfg.model { args += ["--model", m] }
     let a2 = args, env = childEnv, t = Double(cfg.timeoutSec)
     let r = await Task.detached { runProcess(exe, a2, cwd: WORK_DIR, env: env, timeout: t) }.value
@@ -469,6 +491,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     menu.addItem(head)
     info(statusLine)
     if cfg.problem == nil { info("PC 이름: \(cfg.pcName)") }
+    if cfg.problem == nil { info("쓸 수 있는 곳: 보드온" + (imported.contains("naverworks-mail") ? " · 메일(조회)" : "") + (imported.contains("mcp-atlassian-jira") ? " · Jira" : "") + (imported.contains("mcp-atlassian-skmns") ? " · 위키" : "")) }
     if cfg.summaryToken != nil { info("위클리 AI 요약 처리: 켬") }
     if cfg.problem == nil && cliOk == false { act(claudeExe == nil ? "Claude Code 설치 안내…" : "Claude Code 로그인…", #selector(loginClaude)) }
     menu.addItem(.separator())
