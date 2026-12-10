@@ -8,6 +8,10 @@
   var WEEKLY = ['my-weekly.html', 'team-weekly.html', 'division-weekly.html', 'company.html'];
 
   var me = Boardon.requireLogin();
+  /* 권한 없는 화면을 주소로 직접 열면 첫 화면으로(메뉴 숨김과 같은 규칙) */
+  var PAGE_ROLES = { 'structure.html': ['member', 'team_lead', 'admin'], 'accounts.html': ['admin'] };
+  var here = location.pathname.split('/').pop();
+  if (me && PAGE_ROLES[here] && PAGE_ROLES[here].indexOf(me.role) < 0) { location.replace(Boardon.firstPage(me.role)); me = null; }
   window.BoardonMe = me;
 
   document.addEventListener('DOMContentLoaded', function () {

@@ -24,7 +24,7 @@ begin
   insert into boardon.org_unit(name, level, parent_id, sort_order, biz_type) values ('고객운영팀', 'team', d2, 2, 'nonbiz') returning id into t4;
 
   insert into boardon.account(login_id, password_hash, name, role, org_unit_id) values
-    ('ceo',     pw, '대표(가상)',   'ceo',           co) returning id into a_ceo;
+    ('ceo',     pw, '임동찬',       'ceo',           co) returning id into a_ceo;
   insert into boardon.account(login_id, password_hash, name, role, org_unit_id) values
     ('div1',    pw, '한도윤',       'division_head', d1) returning id into a_dh1;
   insert into boardon.account(login_id, password_hash, name, role, org_unit_id) values

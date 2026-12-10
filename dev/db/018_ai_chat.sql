@@ -5,7 +5,7 @@
 -- 실행: Supabase SQL Editor에서 이 파일 전체를 한 번 실행. 스키마 boardon 안에 테이블 2개·함수 6개 추가
 begin;
 
-create table boardon.chat_relay (
+create table if not exists boardon.chat_relay (
   id          bigint generated always as identity primary key,
   account_id  uuid not null references boardon.account(id),
   conv        uuid not null,                       -- 창 하나의 대화 구분(브라우저가 만듦)
@@ -14,10 +14,10 @@ create table boardon.chat_relay (
   body        text not null,
   created_at  timestamptz not null default now()
 );
-create index chat_relay_pick on boardon.chat_relay(account_id, direction, id);
+create index if not exists chat_relay_pick on boardon.chat_relay(account_id, direction, id);
 alter table boardon.chat_relay enable row level security;
 
-create table boardon.pc_link (
+create table if not exists boardon.pc_link (
   account_id   uuid primary key references boardon.account(id),
   pc_name      text,
   cli          text,
