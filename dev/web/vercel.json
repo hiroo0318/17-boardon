@@ -1,5 +1,15 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/login.html", "permanent": false }
+    {
+      "source": "/",
+      "destination": "/login.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/mcp",
+      "destination": "/api/mcp"
+    }
   ]
 }
