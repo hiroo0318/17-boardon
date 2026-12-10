@@ -226,6 +226,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var lastCliCheck = Date.distantPast
   var sigSrc: DispatchSourceSignal?
   var quitting = false
+  var askedSetup = false, installing = false
   var imported: [String] = []
 
   func applicationDidFinishLaunching(_ n: Notification) {
@@ -317,7 +318,9 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     claudeExe = findClaude()
     guard let exe = claudeExe else {
       if cliOk != false { log("✗ Claude Code를 찾지 못했어요") }
-      cliOk = false; refreshIcon(); return
+      cliOk = false; refreshIcon()
+      if !askedSetup && !installing { askedSetup = true; offerInstall() }
+      return
     }
     let env = childEnv
     let r = await Task.detached { runProcess(exe, ["auth", "status", "--json"], env: env, timeout: 20) }.value
@@ -325,7 +328,52 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let j = (try? JSONSerialization.jsonObject(with: Data(r.out.utf8))) as? [String: Any] { cliOk = (j["loggedIn"] as? Bool) ?? false }
     else { cliOk = r.code == 0 }
     if was != cliOk { log(cliOk == true ? "✓ Claude Code 로그인됨" : "✗ Claude Code 로그인 필요") }
+    if cliOk == true { installing = false }
     refreshIcon()
+    if cliOk == false && !askedSetup && !installing { askedSetup = true; offerLogin() }
+  }
+
+  /* Claude Code가 없으면 설치부터 로그인까지 이 앱이 이어서 해 준다(터미널 창에 진행 상황이 보임) */
+  func offerInstall() {
+    let a = NSAlert()
+    a.messageText = "Claude Code를 설치할까요?"
+    a.informativeText = "AI 창은 이 Mac의 Claude Code(터미널용 claude 명령)로 동작해요. Claude 데스크톱 앱과는 따로예요.\n\n[설치]를 누르면 터미널 창이 열려 공식 설치 명령을 실행하고, 이어서 로그인 화면(브라우저)을 띄워요. 본인 계정으로 로그인하면 끝나요."
+    a.addButton(withTitle: "설치"); a.addButton(withTitle: "나중에")
+    NSApp.activate(ignoringOtherApps: true)
+    if a.runModal() == .alertFirstButtonReturn { installClaude() }
+  }
+  func offerLogin() {
+    let a = NSAlert()
+    a.messageText = "Claude Code 로그인이 필요해요"
+    a.informativeText = "[로그인]을 누르면 브라우저에서 본인 Claude 계정으로 로그인해요. 처음 한 번만 하면 돼요."
+    a.addButton(withTitle: "로그인"); a.addButton(withTitle: "나중에")
+    NSApp.activate(ignoringOtherApps: true)
+    if a.runModal() == .alertFirstButtonReturn { loginClaude() }
+  }
+  func installClaude() {
+    installing = true
+    let f = BOARDON_HOME + "/claude-install.command"
+    let body = """
+    #!/bin/zsh
+    echo '보드온 연결 — Claude Code 설치'
+    echo
+    if ! curl -fsSL https://claude.ai/install.sh | bash; then
+      echo
+      echo '설치하지 못했어요. 회사 네트워크·보안 프로그램이 막았을 수 있어요. 창을 닫고 보드온 메뉴의 Claude Code 설치를 다시 눌러 보세요.'
+      exit 1
+    fi
+    export PATH="$HOME/.local/bin:$PATH"
+    echo
+    echo '설치 끝 — 이제 로그인해요. 브라우저가 열리면 본인 Claude 계정으로 로그인하세요.'
+    claude auth login
+    echo
+    echo '끝났어요. 이 창을 닫으세요. 보드온 연결이 곧 다시 확인합니다.'
+
+    """
+    fm.createFile(atPath: f, contents: Data(body.utf8), attributes: [.posixPermissions: 0o700])
+    NSWorkspace.shared.open(URL(fileURLWithPath: f))
+    log("Claude Code 설치 시작")
+    lastCliCheck = Date().addingTimeInterval(-15)
   }
 
   func rpc(_ fn: String, _ body: [String: Any], connector: Bool = false) async throws -> Any? {
@@ -500,7 +548,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if cfg.problem == nil { info("PC 이름: \(cfg.pcName)") }
     if cfg.problem == nil { info("쓸 수 있는 곳: 보드온" + (imported.contains("naverworks-mail") ? " · 메일(조회)" : "") + (imported.contains("mcp-atlassian-jira") ? " · Jira" : "") + (imported.contains("mcp-atlassian-skmns") ? " · 위키" : "")) }
     if cfg.summaryToken != nil { info("위클리 AI 요약 처리: 켬") }
-    if cfg.problem == nil && cliOk == false { act(claudeExe == nil ? "Claude Code 설치 안내…" : "Claude Code 로그인…", #selector(loginClaude)) }
+    if cfg.problem == nil && cliOk == false { act(claudeExe == nil ? "Claude Code 설치…" : "Claude Code 로그인…", #selector(loginClaude)) }
     menu.addItem(.separator())
     act("보드온 사이트 열기", #selector(openSite))
     act(cfg.key == nil ? "연결 설정…" : "연결 키·PC 이름 바꾸기…", #selector(showSetup))
@@ -529,10 +577,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
 
   @objc func loginClaude() {
-    guard let exe = claudeExe ?? findClaude() else {
-      alert("이 Mac에 Claude Code가 없어요", "터미널에서 아래 명령으로 설치한 뒤, 메뉴의 '더 보기 > 다시 연결'을 누르세요.\n\ncurl -fsSL https://claude.ai/install.sh | bash")
-      return
-    }
+    guard let exe = claudeExe ?? findClaude() else { offerInstall(); return }
     /* 로그인은 브라우저로 한 번 — 터미널 창은 로그인 안내를 띄우는 데만 쓴다 */
     let f = BOARDON_HOME + "/claude-login.command"
     let q = "'" + exe.replacingOccurrences(of: "'", with: "'\\''") + "'"

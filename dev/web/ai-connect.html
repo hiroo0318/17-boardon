@@ -118,23 +118,23 @@
     <div class="aps-run"><button type="button" class="btn btn--primary btn--sm" id="apsLaunch">연결 프로그램 켜기</button><span id="apsDl"></span></div>
     <p class="muted" id="apsNote" hidden></p>
     <p class="aps-note">연결 프로그램은 내 PC의 Claude Code(본인 계정)로 AI 창의 말을 처리해요. 켜 두면 화면 오른쪽 위(Mac) · 작업 표시줄 오른쪽 아래(Windows)에 보드온 아이콘이 보여요.</p>
-    <p class="aps-note"><b>먼저 확인</b> — 터미널용 Claude Code(claude 명령)가 있어야 해요. Claude 데스크톱 앱의 Code 탭과는 따로예요. 터미널(Windows는 PowerShell)에서 <code>claude --version</code>을 쳐서 버전이 나오면 1단계는 건너뛰어요.</p>
     <h3 class="aps-h">Mac (Apple 칩)</h3>
     <ol class="aps-steps">
-      <li><b>Claude Code 설치·로그인</b> <span class="muted">— 터미널에서 <code>curl -fsSL https://claude.ai/install.sh | bash</code> 실행 → 터미널을 새로 열고 <code>claude</code>를 실행해 본인 계정으로 로그인, <code>/exit</code>로 나와요</span></li>
       <li><b>받기·설치</b> <span class="muted">— 'Mac용 받기'로 받은 파일을 두 번 눌러 풀고, 'BoardOn Connector'를 응용 프로그램 폴더로 옮겨요</span></li>
       <li><b>처음 열기</b> <span class="muted">— 앱을 열면 '확인되지 않은 개발자' 안내가 떠요. 시스템 설정 &gt; 개인정보 보호 및 보안 아래쪽의 '그래도 열기'를 누르세요(처음 한 번)</span></li>
       <li><b>연결 키 넣기</b> <span class="muted">— 위 '내 연결 키'에서 발급·복사한 키를 붙여 넣고 저장해요. '로그인하면 자동으로 켜기'를 켜 두면 편해요</span></li>
-      <li><b>확인</b> <span class="muted">— 메뉴 막대의 보드온 아이콘이 '연결됨'이면 끝. 'Claude Code 로그인 필요'가 보이면 그 메뉴를 눌러 로그인해요</span></li>
+      <li><b>Claude Code 설치·로그인</b> <span class="muted">— 연결 프로그램이 확인해서, 없으면 '설치'를 물어요. 누르면 터미널 창에서 설치하고 이어서 브라우저 로그인까지 해요. 본인 계정으로 로그인하면 끝(처음 한 번)</span></li>
+      <li><b>확인</b> <span class="muted">— 메뉴 막대의 보드온 아이콘이 '연결됨'이면 끝</span></li>
     </ol>
     <h3 class="aps-h">Windows</h3>
     <ol class="aps-steps">
-      <li><b>Claude Code 설치·로그인</b> <span class="muted">— PowerShell에서 <code>irm https://claude.ai/install.ps1 | iex</code> 실행 → 이어서 <code>[Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path','User') + ";$env:USERPROFILE\.local\bin", 'User')</code>로 경로를 등록 → PowerShell을 새로 열고 <code>claude</code>를 실행해 로그인, <code>/exit</code>로 나와요</span></li>
       <li><b>받기·설치</b> <span class="muted">— 받은 파일을 오른쪽 클릭 &gt; 속성 &gt; '차단 해제'에 체크한 뒤 압축을 풀고, 폴더를 문서처럼 지울 일 없는 곳에 둬요</span></li>
       <li><b>처음 열기</b> <span class="muted">— 폴더 안 'BoardOn Connector.vbs'를 두 번 눌러요. 경고가 뜨면 '실행'을 누르세요(처음 한 번)</span></li>
       <li><b>연결 키 넣기</b> <span class="muted">— Mac과 같아요. 'Windows에 로그인하면 자동으로 켜기'를 켜 두면 편해요</span></li>
-      <li><b>확인</b> <span class="muted">— 작업 표시줄 오른쪽 아래 보드온 아이콘이 보라색('연결됨')이면 끝. 'Claude Code를 찾지 못했어요'가 나오면 '더 보기 &gt; Claude Code 위치 지정'에서 <code>사용자 폴더\.local\bin\claude.exe</code>를 골라요</span></li>
+      <li><b>Claude Code 설치·로그인</b> <span class="muted">— 연결 프로그램이 확인해서, 없으면 '설치'를 물어요. '예'를 누르면 PowerShell 창에서 설치·경로 등록·브라우저 로그인까지 이어서 해요(처음 한 번)</span></li>
+      <li><b>확인</b> <span class="muted">— 작업 표시줄 오른쪽 아래 보드온 아이콘이 보라색('연결됨')이면 끝</span></li>
     </ol>
+    <p class="aps-note muted">Claude Code는 터미널용 claude 명령이에요(Claude 데스크톱 앱과 따로). 자동 설치가 회사 네트워크 등으로 막히면 직접 설치하세요 — Mac 터미널: <code>curl -fsSL https://claude.ai/install.sh | bash</code> · Windows PowerShell: <code>irm https://claude.ai/install.ps1 | iex</code> 뒤 보드온 아이콘 &gt; '더 보기 &gt; 다시 연결'(Windows는 못 찾으면 '더 보기 &gt; Claude Code 위치 지정').</p>
     <p class="aps-note muted">메일·Jira·위키는 Claude 데스크톱 앱에 연결해 둔 사내 MCP를 연결 프로그램이 불러와 써요 — 메일은 조회만, Jira·위키는 부탁할 때만 올려요.</p>
   </section>
 

@@ -173,7 +173,11 @@ function Check-Cli {
   $script:lastCliCheck = Get-Date
   $script:claudeExe = Find-Claude
   $was = $script:cliOk
-  if (-not $script:claudeExe) { $script:cliOk = $false; if ($was -ne $false) { Write-Log '✗ Claude Code를 찾지 못했어요' }; return }
+  if (-not $script:claudeExe) {
+    $script:cliOk = $false; if ($was -ne $false) { Write-Log '✗ Claude Code를 찾지 못했어요' }
+    if (-not $script:askedSetup -and -not $script:installing) { $script:askedSetup = $true; Update-Icon; Offer-Install }
+    return
+  }
   try {
     $r = Start-Claude @('auth', 'status', '--json') ''
     if (-not $r.proc.WaitForExit(20000)) { try { $r.proc.Kill() } catch {} }
@@ -181,6 +185,44 @@ function Check-Cli {
     $script:cliOk = [bool]($j -and $j.loggedIn)
   } catch { $script:cliOk = $false }
   if ($was -ne $script:cliOk) { Write-Log $(if ($script:cliOk) { '✓ Claude Code 로그인됨' } else { '✗ Claude Code 로그인 필요' }) }
+  if ($script:cliOk) { $script:installing = $false }
+  elseif (-not $script:askedSetup -and -not $script:installing) {
+    $script:askedSetup = $true; Update-Icon
+    $r = [System.Windows.Forms.MessageBox]::Show("Claude Code 로그인이 필요해요.`n`n'예'를 누르면 브라우저에서 본인 Claude 계정으로 로그인해요. 처음 한 번만 하면 돼요.", '보드온 연결', 'YesNo')
+    if ($r -eq 'Yes') { Start-Login }
+  }
+}
+
+# Claude Code가 없으면 설치 → 경로 등록 → 로그인까지 이어서 한다(PowerShell 창에 진행 상황이 보임)
+function Offer-Install {
+  $r = [System.Windows.Forms.MessageBox]::Show("Claude Code를 설치할까요?`n`nAI 창은 이 PC의 Claude Code(터미널용 claude 명령)로 동작해요. Claude 데스크톱 앱과는 따로예요.`n`n· 예: PowerShell 창이 열려 공식 설치 명령을 실행하고, 경로 등록과 로그인(브라우저)까지 이어서 해요.`n· 아니요: 이미 설치돼 있으면 claude.exe 위치를 직접 골라요.", '보드온 연결', 'YesNoCancel')
+  if ($r -eq 'Yes') { Install-Claude } elseif ($r -eq 'No') { Pick-Claude }
+}
+function Install-Claude {
+  $script:installing = $true
+  $f = Join-Path $BOARDON_HOME 'claude-install.ps1'
+  $body = @'
+$ErrorActionPreference = 'Stop'
+Write-Host '보드온 연결 — Claude Code 설치' -ForegroundColor Cyan
+Write-Host ''
+try { [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; Invoke-RestMethod https://claude.ai/install.ps1 | Invoke-Expression }
+catch { Write-Host ''; Write-Host ('설치하지 못했어요: ' + $_.Exception.Message) -ForegroundColor Red; Write-Host '회사 네트워크·보안 프로그램이 막았을 수 있어요. 창을 닫고 보드온 아이콘 > Claude Code 설치를 다시 눌러 보세요.'; return }
+$bin = Join-Path $env:USERPROFILE '.localin'
+$u = [Environment]::GetEnvironmentVariable('Path', 'User'); if (-not $u) { $u = '' }
+if (-not (($u -split ';') -contains $bin)) { [Environment]::SetEnvironmentVariable('Path', ($u.TrimEnd(';') + ';' + $bin).TrimStart(';'), 'User'); Write-Host '경로 등록 끝' }
+$env:Path = $env:Path + ';' + $bin
+$exe = Join-Path $bin 'claude.exe'
+if (-not (Test-Path $exe)) { $c = Get-Command claude -ErrorAction SilentlyContinue; if ($c) { $exe = $c.Source } }
+Write-Host ''
+Write-Host '설치 끝 — 이제 로그인해요. 브라우저가 열리면 본인 Claude 계정으로 로그인하세요.' -ForegroundColor Cyan
+& $exe auth login
+Write-Host ''
+Write-Host '끝났어요. 이 창을 닫으세요. 보드온 연결이 곧 다시 확인합니다.' -ForegroundColor Green
+'@
+  [IO.File]::WriteAllText($f, $body, (New-Object System.Text.UTF8Encoding $true))
+  Start-Process -FilePath 'powershell.exe' -ArgumentList ('-NoProfile -ExecutionPolicy Bypass -NoExit -File "' + $f + '"')
+  Write-Log 'Claude Code 설치 시작'
+  $script:lastCliCheck = (Get-Date).AddSeconds(-15)
 }
 
 function Kst-Today { [TimeZoneInfo]::ConvertTimeBySystemTimeZoneId([DateTime]::UtcNow, 'Korea Standard Time').ToString('yyyy-MM-dd') }
@@ -302,6 +344,7 @@ $script:online = $false; $script:lastErr = $null; $script:cliOk = $null; $script
 $script:queue = New-Object System.Collections.ArrayList
 $script:job = $null; $script:convs = @{}; $script:imported = @(); $script:sumErr = $null
 $script:lastCliCheck = [DateTime]::MinValue; $script:ticking = $false; $script:running = $false
+$script:askedSetup = $false; $script:installing = $false
 
 function Start-Connector {
   $script:cfg = Load-Config; $script:online = $false; $script:lastErr = $null; $script:sumErr = $null
@@ -442,11 +485,7 @@ function Show-Token {
 }
 function Start-Login {
   if (-not $script:claudeExe) { $script:claudeExe = Find-Claude }
-  if (-not $script:claudeExe) {
-    $r = [System.Windows.Forms.MessageBox]::Show("이 PC에서 Claude Code(터미널용 claude 명령)를 찾지 못했어요.`n`n· 설치돼 있으면 '예'를 눌러 claude.exe 위치를 직접 고르세요.`n  (명령 프롬프트에서 where claude 로 위치를 볼 수 있어요)`n· 없으면 PowerShell에서 아래 명령으로 설치한 뒤 '더 보기 > 다시 연결'을 누르세요.`n  irm https://claude.ai/install.ps1 | iex`n`n※ Claude 데스크톱 앱의 Code 탭과 터미널용 Claude Code는 따로예요.", '보드온 연결', 'YesNo')
-    if ($r -eq 'Yes') { Pick-Claude }
-    return
-  }
+  if (-not $script:claudeExe) { Offer-Install; return }
   Start-Process -FilePath $env:ComSpec -ArgumentList ('/k ' + (Quote-Arg $script:claudeExe) + ' auth login')
   $script:lastCliCheck = (Get-Date).AddSeconds(-25)
 }
@@ -474,7 +513,7 @@ function Build-Menu($menu) {
     if ($script:imported -contains 'mcp-atlassian-jira') { $w += ' · Jira' }
     if ($script:imported -contains 'mcp-atlassian-skmns') { $w += ' · 위키' }
     [void](Add-Item $menu $w $null $false)
-    if ($script:cliOk -eq $false) { [void](Add-Item $menu $(if ($script:claudeExe) { 'Claude Code 로그인…' } else { 'Claude Code 설치 안내…' }) { Start-Login }) }
+    if ($script:cliOk -eq $false) { [void](Add-Item $menu $(if ($script:claudeExe) { 'Claude Code 로그인…' } else { 'Claude Code 설치…' }) { Start-Login }) }
   }
   if (CfgStr 'summaryToken') { [void](Add-Item $menu '위클리 AI 요약 처리: 켬' $null $false) }
   [void]$menu.Items.Add((New-Object System.Windows.Forms.ToolStripSeparator))
