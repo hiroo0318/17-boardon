@@ -49,7 +49,10 @@
       tr.appendChild(nm); tr.appendChild(el('td', null, a.login_id)); tr.appendChild(el('td', null, orgLabel(org(a.org_unit_id))));
       var rc = el('td'); rc.appendChild(el('span', a.role === 'member' ? 'chip' : 'chip chip--kpi', ROLE[a.role]));
       tr.appendChild(rc);
-      var ec = el('td'), b = el('button', 'btn btn--sm btn--ghost', '수정'); b.type = 'button'; b.dataset.accEdit = a.id; ec.appendChild(b); tr.appendChild(ec);
+      /* 비활성 계정은 목록 행에서 바로 '다시 활성화'(퍼블 1.2.0과 같음) */
+      var ec = el('td'), b = a.is_active ? el('button', 'btn btn--sm btn--ghost', '수정') : el('button', 'btn btn--sm', '다시 활성화');
+      b.type = 'button'; if (a.is_active) b.dataset.accEdit = a.id; else b.dataset.accRevive = a.id;
+      ec.appendChild(b); tr.appendChild(ec);
       tb.appendChild(tr);
     });
   }
@@ -85,6 +88,19 @@
     off.textContent = a && !a.is_active ? '다시 활성화' : '비활성화';
     $('#accReset').hidden = !a;
     UI.open('accPanel');
+  }
+  async function revive(btn) {
+    var a = S.accs.find(function (x) { return x.id === btn.dataset.accRevive; }); if (!a) return;
+    btn.disabled = true;
+    try {
+      await Boardon.rpc('admin_save_account', { p_id: a.id, p_login_id: a.login_id, p_name: a.name, p_role: a.role,
+        p_org: a.org_unit_id || null, p_active: true, p_replace_lead: false });
+      UI.toast(a.name + ' 계정을 다시 활성화했어요'); await load();
+    } catch (e) {
+      btn.disabled = false;
+      if (e.code === 'LEAD_EXISTS') { UI.toast('그 조직에 이미 직책자가 있어요 — 수정에서 바꿔 주세요'); openPanel(a); }
+      else UI.toast('다시 활성화하지 못했어요');
+    }
   }
   async function save(active, replace) {
     var a = S.editing, name = $('#accName').value.trim(), id = $('#accId').value.trim(), role = $('#accRole').value;
@@ -152,6 +168,7 @@
     document.addEventListener('click', function (e) {
       var n = e.target.closest('[data-org]'); if (n) { S.sel = n.dataset.org; render(); return; }
       var ed = e.target.closest('[data-acc-edit]'); if (ed) { openPanel(S.accs.find(function (a) { return a.id === ed.dataset.accEdit; })); return; }
+      var rv = e.target.closest('[data-acc-revive]'); if (rv) { revive(rv); return; }
       if (e.target.closest('[data-acc-add]')) openPanel(null);
     });
     $('#accRole').addEventListener('change', function () { err('accRole'); fillOrgs(this.value); });
