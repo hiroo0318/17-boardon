@@ -1,0 +1,51 @@
+{
+  "openedAt": "2026-12-10T08:41:27.156Z",
+  "base": "체크포인트 w-6a78a6531a#1",
+  "screens": [
+    "SW-WB-01-00",
+    "SW-WB-02-00"
+  ],
+  "entries": [
+    {
+      "key": "3/front|page|SW-WB-01-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-01-00",
+      "base": "8eced3d10a3deb05d4832f13cd699d7b9870e4ab5dae85fb55fcc4feb9b4699d",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-01-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-01-00",
+      "base": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
+      "isNew": false
+    },
+    {
+      "key": "3/front|page|SW-WB-02-00",
+      "item": "3/front",
+      "component": "page",
+      "screen": "SW-WB-02-00",
+      "base": "6827d1191e6a84442e7662e6289eaafcca6e78c7e2fd1a1b152d224691d24a0d",
+      "isNew": false
+    },
+    {
+      "key": "3/front|map|SW-WB-02-00",
+      "item": "3/front",
+      "component": "map",
+      "screen": "SW-WB-02-00",
+      "base": "c089c6ecad16a0e5f484c64844247b52216e616a3e8dc18ccd903f26e0a0a315",
+      "isNew": false
+    },
+    {
+      "key": "3/front|channel-assets|*",
+      "item": "3/front",
+      "component": "channel-assets",
+      "screen": null,
+      "base": "sha256:6de54b2c16dba7e37246158584ac33c36b283ac227f78459f68b16f8519afab9",
+      "isNew": false
+    }
+  ],
+  "results": []
+}

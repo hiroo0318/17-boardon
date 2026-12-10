@@ -24,7 +24,7 @@ markers:
   22: "#fGroup"
   23: "#fWgFields"
   24: "#fStatus"
-  25: "#planQuick"
+  25: "#quickLog"
   26: "#cardP1Title"
   27: "#carryNotice"
   28: "#carryList"
@@ -38,6 +38,14 @@ markers:
   36: "#viewToggle"
   37: "#listView"
   38: "#rowDone1"
+  39: "#pwChangeOpen"
+  40: "#pwFields"
+  41: "#pwNewErr"
+  42: "#pwActions"
+  43: "#aiToggle"
+  44: "#aiLog"
+  45: "#aiForm"
+  46: "#aiResult"
 overlays:
   SW-WB-02-00--card-edit:
     selector: "#cardPanel"
@@ -51,6 +59,18 @@ overlays:
       - click "#carryOpen"
     close:
       - click "#carryCancel"
+  SW-WB-02-00--password-change:
+    selector: "#pwModal"
+    open:
+      - click "#pwChangeOpen"
+    close:
+      - click "#pwCancel"
+  SW-WB-02-00--ai-panel:
+    selector: "#aiPanel"
+    open:
+      - click "#aiToggle"
+    close:
+      - click "#aiClose"
 states:
   search:
     apply:

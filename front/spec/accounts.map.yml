@@ -10,10 +10,14 @@ markers:
   7: "#accOrgField"
   8: "#accRoleField"
   9: "#accActions"
+  10: "#accReset"
+  11: "#pwNotice"
+  12: "#orgAdd"
+  13: "#orgRename"
 overlays:
   SW-WB-10-00--account-edit:
     selector: "#accPanel"
     open:
-      - click "#addAccount"
+      - click "#accEditFirst"
     close:
       - click "#accCancel"

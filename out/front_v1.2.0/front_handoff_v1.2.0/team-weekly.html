@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>팀 위클리 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.2.0">
+<link rel="stylesheet" href="resources/css/weekly.css?v=1.2.0">
+<script src="resources/js/common.js?v=1.2.0" defer></script>
+<script src="resources/js/weekly.js?v=1.2.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="work">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
+  <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
+  <div class="gnb__body" id="gnbBody">
+  <div class="gnb__areas" role="tablist" aria-label="영역">
+    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="true">업무</button>
+    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="false">업무 구조</button>
+    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="false">관리</button>
+  </div>
+  <button type="button" class="gnb__back" hidden>지금 화면: 업무 › 팀 위클리 — 돌아가기</button>
+  <div class="gnb__menu" data-area="work">
+    <a class="gnb__link" href="board.html">내 업무</a>
+    <a class="gnb__link" href="my-weekly.html">내 위클리</a>
+    <a class="gnb__link" href="team-weekly.html" aria-current="page">팀 위클리</a>
+    <a class="gnb__link" href="division-weekly.html">본부 위클리</a>
+    <a class="gnb__link" href="company.html">전사 정리</a>
+  </div>
+  <div class="gnb__menu" data-area="struct" hidden>
+    <a class="gnb__link" href="kpi-team.html">KPI · 과제</a>
+    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
+  </div>
+  <div class="gnb__menu" data-area="admin" hidden>
+    <a class="gnb__link" href="accounts.html">계정 · 조직</a>
+    <a class="gnb__link" href="ai-connect.html">AI 연동</a>
+  </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">박</span>
+    <span class="gnb__who"><b>박도윤</b><span>서비스기획팀장</span></span>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
+  </div>
+  </div>
+</nav>
+<main class="page wk" id="wk" data-wk="default">
+  <header class="page-head">
+    <h1 class="page-title">팀 위클리</h1>
+    <div class="pick" id="teamPick">
+      <select class="select pick__sel" aria-label="팀"><option>서비스기획팀</option></select>
+      <div class="week"><button type="button" class="btn btn--icon" aria-label="이전 주">‹</button><span class="week__label">11월 4주차 (11/23~11/29)</span><button type="button" class="btn btn--icon" aria-label="다음 주">›</button></div>
+    </div>
+    <div class="page-head__end view-only">
+      <button type="button" class="btn btn--primary" id="confirmBtn">팀 위클리 확정</button>
+      <span class="confirmed" id="confirmInfo" hidden><span class="chip chip--ok">확정</span> 11/27 17:20 박도윤 · 본부 위클리 반영 <button type="button" class="btn btn--sm" id="unconfirmBtn">확정 취소</button></span>
+    </div>
+  </header>
+
+  <div class="notice notice--info edit-only" hidden>팀장 수정 중 — 고친 내용은 이 팀 위클리와 위(본부 위클리)로만 반영됩니다. 팀원 카드·내 위클리는 바뀌지 않습니다.</div>
+
+  <div class="view-only">
+  <section class="box sum" id="aiSummary" aria-labelledby="sumT">
+    <div class="box__head"><h2 class="box__title" id="sumT">AI 요약 <span class="box__sub">팀 과제별</span></h2>
+      <span class="box__sub" id="sumMeta">정리 11/27 17:00 · <span class="chip chip--warn">정리 후 변경 1건</span></span>
+      <span class="box__actions">
+        <button type="button" class="btn btn--sm before-confirm" id="regenBtn">다시 만들기</button>
+        <button type="button" class="btn btn--sm before-confirm" id="editBtn">위클리 수정</button>
+      </span></div>
+    <div class="sum__body" id="sumBody">
+      <p class="sum__p" data-sum="se1"><span class="chip chip--kpi">과제 2</span><b>구독 상품 기획 완료</b> <span class="sum__txt">구독 상품 B 경쟁사 요금 비교와 요금제 화면 검토를 마쳤고(정유진), 구독 상품 B 개선 요건을 협력사에 회신했다(김하늘). 다음 주 요금제 정책 초안 작성과 내부 검토 예정.</span></p>
+      <p class="sum__p" data-sum="se2"><span class="chip chip--kpi">과제 3</span><b>업무관리 PoC 12월 시연</b> <span class="sum__txt">PoC 기획서 초안을 공유했고(김하늘), 다음 주 리뷰 의견을 반영할 예정.</span></p>
+      <p class="sum__p" data-sum="se3"><span class="chip chip--empty">기타·일상 업무</span> <span class="sum__txt">정기 회의·협력사 미팅 2건.</span></p>
+    </div>
+  </section>
+
+  <section class="members" id="memberStat" aria-label="팀원별 기록 현황">
+    <span class="member"><span class="gnb__avatar" aria-hidden="true">김</span><b>김하늘</b><span class="muted">한 일 3 · 계획 2</span></span>
+    <span class="member"><span class="gnb__avatar" aria-hidden="true">정</span><b>정유진</b><span class="muted">한 일 3 · 계획 1</span></span>
+    <span class="member"><span class="gnb__avatar" aria-hidden="true">한</span><b>한지호</b><span class="muted">기록 없음</span></span>
+  </section>
+
+  <div class="toolbar wk__tools">
+    <div class="seg seg--white xbar" id="expandAll" role="group" aria-label="펼치기"><button type="button" data-expand-all="open" data-expand-scope="#viewArea">전체 펼치기</button><button type="button" data-expand-all="close" data-expand-scope="#viewArea">전체 닫기</button></div>
+    <div class="mf" id="memberFilter">
+      <button type="button" class="mf__btn" id="mfBtn" aria-haspopup="true" aria-expanded="false" aria-controls="mfPop"><span class="mf__label">팀원</span><b id="mfVal">전체</b><span class="mf__caret" aria-hidden="true">▾</span></button>
+      <div class="mf__pop" id="mfPop" role="group" aria-label="팀원 고르기" hidden>
+        <input class="input mf__search" id="mfSearch" placeholder="이름 찾기" aria-label="팀원 이름 찾기">
+        <label class="mf__opt mf__all"><input type="checkbox" id="mfAll" checked><span>팀원 전체</span></label>
+        <div class="mf__list" id="mfList"><label class="mf__opt"><input type="checkbox" value="김하늘"><span>김하늘</span><span class="muted">한 일 3 · 계획 2</span></label><label class="mf__opt"><input type="checkbox" value="정유진"><span>정유진</span><span class="muted">한 일 3 · 계획 1</span></label><label class="mf__opt"><input type="checkbox" value="한지호"><span>한지호</span><span class="muted">기록 없음</span></label></div>
+        <div class="mf__foot"><button type="button" class="btn btn--sm btn--ghost" id="mfClear">선택 해제</button><button type="button" class="btn btn--sm btn--primary" id="mfDone">닫기</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="viewArea" class="wk-grid">
+    <section class="box" id="doneAll" aria-labelledby="doneAllT">
+      <div class="box__head"><h2 class="box__title" id="doneAllT">이번 주 한 일 <span class="box__sub">과제별</span></h2></div>
+<div class="grp "><h3 class="grp__t"><span class="chip chip--kpi">과제 2</span>구독 상품 기획 완료</h3><ul class="xlist">
+<li class="xi" data-who="정유진" data-key="a1">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a1" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-a1" aria-expanded="false">구독 상품 B 경쟁사 요금 비교</button><span class="xi__who">정유진</span></div>
+<div class="expander__body" id="tv-a1" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">경쟁사 3곳의 월 요금·할인 조건 비교표 작성.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/25 · 완료 11/25</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">계획에서 이동</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">위키 · 요금 비교표</a></span></div>
+</div></div>
+</li>
+<li class="xi" data-who="정유진" data-key="a2">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a2" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-a2" aria-expanded="false">구독 상품 B 요금제 화면 검토</button><span class="xi__who">정유진</span></div>
+<div class="expander__body" id="tv-a2" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/26</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">빠른 추가</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+<li class="xi" data-who="김하늘" data-key="a3">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a3" aria-expanded="true" aria-label="상세 펼치기">▾</button><button type="button" class="xi__t" data-expand="tv-a3" aria-expanded="true">구독 상품 B 개선 요건 협력사 회신</button><span class="xi__who">김하늘</span><span class="edited" id="editedMark"><span class="chip chip--source">직책자 수정 · 박도윤 11/27 17:10</span></span></div>
+<div class="expander__body" id="tv-a3">
+<div class="xd" id="itemDetail">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">개선 요건 3건 회신. 결제 화면 문구 수정은 다음 주 협력사와 일정 협의.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/24 · 완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+<div class="expander__row"><span class="expander__key">직책자 수정</span><span class="expander__val">박도윤 11/27 17:10 · <button type="button" class="link-btn orig-btn" aria-expanded="false">원래 내용</button><span class="orig" hidden>개선 요건 메일 회신</span></span></div>
+</div>
+<div class="xd xd--trail" id="itemTrail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">AI에서 올림 · 출처 메일</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">SWB-21</a></span></div>
+</div></div>
+</li>
+</ul></div>
+<div class="grp "><h3 class="grp__t"><span class="chip chip--kpi">과제 3</span>업무관리 PoC 12월 시연</h3><ul class="xlist">
+<li class="xi" data-who="김하늘" data-key="a4">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a4" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-a4" aria-expanded="false">PoC 기획서 초안 작성·공유</button><span class="xi__who">김하늘</span></div>
+<div class="expander__body" id="tv-a4" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">초안 v0.3 공유, 리뷰 요청.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/24 · 완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">위키 · PoC 기획서</a></span></div>
+</div></div>
+</li>
+</ul></div>
+<div class="grp grp--etc"><h3 class="grp__t"><span class="chip chip--empty">기타·일상 업무</span></h3><ul class="xlist">
+<li class="xi" data-who="김하늘" data-key="a5">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a5" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-a5" aria-expanded="false">주간 회의(화 16시) 참석</button><span class="xi__who">김하늘</span></div>
+<div class="expander__body" id="tv-a5" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+<li class="xi" data-who="정유진" data-key="a6">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-a6" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-a6" aria-expanded="false">협력사 정기 미팅</button><span class="xi__who">정유진</span><span class="chip chip--warn">정리 후 변경</span></div>
+<div class="expander__body" id="tv-a6" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">정산 일정 공유.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 A</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/27</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">업무 가져오기 · 출처 메일</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+</ul></div>
+    </section>
+    <section class="box" id="planAll" aria-labelledby="planAllT">
+      <div class="box__head"><h2 class="box__title" id="planAllT">다음 주 계획 <span class="box__sub">과제별</span></h2></div>
+<div class="grp "><h3 class="grp__t"><span class="chip chip--kpi">과제 2</span>구독 상품 기획 완료</h3><ul class="xlist">
+<li class="xi" data-who="김하늘" data-key="b1">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-b1" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-b1" aria-expanded="false">요금제 정책 초안 작성</button><span class="xi__who">김하늘</span><span class="xi__d">목표 11/25</span></div>
+<div class="expander__body" id="tv-b1" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">요금 구간 3안 정리.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/25</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">진행중</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">SWB-24</a></span></div>
+</div></div>
+</li>
+<li class="xi" data-who="정유진" data-key="b2">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-b2" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-b2" aria-expanded="false">요금제 정책 내부 검토</button><span class="xi__who">정유진</span><span class="xi__d">목표 12/2</span></div>
+<div class="expander__body" id="tv-b2" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 12/2</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">예정</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">빠른 추가</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+</ul></div>
+<div class="grp "><h3 class="grp__t"><span class="chip chip--kpi">과제 3</span>업무관리 PoC 12월 시연</h3><ul class="xlist">
+<li class="xi" data-who="김하늘" data-key="b3">
+<div class="xi__row"><button type="button" class="expander__toggle" data-expand="tv-b3" aria-expanded="false" aria-label="상세 펼치기">▸</button><button type="button" class="xi__t" data-expand="tv-b3" aria-expanded="false">PoC 기획서 리뷰 반영</button><span class="xi__who">김하늘</span><span class="xi__d">목표 11/26</span></div>
+<div class="expander__body" id="tv-b3" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">리뷰 의견 반영 후 v0.4 공유.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/26</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">예정</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+</ul></div>
+    </section>
+  </div>
+  </div>
+
+  <div class="edit-only" hidden>
+    <section class="box" id="sumEdit" aria-labelledby="sumEditT">
+      <div class="box__head"><h2 class="box__title" id="sumEditT">AI 요약 편집 <span class="box__sub">팀 과제별</span></h2></div>
+      <div class="field"><label class="field__label" for="se1">과제 2 구독 상품 기획 완료</label><textarea class="textarea" id="se1" rows="2">구독 상품 B 경쟁사 요금 비교와 요금제 화면 검토를 마쳤고(정유진), 구독 상품 B 개선 요건을 협력사에 회신했다(김하늘). 다음 주 요금제 정책 초안 작성과 내부 검토 예정.</textarea></div>
+      <div class="field"><label class="field__label" for="se2">과제 3 업무관리 PoC 12월 시연</label><textarea class="textarea" id="se2" rows="2">PoC 기획서 초안을 공유했고(김하늘), 다음 주 리뷰 의견을 반영할 예정.</textarea></div>
+      <div class="field"><label class="field__label" for="se3">기타·일상 업무</label><textarea class="textarea" id="se3" rows="1">정기 회의·협력사 미팅 2건.</textarea></div>
+    </section>
+    <section class="box" id="recEdit" aria-labelledby="recEditT">
+      <div class="box__head"><h2 class="box__title" id="recEditT">기록 편집</h2><span class="box__sub">내용 고치기 · 빼기 · 다른 과제로 옮기기</span>
+        <span class="box__actions"><div class="seg seg--white xbar" role="group" aria-label="펼치기"><button type="button" data-expand-all="open" data-expand-scope="#recEdit">전체 펼치기</button><button type="button" data-expand-all="close" data-expand-scope="#recEdit">전체 닫기</button></div></span></div>
+      <ul class="elist" id="editList">
+<li class="er" data-key="a1" data-task="과제 2 구독 상품 기획 완료">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a1" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="구독 상품 B 경쟁사 요금 비교" aria-label="내용"><span class="xi__who">정유진</span><select class="select er__task" aria-label="과제"><option selected>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-a1" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">경쟁사 3곳의 월 요금·할인 조건 비교표 작성.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/25 · 완료 11/25</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">계획에서 이동</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">위키 · 요금 비교표</a></span></div>
+</div></div>
+</li>
+<li class="er" data-key="a2" data-task="과제 2 구독 상품 기획 완료">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a2" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="구독 상품 B 요금제 화면 검토" aria-label="내용"><span class="xi__who">정유진</span><select class="select er__task" aria-label="과제"><option selected>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-a2" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/26</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">빠른 추가</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+<li class="er" data-key="a3" data-task="과제 2 구독 상품 기획 완료">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a3" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="구독 상품 B 개선 요건 협력사 회신" aria-label="내용"><span class="xi__who">김하늘</span><select class="select er__task" aria-label="과제"><option selected>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-a3" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">개선 요건 3건 회신. 결제 화면 문구 수정은 다음 주 협력사와 일정 협의.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/24 · 완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+<div class="expander__row"><span class="expander__key">직책자 수정</span><span class="expander__val">박도윤 11/27 17:10 · <button type="button" class="link-btn orig-btn" aria-expanded="false">원래 내용</button><span class="orig" hidden>개선 요건 메일 회신</span></span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">AI에서 올림 · 출처 메일</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">SWB-21</a></span></div>
+</div></div>
+</li>
+<li class="er" data-key="a4" data-task="과제 3 업무관리 PoC 12월 시연">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a4" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="PoC 기획서 초안 작성·공유" aria-label="내용"><span class="xi__who">김하늘</span><select class="select er__task" aria-label="과제"><option>과제 2 구독 상품 기획 완료</option><option selected>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-a4" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">초안 v0.3 공유, 리뷰 요청.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/24 · 완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">위키 · PoC 기획서</a></span></div>
+</div></div>
+</li>
+<li class="er" data-key="a5" data-task="기타·일상 업무">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a5" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="주간 회의(화 16시) 참석" aria-label="내용"><span class="xi__who">김하늘</span><select class="select er__task" aria-label="과제"><option>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option selected>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-a5" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/24</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+<li class="er" data-key="b1" data-task="과제 2 구독 상품 기획 완료">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-b1" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="요금제 정책 초안 작성" aria-label="내용"><span class="xi__who">김하늘</span><select class="select er__task" aria-label="과제"><option selected>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-b1" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">요금 구간 3안 정리.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/25</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">진행중</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val"><a class="chip chip--link" href="#" target="_blank" rel="noopener">SWB-24</a></span></div>
+</div></div>
+</li>
+<li class="er" data-key="b2" data-task="과제 2 구독 상품 기획 완료">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-b2" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="요금제 정책 내부 검토" aria-label="내용"><span class="xi__who">정유진</span><select class="select er__task" aria-label="과제"><option selected>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-b2" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val"><span class="muted">적은 내용 없음</span></span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 B</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 12/2</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">예정</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">빠른 추가</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+<li class="er" data-key="b3" data-task="과제 3 업무관리 PoC 12월 시연">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-b3" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="PoC 기획서 리뷰 반영" aria-label="내용"><span class="xi__who">김하늘</span><select class="select er__task" aria-label="과제"><option>과제 2 구독 상품 기획 완료</option><option selected>과제 3 업무관리 PoC 12월 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div>
+<div class="expander__body" id="te-b3" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">리뷰 의견 반영 후 v0.4 공유.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">업무관리 PoC</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">목표 11/26</span></div>
+<div class="expander__row"><span class="expander__key">상태</span><span class="expander__val">예정</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">직접 작성</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+      </ul>
+    </section>
+    <section class="box" id="removedBox" aria-labelledby="removedT">
+      <div class="box__head"><h2 class="box__title" id="removedT">뺀 항목 <span class="box__sub" id="removedN">1건</span></h2></div>
+      <ul class="elist is-removed" id="removedList">
+<li class="er" data-key="a6" data-task="기타·일상 업무">
+<div class="er__row"><button type="button" class="expander__toggle" data-expand="te-a6" aria-expanded="false" aria-label="상세 펼치기">▸</button><input class="input er__in" value="협력사 정기 미팅" aria-label="내용"><span class="xi__who">정유진</span><select class="select er__task" aria-label="과제"><option>과제 2 구독 상품 기획 완료</option><option>과제 3 업무관리 PoC 12월 시연</option><option selected>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm" hidden>빼기</button><button type="button" class="btn btn--sm er__back">되돌리기</button></div>
+<div class="expander__body" id="te-a6" hidden>
+<div class="xd">
+<div class="expander__row"><span class="expander__key">업무 내역</span><span class="expander__val">정산 일정 공유.</span></div>
+<div class="expander__row"><span class="expander__key">프로젝트·대상</span><span class="expander__val">구독 상품 A</span></div>
+<div class="expander__row"><span class="expander__key">날짜</span><span class="expander__val">완료 11/27</span></div>
+<div class="expander__row"><span class="expander__key">이월 이력</span><span class="expander__val">없음</span></div>
+</div>
+<div class="xd xd--trail">
+<div class="expander__row"><span class="expander__key">기록 경위</span><span class="expander__val">업무 가져오기 · 출처 메일</span></div>
+<div class="expander__row"><span class="expander__key">관련 링크</span><span class="expander__val">없음</span></div>
+</div></div>
+</li>
+      </ul>
+    </section>
+    <div class="edit-foot" id="editActions">
+      <button type="button" class="btn" id="editCancel">취소</button>
+      <button type="button" class="btn btn--primary" id="editSave">저장</button>
+    </div>
+  </div>
+</main>
+</div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <div class="aip__setup" id="aiSetup" hidden><p>내 PC의 연결 프로그램에 닿지 않아요. AI 창을 쓰려면 준비가 필요해요.</p><ol><li>내 PC의 CLI에 본인 계정으로 로그인</li><li>CLI에 보드온 MCP 등록</li><li>연결 프로그램 실행</li><li>메일·Jira를 불러오려면 CLI에 메일·Jira 로컬 MCP 연결</li></ol><a class="btn btn--sm" href="ai-connect.html">AI 연동에서 준비하기</a></div>
+  <div class="aip__log" id="aiLog" aria-live="polite">
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>한 일 1건으로 정리했어요 — 제목 '구독 상품 B 요금안 정리(협력사 회의)', 과제 2 구독 상품 기획 완료, 완료 오늘.</p></div>
+    <div class="aip__done" id="aiResult"><span class="chip chip--ok">올림 · 한 일 1건</span><a href="board.html">보드에서 보기</a></div>
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>이번 주 내 Jira 완료 건도 불러와 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>Jira 완료 2건을 찾았어요. 한 일로 올릴까요?</p></div>
+  </div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
+</body>
+</html>

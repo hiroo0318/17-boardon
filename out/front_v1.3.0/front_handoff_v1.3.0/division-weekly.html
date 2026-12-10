@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>본부 위클리 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/weekly.css?v=1.3.0">
+<script src="resources/js/common.js?v=1.3.0" defer></script>
+<script src="resources/js/weekly.js?v=1.3.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="work">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
+  <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
+  <div class="gnb__body" id="gnbBody">
+  <!-- CHG v1.3.0: 영역 탭을 없애고 역할별 한 줄 메뉴로 — 본부장 기준. 위클리는 메뉴 하나에 범위 탭(내·팀·본부·전사) -->
+  <div data-area="work" class="gnb__menu">
+    <a class="gnb__link" href="board.html">내 업무</a>
+    <a class="gnb__link" href="division-weekly.html" aria-current="page">위클리</a>
+    <a class="gnb__link" href="kpi-division.html">KPI · 과제</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
+  </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">이</span>
+    <span class="gnb__who"><b>이서준</b><span>플랫폼사업본부장</span></span>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
+  </div>
+  </div>
+</nav>
+<main class="page wk" id="wk" data-wk="default">
+  <header class="page-head">
+    <h1 class="page-title">본부 위클리</h1>
+    <div class="pick" id="divPick">
+      <select class="select pick__sel" aria-label="본부"><option>플랫폼사업본부</option></select>
+      <!-- CHG v1.3.0: 위클리 주 이동을 내 업무와 같게 — ‹ ›는 한 주씩, « »는 4주씩, 이번 주가 아니면 이번 주로 버튼(다음 주로는 이번 주까지) --><div class="week"><button type="button" class="btn btn--icon" data-wk="-4" aria-label="한 달 전" title="한 달 전(4주)">«</button><button type="button" class="btn btn--icon" data-wk="-1" aria-label="이전 주">‹</button><span class="week__label">11월 4주차 (11/23~11/29)</span><button type="button" class="btn btn--icon" data-wk="1" aria-label="다음 주">›</button><button type="button" class="btn btn--icon" data-wk="4" aria-label="한 달 뒤" title="한 달 뒤(4주)">»</button><button type="button" class="btn btn--sm" data-wk="0" hidden>이번 주로</button></div>
+    </div>
+    <div class="page-head__end view-only">
+      <!-- CHG v1.1.0: 확정된 본부 위클리에 본부장의 확정 취소 버튼 추가(취소하면 전사 정리에서 바로 빠짐) -->
+      <span class="confirmed" id="confirmInfo" hidden><span class="chip chip--ok">확정</span> 11/27 18:30 이서준 · 전사 정리 반영 <button type="button" class="btn btn--sm" id="unconfirmBtn" data-toast="본부 확정을 취소했어요 — 전사 정리에서 빠졌어요">확정 취소</button></span>
+      <button type="button" class="btn before-confirm" id="editBtn">위클리 수정</button>
+      <button type="button" class="btn btn--primary" id="confirmBtn">본부 위클리 확정</button>
+    </div>
+  </header>
+  <nav class="tabs wk-tabs" id="wkTabs" aria-label="위클리 범위"><a href="my-weekly.html">개인</a><a href="team-weekly.html">팀</a><a href="division-weekly.html" aria-current="page">본부</a><a href="company.html">전사</a></nav>
+
+  <div class="notice notice--info edit-only" hidden>본부장 수정 중 — 고친 내용은 이 본부 위클리와 위(전사 정리)로만 반영됩니다. 팀 위클리·팀원 카드는 바뀌지 않습니다.</div>
+  <div class="notice" id="notReady" hidden>미확정 1팀: <b>개발팀</b> — 모든 팀이 확정하면 본부 위클리를 확정할 수 있어요. 요약과 근거는 확정된 팀 내용만으로 만들었어요.</div>
+
+  <div class="view-only">
+  <section class="members" id="teamStat" aria-label="팀별 확정 현황">
+    <span class="member"><b>서비스기획팀</b><span class="chip chip--ok">확정</span><span class="muted">11/27 17:20</span></span>
+    <span class="member" id="devTeamStat"><b>개발팀</b><span class="chip chip--ok">확정</span><span class="muted">11/27 16:45</span></span>
+    <!-- CHG v1.1.0: 팀별 확정 현황에서 본부 직속 줄 삭제(본부장 기록은 본부 과제에 바로 집계) -->
+    <span class="members__go team-go" id="teamGo">
+      <select class="select select--sm" id="teamGoSel" aria-label="팀 고르기"><option value="team-weekly.html">서비스기획팀</option><option value="team-weekly.html">개발팀</option></select>
+      <a class="btn btn--sm" href="team-weekly.html" id="teamGoBtn">팀 위클리 보기</a>
+    </span>
+  </section>
+
+  <div class="notice" id="noSummary" hidden>AI 요약 없음 — 요약을 만들지 못했거나 아직 요청 전입니다. 과제별 기록으로 확인하고 확정할 수 있습니다.
+    <span class="notice__actions"><button type="button" class="btn btn--sm" id="retrySum">요약 다시 시도</button></span></div>
+
+  <section class="box sum" id="aiSummary" aria-labelledby="sumT">
+    <div class="box__head"><h2 class="box__title" id="sumT">AI 요약 <span class="box__sub">본부 과제별</span></h2></div>
+    <div class="sum__body">
+      <p class="sum__p" data-sum="se1"><span class="chip chip--kpi">과제 2</span><b>신규 구독 상품 2건 출시</b> <span class="sum__txt">구독 상품 B 요금제 경쟁사 비교와 화면 검토를 마쳤고, 다음 주 요금제 정책 초안·내부 검토 예정(서비스기획팀).<span class="dev-part"> 결제 모듈 개선 개발 진행 중(개발팀).</span></span></p>
+      <p class="sum__p" data-sum="se2"><span class="chip chip--kpi">과제 3</span><b>AX 과제 시연</b> <span class="sum__txt">업무관리 PoC 기획서 초안 공유·리뷰 반영 예정(서비스기획팀)<span class="dev-part">, 개발 환경 구성 완료(개발팀)</span>.</span>
+        <span class="edited" id="editedMark"><span class="chip chip--source">직책자 수정 · 이서준 11/27 18:00</span> <button type="button" class="link-btn orig-btn" aria-expanded="false">원래 내용</button><span class="orig" hidden>업무관리 PoC 기획서 초안 공유(서비스기획팀), 개발 서버 구성(개발팀).</span></span></p>
+      <!-- CHG v1.1.0: '본부 직속' 표기를 '본부장'으로 변경(본부 직속 인원 없음, 본부장 본인 기록) -->
+      <p class="sum__p" data-sum="se3"><span class="chip chip--empty">기타·일상 업무</span> <span class="sum__txt">협력사 재계약 조건 검토(본부장).</span></p>
+    </div>
+    <div class="basis" id="basis">
+      <div class="basis__head">
+        <button type="button" class="btn btn--sm" id="basisToggle" aria-expanded="true" aria-controls="basisList">요약 근거 보기 (팀 확정본 <span data-n-default="7" data-n-notready="5">7</span>건 · 본부장 1건)</button>
+        <span class="muted basis__note">작성자·업무 내역은 팀 위클리에서 봅니다</span>
+      </div>
+      <ul class="xlist" id="basisList">
+<li class="xi xi--flat" data-key="c1"><div class="xi__row"><span class="xi__t">구독 상품 B 경쟁사 요금 비교</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat" data-key="c2"><div class="xi__row"><span class="xi__t">요금제 화면 검토</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat dev-part" data-key="c3"><div class="xi__row"><span class="xi__t">결제 모듈 개선 개발</span><span class="xi__who">개발팀</span></div></li>
+<li class="xi xi--flat" data-key="c4"><div class="xi__row"><span class="xi__t">요금제 정책 초안(다음 주 계획)</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat" data-key="c5"><div class="xi__row"><span class="xi__t">업무관리 PoC 기획서 초안 v0.3 공유</span><span class="xi__who">서비스기획팀</span><span class="edited"><span class="chip chip--source">직책자 수정 · 이서준 11/27 18:00</span> <button type="button" class="link-btn orig-btn" aria-expanded="false">원래 내용</button><span class="orig" hidden>PoC 기획서 초안 작성·공유</span></span></div></li>
+<li class="xi xi--flat dev-part" data-key="c6"><div class="xi__row"><span class="xi__t">개발 환경 구성</span><span class="xi__who">개발팀</span></div></li>
+<li class="xi xi--flat" data-key="c7"><div class="xi__row"><span class="xi__t">기획서 리뷰 반영(다음 주 계획)</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat" data-key="c8"><div class="xi__row"><span class="xi__t">협력사 재계약 조건 검토</span><span class="xi__who">본부장</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="box" id="byTask" aria-labelledby="byTaskT" hidden>
+    <div class="box__head"><h2 class="box__title" id="byTaskT">과제별 기록 <span class="box__sub">본부 과제별 집계 · 팀 확정 내용 그대로</span></h2></div>
+<div class="grp"><h3 class="grp__t"><span class="chip chip--kpi">과제 2</span>신규 구독 상품 2건 출시 · <span data-n-default="4" data-n-notready="3">4</span>건</h3><ul class="xlist">
+<li class="xi xi--flat" data-key="c1"><div class="xi__row"><span class="xi__t">구독 상품 B 경쟁사 요금 비교</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat" data-key="c2"><div class="xi__row"><span class="xi__t">요금제 화면 검토</span><span class="xi__who">서비스기획팀</span></div></li>
+<li class="xi xi--flat dev-part" data-key="c3"><div class="xi__row"><span class="xi__t">결제 모듈 개선 개발</span><span class="xi__who">개발팀</span></div></li>
+<li class="xi xi--flat" data-key="c4"><div class="xi__row"><span class="xi__t">요금제 정책 초안(다음 주 계획)</span><span class="xi__who">서비스기획팀</span></div></li>
+</ul></div>
+<div class="grp"><h3 class="grp__t"><span class="chip chip--kpi">과제 3</span>AX 과제 시연 · <span data-n-default="3" data-n-notready="2">3</span>건</h3><ul class="xlist">
+<li class="xi xi--flat" data-key="c5"><div class="xi__row"><span class="xi__t">업무관리 PoC 기획서 초안 v0.3 공유</span><span class="xi__who">서비스기획팀</span><span class="edited"><span class="chip chip--source">직책자 수정 · 이서준 11/27 18:00</span> <button type="button" class="link-btn orig-btn" aria-expanded="false">원래 내용</button><span class="orig" hidden>PoC 기획서 초안 작성·공유</span></span></div></li>
+<li class="xi xi--flat dev-part" data-key="c6"><div class="xi__row"><span class="xi__t">개발 환경 구성</span><span class="xi__who">개발팀</span></div></li>
+<li class="xi xi--flat" data-key="c7"><div class="xi__row"><span class="xi__t">기획서 리뷰 반영(다음 주 계획)</span><span class="xi__who">서비스기획팀</span></div></li>
+</ul></div>
+<div class="grp grp--etc"><h3 class="grp__t"><span class="chip chip--empty">기타·일상 업무</span> · <span data-n-default="1" data-n-notready="1">1</span>건</h3><ul class="xlist">
+<li class="xi xi--flat" data-key="c8"><div class="xi__row"><span class="xi__t">협력사 재계약 조건 검토</span><span class="xi__who">본부장</span></div></li>
+</ul></div>
+  </section>
+  </div>
+
+  <div class="edit-only" hidden>
+    <section class="box" id="sumEdit" aria-labelledby="sumEditT">
+      <div class="box__head"><h2 class="box__title" id="sumEditT">AI 요약 편집 <span class="box__sub">본부 과제별 · 요약이 없으면 직접 씁니다</span></h2></div>
+      <div class="field"><label class="field__label" for="se1">과제 2 신규 구독 상품 2건 출시</label><textarea class="textarea" id="se1" rows="2">구독 상품 B 요금제 경쟁사 비교와 화면 검토를 마쳤고, 다음 주 요금제 정책 초안·내부 검토 예정(서비스기획팀). 결제 모듈 개선 개발 진행 중(개발팀).</textarea></div>
+      <div class="field"><label class="field__label" for="se2">과제 3 AX 과제 시연</label><textarea class="textarea" id="se2" rows="2">업무관리 PoC 기획서 초안 공유·리뷰 반영 예정(서비스기획팀), 개발 환경 구성 완료(개발팀).</textarea></div>
+      <div class="field"><label class="field__label" for="se3">기타·일상 업무</label><textarea class="textarea" id="se3" rows="2">협력사 재계약 조건 검토(본부장).</textarea></div>
+    </section>
+    <section class="box" id="recEdit" aria-labelledby="recEditT">
+      <div class="box__head"><h2 class="box__title" id="recEditT">기록 편집</h2><span class="box__sub">내용 고치기 · 빼기 · 다른 과제로 옮기기 — 상세는 팀 위클리에서 봅니다</span></div>
+      <ul class="elist" id="editList">
+<li class="er" data-key="c1"><div class="er__row"><input class="input er__in" value="구독 상품 B 경쟁사 요금 비교" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er" data-key="c2"><div class="er__row"><input class="input er__in" value="요금제 화면 검토" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er dev-part" data-key="c3"><div class="er__row"><input class="input er__in" value="결제 모듈 개선 개발" aria-label="내용"><span class="xi__who">개발팀</span><select class="select er__task" aria-label="과제"><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er" data-key="c4"><div class="er__row"><input class="input er__in" value="요금제 정책 초안(다음 주 계획)" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option selected>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er" data-key="c5"><div class="er__row"><input class="input er__in" value="업무관리 PoC 기획서 초안 v0.3 공유" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option>과제 2 신규 구독 상품 2건 출시</option><option selected>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er dev-part" data-key="c6"><div class="er__row"><input class="input er__in" value="개발 환경 구성" aria-label="내용"><span class="xi__who">개발팀</span><select class="select er__task" aria-label="과제"><option>과제 2 신규 구독 상품 2건 출시</option><option selected>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er" data-key="c7"><div class="er__row"><input class="input er__in" value="기획서 리뷰 반영(다음 주 계획)" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option>과제 2 신규 구독 상품 2건 출시</option><option selected>과제 3 AX 과제 시연</option><option>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+<li class="er" data-key="c8"><div class="er__row"><input class="input er__in" value="협력사 재계약 조건 검토" aria-label="내용"><span class="xi__who">본부장</span><select class="select er__task" aria-label="과제"><option>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option selected>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm">빼기</button><button type="button" class="btn btn--sm er__back" hidden>되돌리기</button></div></li>
+      </ul>
+    </section>
+    <section class="box" id="removedBox" aria-labelledby="removedT">
+      <div class="box__head"><h2 class="box__title" id="removedT">뺀 항목 <span class="box__sub" id="removedN">1건</span></h2></div>
+      <ul class="elist is-removed" id="removedList">
+<li class="er" data-key="c9"><div class="er__row"><input class="input er__in" value="주간 회의 참석" aria-label="내용"><span class="xi__who">서비스기획팀</span><select class="select er__task" aria-label="과제"><option>과제 2 신규 구독 상품 2건 출시</option><option>과제 3 AX 과제 시연</option><option selected>기타·일상 업무</option></select><button type="button" class="btn btn--sm er__rm" hidden>빼기</button><button type="button" class="btn btn--sm er__back">되돌리기</button></div></li>
+      </ul>
+    </section>
+    <div class="edit-foot" id="editActions">
+      <button type="button" class="btn" id="editCancel">취소</button>
+      <button type="button" class="btn btn--primary" id="editSave">저장</button>
+    </div>
+  </div>
+</main>
+</div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <!-- CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 -->
+  <div class="aip__setup ai-conn" id="aiSetup" hidden>
+    <p>연결 프로그램이 꺼져 있어 AI 창이 답할 수 없어요. 연결 프로그램을 켜 주세요.</p>
+    <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
+    <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <div class="aip__log" id="aiLog" aria-live="polite">
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>한 일 1건으로 정리했어요 — 제목 '구독 상품 B 요금안 정리(협력사 회의)', 과제 2 구독 상품 기획 완료, 완료 오늘.</p></div>
+    <div class="aip__done" id="aiResult"><span class="chip chip--ok">올림 · 한 일 1건</span><a href="board.html">보드에서 보기</a></div>
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>이번 주 내 Jira 완료 건도 불러와 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>Jira 완료 2건을 찾았어요. 한 일로 올릴까요?</p></div>
+  </div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
+</body>
+</html>

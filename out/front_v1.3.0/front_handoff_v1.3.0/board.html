@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 업무 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/board.css?v=1.3.0">
+<script src="resources/js/common.js?v=1.3.0" defer></script>
+<script src="resources/js/board.js?v=1.3.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="work">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
+  <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
+  <div class="gnb__body" id="gnbBody">
+  <!-- CHG v1.3.0: 영역 탭을 없애고 역할별 한 줄 메뉴로 — 담당자 기준. 위클리는 메뉴 하나에 범위 탭(내·팀·본부·전사) -->
+  <div data-area="work" class="gnb__menu">
+    <a class="gnb__link" href="board.html" aria-current="page">내 업무</a>
+    <a class="gnb__link" href="my-weekly.html">위클리</a>
+    <a class="gnb__link" href="kpi-personal.html">KPI · 과제</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
+  </div>
+  <!-- CHG v1.3.0: 담당자·팀장 메뉴에도 아래쪽 설정 묶음에 업무 구조 설정을 넣음 -->
+  <div data-area="admin" class="gnb__menu gnb__menu--set">
+    <span class="gnb__group">설정</span>
+    <a class="gnb__link" href="structure.html">업무 구조 설정</a>
+  </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">김</span>
+    <span class="gnb__who"><b>김하늘</b><span>서비스기획팀</span></span>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
+  </div>
+  </div>
+</nav>
+<main class="page" id="board" data-view="card">
+  <header class="page-head">
+    <h1 class="page-title">내 업무</h1>
+    <div class="week" id="weekNav">
+      <!-- CHG v1.3.0: 주 이동을 넓힘 — ‹ ›는 한 주씩 제한 없이, « »는 한 달(4주)씩, 벗어나면 이번 주로 버튼 -->
+      <button type="button" class="btn btn--icon" id="monthPrev" aria-label="한 달 전" title="한 달 전(4주)">«</button>
+      <button type="button" class="btn btn--icon" id="weekPrev" aria-label="이전 주">‹</button>
+      <span class="week__label" id="weekLabel">11월 4주차 (11/23~11/29)</span>
+      <button type="button" class="btn btn--icon" id="weekNext" aria-label="다음 주">›</button>
+      <button type="button" class="btn btn--icon" id="monthNext" aria-label="한 달 뒤" title="한 달 뒤(4주)">»</button>
+    </div>
+    <span class="badge-now" id="weekNow">이번 주</span>
+    <button type="button" class="btn btn--sm" id="weekToday" hidden>이번 주로</button>
+    <div class="page-head__end">
+      <a class="btn" id="importBtn" href="import.html">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>업무 가져오기
+      </a>
+    </div>
+  </header>
+
+  <!-- CHG v1.3.0: 빠른 추가를 열 맨 아래에서 화면 맨 위로 올림 — 제목만 적으면 날짜·과제·주간 반영이 채워지고, 과제는 제목을 보고 고름(마커 25를 이어받음) -->
+  <section class="qlog" id="quickLog" aria-label="빠른 추가">
+    <div class="qlog__row">
+      <div class="seg qlog__kind" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="qKind" value="plan"><span>계획</span></label>
+        <label><input type="radio" name="qKind" value="done" checked><span>한 일</span></label>
+      </div>
+      <label class="qlog__in">
+        <span aria-hidden="true" class="qlog__plus">+</span>
+        <input id="qTitle" placeholder="오늘 한 일을 적고 Enter (예: 주간 회의 참석)" aria-label="빠른 추가 제목" aria-describedby="qHint" autocomplete="off" enterkeyhint="done">
+      </label>
+      <select class="select qlog__kpi" id="qKpi" aria-label="과제">
+        <option value="auto">과제 자동 연결</option>
+        <option value="k1">과제 1 · 구독 상품 B 출시 기획</option><option value="k2">과제 2 · 업무관리 PoC 시연</option>
+        <option value="k3">과제 3 · 사내 AX 서포터즈 활동</option><option value="k4">과제 4 · AI 활용 역량 강화</option><option value="k5">과제 5 · 구독 고객 VOC 정리</option><option value="">과제 미연결</option>
+      </select>
+      <button type="button" class="btn btn--primary qlog__add" id="qAdd">추가</button>
+    </div>
+    <div class="qlog__foot">
+      <p class="qlog__hint" id="qHint">제목만 적으면 날짜·과제·주간 반영은 자동이에요. 끝에 ‘어제’나 요일을 붙이면 그 날짜로 적혀요.</p>
+      <span class="qlog__today" id="qToday">오늘 <span id="qTodayD">11/24(화)</span> · 한 일 <b id="qTodayN">3</b>건</span>
+    </div>
+  </section>
+
+  <div class="search" id="searchBar" role="search">
+    <label class="search__kw">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="searchKw" placeholder="제목·업무 내역 검색" aria-label="제목·업무 내역">
+    </label>
+    <select class="select search__sel" id="searchProj" aria-label="프로젝트·대상">
+      <option value="">프로젝트·대상 전체</option><option>업무관리 PoC</option><option>구독 상품 B</option><option>구독 상품 A</option>
+    </select>
+    <select class="select search__sel" id="searchDt" aria-label="날짜 기준">
+      <option value="both">목표일·완료일</option><option value="due">목표일</option><option value="done">완료일</option>
+    </select>
+    <input type="date" class="input search__date" id="searchFrom" aria-label="시작일">
+    <span aria-hidden="true" class="muted">~</span>
+    <input type="date" class="input search__date" id="searchTo" aria-label="종료일">
+    <button type="button" class="btn btn--primary" id="searchGo">검색</button>
+  </div>
+
+  <div class="toolbar">
+    <div class="seg seg--white" id="viewToggle" role="group" aria-label="보기">
+      <button type="button" id="toCard" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="10" rx="2"/></svg>카드형</button>
+      <button type="button" id="toList" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>리스트형</button>
+    </div>
+  </div>
+
+  <div class="notice notice--ok" id="searchResult" hidden>
+    <b>검색 결과 <span id="searchCount">4</span>건</b><span class="muted" id="searchCond">'PoC' · 목표일·완료일 11/1~11/30 · 전체 기간</span>
+    <span class="notice__actions"><button type="button" class="btn btn--sm" id="searchClear">검색 지우기</button></span>
+  </div>
+
+  <section class="stats" id="weekStats" aria-label="이 주 요약">
+    <span>계획 <b id="statPlan">3</b></span>
+    <span>한 일 <b class="is-ok" id="statDone">3</b></span>
+    <span>주간 반영 <b id="statWeekly">5 / 6</b></span>
+    <span class="carry" id="carryNotice">
+      지난 주 미완료 <b>3건</b>
+      <button type="button" class="btn btn--primary btn--sm" id="carryOpen">이월하기</button>
+      <button type="button" class="btn btn--sm carry__keep" id="carryKeep">지난 주에 두기</button>
+    </span>
+  </section>
+
+  <div class="box box--dashed empty" id="emptyBox" hidden>
+    <span class="empty__txt"><b>이 주에 기록한 업무가 없습니다.</b><span class="muted">위 빠른 추가로 적거나, AI 앱에서 올릴 수 있어요.</span></span>
+    <!-- CHG v1.3.0: 메뉴 이름이 'AI 가져오기'로 바뀐 데 맞춰 화면 안의 'AI 연동' 이름도 바꿈 -->
+    <a class="btn btn--sm" href="ai-connect.html">AI 가져오기 설정</a>
+  </div>
+  <div class="box noresult" id="noResult" hidden>찾는 카드가 없습니다. 검색 조건을 바꾸거나 검색을 지워 보세요.</div>
+
+  <!-- 카드형 -->
+  <div class="cols" id="cardView">
+    <section class="col" id="planCol" aria-label="계획">
+      <h2 class="col__head">계획<span class="col__count" id="planCount">3</span><span class="col__hint">끝나면 ✓ 버튼을 눌러 한 일로</span>
+        <button type="button" class="btn btn--soft btn--sm col__add" id="addPlan">+ 계획 추가</button></h2>
+
+      <!-- CHG v1.3.0: 계획 카드 제목 앞 ○(완료 체크) — 끌어 옮기지 않고 한 번 눌러 한 일로 옮김. 모바일에서도 같음 -->
+      <article class="card is-plan" draggable="true" data-id="p1" data-group="기획·개발" data-date="2026-11-25" data-kpi="k1">
+        <span class="card__grip" id="cardP1Grip" aria-hidden="true">⋮⋮</span>
+        <div class="card__top">
+          <span class="card__proj" id="cardP1Proj">구독 상품 B</span><span class="card__wk" hidden>· 11월 4주차</span>
+          <label class="check card__weekly" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox" checked>주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="완료 — 한 일로 옮기기" title="완료 — 한 일로 옮기기"></button><div class="card__title" id="cardP1Title" tabindex="0">요금제 정책 초안 작성</div></div>
+        <div class="card__meta">
+          <span class="status status--doing" id="cardP1Status">진행중</span>
+          <span class="card__date">목표 11/25</span>
+          <span class="chip chip--kpi card__kpi" id="cardP1Kpi">과제 1 구독 상품 B 출시 기획</span>
+        </div>
+      </article>
+
+      <article class="card is-plan" draggable="true" data-id="p2" data-group="기획·개발" data-date="2026-11-26" data-kpi="k2">
+        <span class="card__grip" aria-hidden="true">⋮⋮</span>
+        <div class="card__top">
+          <span class="card__proj">업무관리 PoC</span>
+          <label class="check card__weekly" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox" checked>주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="완료 — 한 일로 옮기기" title="완료 — 한 일로 옮기기"></button><div class="card__title" tabindex="0">PoC 기획서 리뷰 반영</div></div>
+        <div class="card__meta">
+          <span class="status">예정</span>
+          <span class="card__date">목표 11/26</span>
+          <span class="chip chip--link">SWB-15</span>
+          <span class="chip chip--kpi card__kpi">과제 2 업무관리 PoC 시연</span>
+        </div>
+      </article>
+
+      <article class="card is-plan" draggable="true" data-id="p3" data-group="운영·정산·CS" data-date="2026-11-27" data-kpi="">
+        <span class="card__grip" aria-hidden="true">⋮⋮</span>
+        <div class="card__top">
+          <span class="card__proj">구독 상품 A</span>
+          <label class="check card__weekly" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox">주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="완료 — 한 일로 옮기기" title="완료 — 한 일로 옮기기"></button><div class="card__title" tabindex="0">협력사 정산 문의 회신</div></div>
+        <div class="card__meta">
+          <span class="status status--wait">회신대기</span>
+          <span class="card__date">목표 11/27</span>
+          <span class="carry-chip" id="carryChipWrap">
+            <button type="button" class="chip chip--warn" id="carryChip" aria-expanded="false" aria-controls="carryHist">이월 1회</button>
+            <span class="carry-chip__pop" id="carryHist" role="tooltip" hidden>11/20 → 11/27 · 협력사 회신 지연</span>
+          </span>
+          <span class="chip chip--empty card__kpi">과제 미연결</span>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="col col--done" id="doneCol" aria-label="한 일">
+      <h2 class="col__head">한 일<span class="col__count" id="doneCount">3</span><span class="col__hint">주간 반영을 켠 카드가 위클리에 올라가요</span>
+        <button type="button" class="btn btn--soft btn--sm col__add" id="addDone">+ 한 일 작성</button></h2>
+      <div class="drop-hint" id="dropHint" hidden>여기에 놓으면 한 일로 옮겨져요</div>
+
+      <article class="card is-done" data-id="d1" data-group="기획·개발" data-date="2026-11-24" data-kpi="k2">
+        <div class="card__top">
+          <span class="card__proj">업무관리 PoC</span>
+          <label class="check card__weekly" id="cardD1Check" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox" checked>주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="계획으로 되돌리기" title="계획으로 되돌리기"></button><div class="card__title" tabindex="0">PoC 기획서 초안 작성·공유</div></div>
+        <div class="card__meta">
+          <span class="card__date">완료 11/24</span>
+          <span class="card__how" id="cardD1How">14:10 계획에서 이동</span>
+          <span class="chip chip--kpi card__kpi">과제 2 업무관리 PoC 시연</span>
+        </div>
+      </article>
+
+      <article class="card is-done" data-id="d2" data-group="기획·개발" data-date="2026-11-24" data-kpi="">
+        <div class="card__top">
+          <span class="card__proj">업무관리 PoC</span>
+          <label class="check card__weekly" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox" checked>주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="계획으로 되돌리기" title="계획으로 되돌리기"></button><div class="card__title" tabindex="0">주간 회의(화 16시) 참석</div></div>
+        <div class="card__meta">
+          <span class="card__date">완료 11/24</span>
+          <span class="card__how">17:02 직접 작성</span>
+          <span class="chip chip--empty card__kpi">과제 미연결</span>
+        </div>
+      </article>
+
+      <article class="card is-done" data-id="d3" data-group="기획·개발" data-date="2026-11-24" data-kpi="k1">
+        <div class="card__top">
+          <span class="card__proj">구독 상품 B</span>
+          <label class="check card__weekly" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."><input type="checkbox" checked>주간 반영</label>
+          <button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button>
+        </div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="계획으로 되돌리기" title="계획으로 되돌리기"></button><div class="card__title" tabindex="0">개선 요건 메일 회신</div></div>
+        <div class="card__meta">
+          <span class="card__date">완료 11/24</span>
+          <span class="card__how">10:30 AI에서 올림</span>
+          <span class="card__src" id="cardD3Source">출처: 보낸 메일 <a href="#" target="_blank" rel="noopener">원문</a></span>
+          <span class="chip chip--kpi card__kpi">과제 1 구독 상품 B 출시 기획</span>
+        </div>
+      </article>
+
+      <article class="card is-done search-only" data-id="s1" data-group="기획·개발" data-date="2026-11-17" data-kpi="k2" data-wk="11월 3주차" hidden>
+        <div class="card__top"><span class="card__proj">업무관리 PoC</span><label class="check card__weekly"><input type="checkbox" checked>주간 반영</label><button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button></div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="계획으로 되돌리기" title="계획으로 되돌리기"></button><div class="card__title" tabindex="0">PoC 요건 정리 위키 게시</div></div>
+        <div class="card__meta"><span class="card__date">완료 11/17</span><span class="chip chip--kpi card__kpi">과제 2 업무관리 PoC 시연</span></div>
+      </article>
+      <article class="card is-done search-only" data-id="s2" data-group="기획·개발" data-date="2026-11-18" data-kpi="k1" data-wk="11월 3주차" hidden>
+        <div class="card__top"><span class="card__proj">구독 상품 B</span><label class="check card__weekly"><input type="checkbox" checked>주간 반영</label><button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button></div>
+        <div class="card__main"><button type="button" class="card__check" aria-label="계획으로 되돌리기" title="계획으로 되돌리기"></button><div class="card__title" tabindex="0">구독 상품 B 요건 초안 공유</div></div>
+        <div class="card__meta"><span class="card__date">완료 11/18</span><span class="chip chip--kpi card__kpi">과제 1 구독 상품 B 출시 기획</span></div>
+      </article>
+
+    </section>
+  </div>
+
+  <!-- 리스트형 -->
+  <div class="tbl-wrap" id="listView" hidden>
+    <table class="tbl list-tbl">
+      <thead><tr><th scope="col">구분</th><th scope="col">제목</th><th scope="col">프로젝트·대상</th><th scope="col">상태</th><th scope="col">목표일</th><th scope="col">완료일</th><th scope="col">과제</th><th scope="col">주간 반영</th><th scope="col">옮기기</th></tr></thead>
+      <tbody id="listBody">
+        <tr data-kind="plan"><td><span class="kind kind--plan">계획</span></td><td><button type="button" class="row-title">요금제 정책 초안 작성</button></td><td>구독 상품 B</td><td><span class="status status--doing">진행중</span></td><td>11/25</td><td class="c-done"></td><td class="c-kpi">과제 1 구독 상품 B 출시 기획</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"><button type="button" class="btn btn--sm row-done" id="rowDone1">한 일로</button></td></tr>
+        <tr data-kind="plan"><td><span class="kind kind--plan">계획</span></td><td><button type="button" class="row-title">PoC 기획서 리뷰 반영</button></td><td>업무관리 PoC</td><td><span class="status">예정</span></td><td>11/26</td><td class="c-done"></td><td class="c-kpi">과제 2 업무관리 PoC 시연</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"><button type="button" class="btn btn--sm row-done">한 일로</button></td></tr>
+        <tr data-kind="plan"><td><span class="kind kind--plan">계획</span></td><td><button type="button" class="row-title">협력사 정산 문의 회신</button></td><td>구독 상품 A</td><td><span class="status status--wait">회신대기</span></td><td>11/27 <span class="carry-txt">이월 1회</span></td><td class="c-done"></td><td class="c-kpi muted">과제 미연결</td><td><input type="checkbox" aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"><button type="button" class="btn btn--sm row-done">한 일로</button></td></tr>
+        <tr data-kind="done"><td><span class="kind kind--done">한 일</span></td><td><button type="button" class="row-title">PoC 기획서 초안 작성·공유</button></td><td>업무관리 PoC</td><td></td><td></td><td class="c-done">11/24</td><td class="c-kpi">과제 2 업무관리 PoC 시연</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"></td></tr>
+        <tr data-kind="done"><td><span class="kind kind--done">한 일</span></td><td><button type="button" class="row-title">주간 회의(화 16시) 참석</button></td><td>업무관리 PoC</td><td></td><td></td><td class="c-done">11/24</td><td class="c-kpi muted">과제 미연결</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"></td></tr>
+        <tr data-kind="done"><td><span class="kind kind--done">한 일</span></td><td><button type="button" class="row-title">개선 요건 메일 회신</button></td><td>구독 상품 B</td><td></td><td></td><td class="c-done">11/24</td><td class="c-kpi">과제 1 구독 상품 B 출시 기획</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"></td></tr>
+        <tr data-kind="done" class="search-only" hidden><td><span class="kind kind--done">한 일</span></td><td><button type="button" class="row-title">PoC 요건 정리 위키 게시</button></td><td>업무관리 PoC</td><td></td><td></td><td class="c-done">11/17</td><td class="c-kpi">과제 2 업무관리 PoC 시연</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"></td></tr>
+        <tr data-kind="done" class="search-only" hidden><td><span class="kind kind--done">한 일</span></td><td><button type="button" class="row-title">구독 상품 B 요건 초안 공유</button></td><td>구독 상품 B</td><td></td><td></td><td class="c-done">11/18</td><td class="c-kpi">과제 1 구독 상품 B 출시 기획</td><td><input type="checkbox" checked aria-label="주간 반영" title="체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다."></td><td class="c-move"></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="list-add" id="listAdd" hidden>
+    <button type="button" class="btn btn--soft" data-add="plan">+ 계획 추가</button>
+    <button type="button" class="btn btn--soft" data-add="done">+ 한 일 작성</button>
+  </div>
+</main>
+
+<!-- 카드 작성·수정 — 오른쪽 패널 -->
+<aside class="panel" id="cardPanel" role="dialog" aria-modal="true" aria-labelledby="cardPanelTitle" hidden>
+  <div class="panel__head"><b class="panel__title" id="cardPanelTitle">업무 카드</b><button type="button" class="btn--icon" data-ui-close="cardPanel" aria-label="닫기">✕</button></div>
+  <div class="panel__body">
+    <!-- CHG v1.3.0: 기본 항목(구분·제목·업무 내역·과제·날짜·주간 반영)만 먼저 보이고, 업무군·프로젝트·Action plan·관련 링크는 상세 항목에 접음 -->
+    <div class="field" id="fKind"><span class="field__label">구분</span>
+      <div class="seg" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="fKind" value="plan" checked><span>계획</span></label>
+        <label><input type="radio" name="fKind" value="done"><span>한 일</span></label>
+      </div>
+    </div>
+    <div class="field" id="fTitle">
+      <label class="field__label" for="fTitleIn">제목 <span class="field__hint">(필수)</span></label>
+      <input class="input input--title" id="fTitleIn" autofocus>
+      <label class="field__label" for="fBody">업무 내역</label>
+      <textarea class="textarea" id="fBody" rows="3"></textarea>
+    </div>
+    <div class="field" id="fKpi"><label class="field__label" for="fKpiSel">과제</label>
+      <select class="select" id="fKpiSel">
+        <option value="k1">과제 1 · 구독 상품 B 출시 기획</option><option value="k2">과제 2 · 업무관리 PoC 시연</option>
+        <option value="k3">과제 3 · 사내 AX 서포터즈 활동</option><option value="k4">과제 4 · AI 활용 역량 강화</option><option value="k5">과제 5 · 구독 고객 VOC 정리</option><option value="">과제 미연결</option>
+      </select>
+      <!-- CHG v1.3.0: 과제 추천 받기 버튼 없이 제목을 보고 바로 고름 — 새 카드는 추천을 채워 두고, 이미 있는 카드는 과제 미연결일 때만 추천을 보임 -->
+      <p class="field__hint" id="fKpiAuto" hidden>제목을 보고 골랐어요. 다르면 바꿔 주세요.</p>
+      <button type="button" class="chip chip--ok rec" id="kpiRec" hidden>추천 · 과제 2 업무관리 PoC 시연 — 이 과제로</button>
+      <!-- DEMO: 추천은 제목 속 낱말(PoC·요금제·VOC 등)로 과제를 고른다 | 교체: 요청자 계정으로 AI 추천 호출(TBD: 실행 계정·경로) -->
+      <p class="field__hint" id="fKpiNone" hidden>아직 과제가 없어요 — <a href="kpi-personal.html">내 KPI에서 과제 만들기 ›</a></p>
+    </div>
+    <div class="grid2">
+      <div class="field" id="fDate"><label class="field__label" for="fDateIn" id="fDateLabel">목표일</label><input type="date" class="input" id="fDateIn" value="2026-11-24"><div class="date-reason" id="fDateReason" hidden><span class="field__hint" id="fDateOld">기존 목표일(11/20)은 기록에 남아요.</span><input class="input" id="fDateReasonIn" placeholder="변경 사유 (선택)" aria-label="목표일 변경 사유"></div></div>
+      <div class="field" id="fStatus"><label class="field__label" for="fStatusSel">상태</label>
+        <select class="select" id="fStatusSel"><option>예정</option><option>진행중</option><option>회신대기</option><option>확인필요</option><option>검토중</option><option>보류</option><option>이슈</option></select></div>
+    </div>
+    <div class="tint weekly-pick" id="fWeekly">
+      <label class="check"><input type="checkbox" id="fWeeklyIn" checked>주간 반영 — 위클리에 올림</label>
+      <span class="weekly-pick__hint">체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다.</span>
+    </div>
+    <button type="button" class="more" id="fMoreBtn" aria-expanded="false" aria-controls="fMore"><span class="more__caret" aria-hidden="true">▸</span>상세 항목<span class="more__sub">업무군 · 프로젝트 · Action plan · 관련 링크</span></button>
+    <div class="more__body" id="fMore" hidden>
+      <div class="field" id="fGroup"><label class="field__label" for="fGroupSel">업무군</label>
+        <select class="select" id="fGroupSel">
+          <option>기획·개발</option><option>영업·제휴</option><option>운영·정산·CS</option><option>스탭·지원</option>
+        </select>
+      </div>
+      <div class="tint grid2" id="fWgFields">
+        <div class="wg" data-wg="기획·개발">
+          <div class="field"><label class="field__label" for="wgProj">프로젝트</label>
+            <select class="select" id="wgProj"><option>업무관리 PoC</option><option>구독 상품 B</option><option>구독 상품 A</option><option value="new">+ 새 프로젝트</option></select></div>
+          <div class="field"><label class="field__label" for="wgSvc">서비스 구분</label>
+            <select class="select" id="wgSvc"><option>AX 과제</option><option>구독 서비스</option><option>제휴 서비스</option><option>공통</option></select></div>
+          <div class="field span2"><label class="field__label" for="wgRisk">이슈·리스크</label><input class="input" id="wgRisk" placeholder="선택"></div>
+        </div>
+        <div class="wg" data-wg="영업·제휴" hidden>
+          <div class="field"><label class="field__label" for="wgClient">고객사·제휴사</label><input class="input" id="wgClient" placeholder="선택"></div>
+          <div class="field"><label class="field__label" for="wgStage">진행 단계</label><select class="select" id="wgStage"><option>제안</option><option>협상</option><option>계약</option><option>오픈</option></select></div>
+          <div class="field"><label class="field__label" for="wgNext">다음 액션일</label><input type="date" class="input" id="wgNext"></div>
+        </div>
+        <div class="wg" data-wg="운영·정산·CS" hidden>
+          <div class="field"><label class="field__label" for="wgTarget">대상(협력사·고객사)</label><input class="input" id="wgTarget" placeholder="선택"></div>
+          <div class="field"><label class="field__label" for="wgCount">처리 건수</label><input class="input" id="wgCount" inputmode="numeric" placeholder="선택"></div>
+          <div class="field span2"><label class="field__label" for="wgRepeat">반복 업무</label><select class="select" id="wgRepeat"><option>없음</option><option>월초 협력사 정산 마감</option><option>주간 정산 리포트 발송</option></select></div>
+        </div>
+        <div class="wg" data-wg="스탭·지원" hidden>
+          <div class="field"><label class="field__label" for="wgDept">요청 부서·요청자</label><input class="input" id="wgDept" placeholder="선택"></div>
+          <div class="field"><label class="field__label" for="wgResult">처리 결과</label><input class="input" id="wgResult" placeholder="예: 계약서 검토 의견 회신"></div>
+        </div>
+      </div>
+      <div class="field" id="fAp"><label class="field__label" for="fApSel">Action plan</label>
+        <select class="select" id="fApSel"><option value="">Action plan (선택)</option><option>1. 기획서 작성·리뷰</option><option>2. 요건 정리</option></select>
+      </div>
+      <div class="field" id="fLinks"><label class="field__label" for="fLinkIn">관련 링크</label>
+        <div class="row"><input class="input" id="fLinkIn" placeholder="Jira 티켓 번호(SWB-15) 또는 주소"><button type="button" class="btn btn--sm" id="fLinkAdd">연결</button></div>
+        <div class="links" id="fLinkList">
+          <span class="chip chip--link">SWB-15 PoC 기획서 리뷰 · 진행 중 <button type="button" class="link-x" aria-label="링크 빼기">✕</button></span>
+          <span class="chip chip--link">위키 · 2번과제 요건 정리 <button type="button" class="link-x" aria-label="링크 빼기">✕</button></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="panel__foot" id="cardPanelActions">
+    <button type="button" class="btn btn--danger card-del" id="cardDel" hidden>삭제</button>
+    <button type="button" class="btn" id="cardCancel" data-ui-close="cardPanel">취소</button>
+    <button type="button" class="btn btn--primary" id="cardSave">저장</button>
+  </div>
+</aside>
+
+<!-- 지난 주 계획 이월 — 가운데 모달 -->
+<div class="modal" id="carryModal" role="dialog" aria-modal="true" aria-labelledby="carryTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="carryTitle">지난 주 미완료 계획</b></div>
+  <div class="modal__body">
+    <span class="muted">이월할 카드를 고르세요. 고르지 않은 카드는 지난 주에 남아요.</span>
+    <div class="carry-list" id="carryList">
+      <label class="carry-item"><input type="checkbox" checked><span class="carry-item__t">구독 상품 A 사용자 인터뷰 정리</span><span class="muted">목표 11/20</span></label>
+      <label class="carry-item"><input type="checkbox" checked><span class="carry-item__t">정산 기준 변경 영향 검토</span><span class="muted">목표 11/21</span></label>
+      <label class="carry-item"><input type="checkbox" checked><span class="carry-item__t">사내 교육 신청</span><span class="muted">목표 11/19</span></label>
+    </div>
+    <div class="field" id="carryReasonField"><label class="field__label" for="carryReason">이월 사유 (선택)</label><input class="input" id="carryReason" placeholder="예: 협력사 회신 지연"></div>
+  </div>
+  <div class="modal__foot" id="carryActions">
+    <button type="button" class="btn" id="carryCancel" data-ui-close="carryModal">취소</button>
+    <button type="button" class="btn btn--primary" id="carryDo">이번 주로 이월 (3건)</button>
+  </div>
+</div>
+</div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <!-- CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 -->
+  <div class="aip__setup ai-conn" id="aiSetup" hidden>
+    <p>연결 프로그램이 꺼져 있어 AI 창이 답할 수 없어요. 연결 프로그램을 켜 주세요.</p>
+    <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
+    <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <div class="aip__log" id="aiLog" aria-live="polite">
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>한 일 1건으로 정리했어요 — 제목 '구독 상품 B 요금안 정리(협력사 회의)', 과제 2 구독 상품 기획 완료, 완료 오늘.</p></div>
+    <div class="aip__done" id="aiResult"><span class="chip chip--ok">올림 · 한 일 1건</span><a href="board.html">보드에서 보기</a></div>
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>이번 주 내 Jira 완료 건도 불러와 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>Jira 완료 2건을 찾았어요. 한 일로 올릴까요?</p></div>
+  </div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
+</body>
+</html>

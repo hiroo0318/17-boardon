@@ -18,31 +18,23 @@
   <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
   <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
   <div class="gnb__body" id="gnbBody">
-  <div class="gnb__areas" role="tablist" aria-label="영역">
-    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="false">업무</button>
-    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="true">업무 구조</button>
-    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="false">관리</button>
-  </div>
-  <button type="button" class="gnb__back" hidden>지금 화면: 업무 구조 › KPI · 과제 — 돌아가기</button>
-  <div class="gnb__menu" data-area="work" hidden>
+  <!-- CHG v1.3.0: 영역 탭을 없애고 역할별 한 줄 메뉴로 — 대표 기준. 위클리는 메뉴 하나에 범위 탭(내·팀·본부·전사) -->
+  <div data-area="struct" class="gnb__menu">
     <a class="gnb__link" href="board.html">내 업무</a>
-    <a class="gnb__link" href="my-weekly.html">내 위클리</a>
-    <a class="gnb__link" href="team-weekly.html">팀 위클리</a>
-    <a class="gnb__link" href="division-weekly.html">본부 위클리</a>
-    <a class="gnb__link" href="company.html">전사 정리</a>
-  </div>
-  <div class="gnb__menu" data-area="struct">
+    <a class="gnb__link" href="company.html">위클리</a>
     <a class="gnb__link" href="kpi-company.html" aria-current="page">KPI · 과제</a>
-    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
   </div>
-  <div class="gnb__menu" data-area="admin" hidden>
-    <a class="gnb__link" href="accounts.html">계정 · 조직</a>
-    <a class="gnb__link" href="ai-connect.html">AI 연동</a>
-  </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
   <div class="gnb__user">
-    <span class="gnb__avatar" aria-hidden="true">최</span>
-    <span class="gnb__who"><b>최민준</b><span>대표</span></span>
-    <a class="gnb__logout" href="login.html">로그아웃</a>
+    <span class="gnb__avatar" aria-hidden="true">임</span>
+    <span class="gnb__who"><b>임동찬</b><span>대표이사</span></span>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
   </div>
   </div>
 </nav>
@@ -95,5 +87,37 @@
   <div class="panel__foot" id="kpiActions" data-m="14"><button type="button" class="btn btn--danger k-del" id="kpiDel" hidden>삭제</button><span class="k-del-note muted" id="kpiDelNote" hidden>연결 기록·하위 과제가 있어 삭제할 수 없어요</span><button type="button" class="btn" id="kpiCancel" data-ui-close="kpiPanel">취소</button><button type="button" class="btn btn--primary" id="kpiSave">저장</button></div>
 </div>
 </div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <!-- CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 -->
+  <div class="aip__setup ai-conn" id="aiSetup" hidden>
+    <p>연결 프로그램이 꺼져 있어 AI 창이 답할 수 없어요. 연결 프로그램을 켜 주세요.</p>
+    <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
+    <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <div class="aip__log" id="aiLog" aria-live="polite">
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>한 일 1건으로 정리했어요 — 제목 '구독 상품 B 요금안 정리(협력사 회의)', 과제 2 구독 상품 기획 완료, 완료 오늘.</p></div>
+    <div class="aip__done" id="aiResult"><span class="chip chip--ok">올림 · 한 일 1건</span><a href="board.html">보드에서 보기</a></div>
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>이번 주 내 Jira 완료 건도 불러와 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>Jira 완료 2건을 찾았어요. 한 일로 올릴까요?</p></div>
+  </div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
 </body>
 </html>

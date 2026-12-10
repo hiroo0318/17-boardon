@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전사 정리 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/weekly.css?v=1.3.0">
+<script src="resources/js/common.js?v=1.3.0" defer></script>
+<script src="resources/js/weekly.js?v=1.3.0" defer></script>
+</head>
+<body>
+<div class="app">
+<nav class="gnb" id="gnb" aria-label="주 메뉴" data-area="work">
+  <a class="gnb__logo" href="board.html"><span class="gnb__mark" aria-hidden="true">보</span>보드온</a>
+  <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
+  <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
+  <div class="gnb__body" id="gnbBody">
+  <!-- CHG v1.3.0: 영역 탭을 없애고 역할별 한 줄 메뉴로 — 대표 기준. 위클리는 메뉴 하나에 범위 탭(개인·팀·본부·전사) -->
+  <div data-area="work" class="gnb__menu">
+    <a class="gnb__link" href="board.html">내 업무</a>
+    <a class="gnb__link" href="company.html" aria-current="page">위클리</a>
+    <a class="gnb__link" href="kpi-company.html">KPI · 과제</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
+  </div>
+  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+  <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
+  <div class="gnb__user">
+    <span class="gnb__avatar" aria-hidden="true">임</span>
+    <span class="gnb__who"><b>임동찬</b><span>대표이사</span></span>
+    <span class="gnb__links">
+      <!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+      <button type="button" class="gnb__pw" id="pwChangeOpen" data-ui-open="pwModal">비밀번호 변경</button>
+      <a class="gnb__logout" href="login.html">로그아웃</a>
+    </span>
+  </div>
+  </div>
+</nav>
+<main class="page wk" id="wk" data-wk="default">
+  <header class="page-head">
+    <h1 class="page-title">전사 정리</h1>
+    <!-- CHG v1.3.0: 위클리 주 이동을 내 업무와 같게 — ‹ ›는 한 주씩, « »는 4주씩, 이번 주가 아니면 이번 주로 버튼(다음 주로는 이번 주까지) --><div class="week" id="weekPick"><button type="button" class="btn btn--icon" data-wk="-4" aria-label="한 달 전" title="한 달 전(4주)">«</button><button type="button" class="btn btn--icon" data-wk="-1" aria-label="이전 주">‹</button><span class="week__label">11월 4주차 (11/23~11/29)</span><button type="button" class="btn btn--icon" data-wk="1" aria-label="다음 주">›</button><button type="button" class="btn btn--icon" data-wk="4" aria-label="한 달 뒤" title="한 달 뒤(4주)">»</button><button type="button" class="btn btn--sm" data-wk="0" hidden>이번 주로</button></div>
+    <div class="page-head__end">
+      <span class="phase" id="divConfirm">본부 확정 <b>2/2</b> <span class="chip chip--ok">모두 확정</span></span>
+    </div>
+  </header>
+  <nav class="tabs wk-tabs" id="wkTabs" aria-label="위클리 범위"><a href="my-weekly.html">개인</a><a href="team-weekly.html">팀</a><a href="division-weekly.html">본부</a><a href="company.html" aria-current="page">전사</a></nav>
+
+  <section class="box" id="kpiRollup" aria-labelledby="rollT">
+    <div class="box__head"><h2 class="box__title" id="rollT">전사 과제별 기록 <span class="box__sub">이번 주 연결된 기록 건수</span></h2></div>
+    <ul class="roll">
+      <li class="roll__i"><span class="chip chip--kpi">과제 2</span><b>구독 서비스 성장</b><span class="roll__n">5건</span></li>
+      <li class="roll__i"><span class="chip chip--kpi">과제 3</span><b>업무 효율화(AX) 확산</b><span class="roll__n">2건</span></li>
+      <li class="roll__i"><span class="chip chip--empty">기타·일상 업무</span><span class="roll__n">12건</span></li>
+    </ul>
+  </section>
+
+  <div class="notice notice--info" id="noSummary" hidden>
+    <span>AI 요약 없음 — 요약을 만들지 못했거나 아직 요청 전이에요. 확정된 본부 위클리의 과제별 기록으로 보여 드려요.</span>
+    <span class="notice__actions"><button type="button" class="btn btn--sm" id="retrySum">요약 다시 시도</button></span>
+  </div>
+
+  <div class="wk-grid">
+    <section class="box sum" id="aiSummary" aria-labelledby="divSumT">
+      <div class="box__head"><h2 class="box__title" id="divSumT">본부별 요약</h2></div>
+      <div class="divs">
+        <div class="div-card">
+          <div class="div-card__head"><b>플랫폼사업본부</b><a class="btn btn--sm btn--ghost" id="divGo" href="division-weekly.html">본부 위클리 보기 ›</a></div>
+          <p class="div-card__p">구독 상품 B 요금제 검토 완료, 다음 주 정책 초안. 업무관리 PoC 기획서 공유·개발 환경 구성.</p>
+        </div>
+        <div class="div-card">
+          <div class="div-card__head"><b>운영지원본부</b><a class="btn btn--sm btn--ghost" href="division-weekly.html">본부 위클리 보기 ›</a></div>
+          <p class="div-card__p">11월 협력사 정산 마감 준비, 정산 기준 변경안 검토 요청 발송. 고객 문의 처리 312건.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="box sum-only" id="issues" aria-labelledby="issT">
+      <div class="box__head"><h2 class="box__title" id="issT">주요 이슈 · 다음 주 계획</h2></div>
+      <ul class="items">
+        <li class="item"><span class="item__t">정산 기준 변경 검토</span><span class="item__d">운영지원본부 → 플랫폼사업본부 · 12/1 기한</span></li>
+        <li class="item"><span class="item__t">업무관리 PoC 기획서 리뷰 반영 후 개발 착수</span><span class="item__d">플랫폼사업본부</span></li>
+      </ul>
+    </section>
+
+    <section class="box" id="byTask" aria-labelledby="byTaskT" hidden>
+      <div class="box__head"><h2 class="box__title" id="byTaskT">본부별 과제별 기록 <span class="box__sub">본부장 확정본 그대로</span></h2></div>
+      <div class="divs">
+        <div class="div-card">
+          <div class="div-card__head"><b>플랫폼사업본부</b><a class="btn btn--sm btn--ghost" href="division-weekly.html">본부 위클리 보기 ›</a></div>
+          <ul class="roll">
+            <li class="roll__i roll__i--rec"><div class="roll__h"><span class="chip chip--kpi">과제 2</span>신규 구독 상품 2건 출시<span class="roll__n">4건</span></div><ul class="recs"><li><span class="recs__t">구독 상품 B 경쟁사 요금 비교</span><span class="recs__team">서비스기획팀</span></li><li><span class="recs__t">요금제 화면 검토</span><span class="recs__team">서비스기획팀</span></li><li><span class="recs__t">결제 모듈 개선 개발</span><span class="recs__team">개발팀</span></li><li><span class="recs__t">요금제 정책 초안(다음 주 계획)</span><span class="recs__team">서비스기획팀</span></li></ul></li>
+            <li class="roll__i roll__i--rec"><div class="roll__h"><span class="chip chip--kpi">과제 3</span>AX 과제 시연<span class="roll__n">3건</span></div><ul class="recs"><li><span class="recs__t">업무관리 PoC 기획서 초안 v0.3 공유</span><span class="recs__team">서비스기획팀</span></li><li><span class="recs__t">개발 환경 구성</span><span class="recs__team">개발팀</span></li><li><span class="recs__t">기획서 리뷰 반영(다음 주 계획)</span><span class="recs__team">서비스기획팀</span></li></ul></li>
+            <!-- CHG v1.1.0: '본부 직속' 표기를 '본부장'으로 변경(본부 직속 인원 없음, 본부장 본인 기록) -->
+            <li class="roll__i roll__i--rec"><div class="roll__h"><span class="chip chip--empty">기타·일상 업무</span><span class="roll__n">1건</span></div><ul class="recs"><li><span class="recs__t">협력사 재계약 조건 검토</span><span class="recs__team">본부장</span></li></ul></li>
+          </ul>
+        </div>
+        <div class="div-card">
+          <div class="div-card__head"><b>운영지원본부</b><a class="btn btn--sm btn--ghost" href="division-weekly.html">본부 위클리 보기 ›</a></div>
+          <ul class="roll">
+            <li class="roll__i roll__i--rec"><div class="roll__h"><span class="chip chip--kpi">과제 1</span>정산 운영 안정화<span class="roll__n">3건</span></div><ul class="recs"><li><span class="recs__t">11월 협력사 정산 마감 준비</span><span class="recs__team">정산운영팀</span></li><li><span class="recs__t">정산 기준 변경안 검토 요청 발송</span><span class="recs__team">정산운영팀</span></li><li><span class="recs__t">정산 오류 재처리 3건</span><span class="recs__team">정산운영팀</span></li></ul></li>
+            <li class="roll__i roll__i--rec"><div class="roll__h"><span class="chip chip--empty">기타·일상 업무</span><span class="roll__n">2건</span></div><ul class="recs"><li><span class="recs__t">고객 문의 처리</span><span class="recs__team">고객지원팀</span></li><li><span class="recs__t">주간 운영 회의</span><span class="recs__team">고객지원팀</span></li></ul></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+</div>
+<!-- CHG v1.2.0: 이름 영역의 로그아웃 위에 비밀번호 변경 링크와 변경 모달 추가 -->
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle" hidden>
+  <div class="modal__head"><b class="modal__title" id="pwTitle">비밀번호 변경</b></div>
+  <div class="modal__body" id="pwFields">
+    <div class="field"><label class="field__label" for="pwCur">현재 비밀번호</label><input class="input" type="password" id="pwCur" autocomplete="current-password"><span class="field__error" id="pwCurErr" hidden></span></div>
+    <div class="field"><label class="field__label" for="pwNew">새 비밀번호 (8자 이상)</label><input class="input" type="password" id="pwNew" autocomplete="new-password"><span class="field__error" id="pwNewErr" hidden>8자 이상으로 적어 주세요.</span></div>
+    <div class="field"><label class="field__label" for="pwNew2">새 비밀번호 확인</label><input class="input" type="password" id="pwNew2" autocomplete="new-password"><span class="field__error" id="pwNew2Err" hidden>새 비밀번호와 같게 적어 주세요.</span></div>
+  </div>
+  <div class="modal__foot" id="pwActions">
+    <button type="button" class="btn" id="pwCancel" data-ui-close="pwModal">취소</button>
+    <button type="button" class="btn btn--primary" id="pwSave">저장</button>
+  </div>
+</div>
+<!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
+<aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
+  <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
+  <!-- CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 -->
+  <div class="aip__setup ai-conn" id="aiSetup" hidden>
+    <p>연결 프로그램이 꺼져 있어 AI 창이 답할 수 없어요. 연결 프로그램을 켜 주세요.</p>
+    <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
+    <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <div class="aip__log" id="aiLog" aria-live="polite">
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>한 일 1건으로 정리했어요 — 제목 '구독 상품 B 요금안 정리(협력사 회의)', 과제 2 구독 상품 기획 완료, 완료 오늘.</p></div>
+    <div class="aip__done" id="aiResult"><span class="chip chip--ok">올림 · 한 일 1건</span><a href="board.html">보드에서 보기</a></div>
+    <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>이번 주 내 Jira 완료 건도 불러와 줘.</p></div>
+    <div class="aip__msg"><span class="aip__who">AI</span><p>Jira 완료 2건을 찾았어요. 한 일로 올릴까요?</p></div>
+  </div>
+  <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
+</aside>
+</body>
+</html>

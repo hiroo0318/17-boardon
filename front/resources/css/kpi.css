@@ -1,27 +1,31 @@
+@charset "UTF-8";
 /* KPI · 과제 (개인·팀·본부·전사) 전용 */
-.kpi { display: flex; flex-direction: column; gap: var(--sp-4); }
+/* CHG v1.2.0: 워크온 스타일 통일 — 과제 줄은 회색 줄 바탕 + 44px 높이, 펼친 과제는 보라 테두리 */
+.kpi { display: flex; flex-direction: column; gap: var(--sp-5); }
 .kpi .tabs { align-self: flex-start; }
 .k-rule b { color: var(--c-primary-text); }
 
 .tasks { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.task { border-radius: var(--radius-lg); background: var(--c-bg); }
-.task__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px 8px 6px; }
+.task { border-radius: var(--radius); background: var(--c-row); }
+.task:has(> .task__row [aria-expanded="true"]) { box-shadow: inset 0 0 0 1px var(--c-accent); background: var(--c-primary-tint); }
+.task__row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 48px; padding: 8px 12px 8px 6px; }
 .task__no { font-size: var(--fs-sm); font-weight: var(--fw-heavy); color: var(--c-primary-text); }
-.task__t { flex: 1 1 180px; min-width: 0; padding: 2px 4px; border: 0; background: none; text-align: left; font: inherit; font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--c-text); cursor: pointer; }
+.task__t { flex: 1 1 180px; min-width: 0; padding: 2px 4px; border: 0; background: none; text-align: left; font: inherit; font-size: var(--fs-lg); font-weight: var(--fw-heavy); color: var(--c-text); cursor: pointer; }
 .task__t:hover { color: var(--c-primary-text); }
 .task__w, .task__cnt { font-size: var(--fs-sm); color: var(--c-muted); }
 .task__cnt b { color: var(--c-text); }
-.task__up { font-size: var(--fs-sm); color: var(--c-primary-text); font-weight: var(--fw-medium); }
-.task__up.is-none { color: var(--c-faint); font-weight: 400; }
-.task__body { display: flex; flex-direction: column; gap: var(--sp-2); padding: 2px 16px 14px 40px; }
+.task__up { font-size: var(--fs-sm); color: var(--c-primary-text); font-weight: var(--fw-bold); }
+.task__up.is-none { color: var(--c-muted); font-weight: 400; }
+/* CHG v1.2.0: 펼친 영역이 공통 펼치기 상자의 여백·바탕을 물려받아 오른쪽으로 밀리던 것을 바로잡음 */
+.task__body { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 2px 16px 16px 48px; border-radius: 0; background: transparent; }
 .task__target, .task__sub { margin: 0; font-size: var(--fs-md); }
 .task__target b { margin-right: 4px; }
 .task__sub .muted { margin-right: 6px; }
 
-.ap { display: flex; flex-direction: column; gap: 4px; padding: 10px 12px; border-radius: var(--radius); background: var(--c-surface); }
-.ap__label { font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--c-muted); }
+.ap { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border: 1px solid var(--c-border); border-radius: var(--radius); background: var(--c-surface); }
+.ap__label { font-size: var(--fs-sm); font-weight: var(--fw-heavy); color: var(--c-text-2); }
 .ap__list { margin: 0; padding-left: 20px; list-style: decimal; font-size: var(--fs-md); }
-.ap__list li { padding: 1px 0; }
+.ap__list li { padding: 2px 0; }
 .ap__list .input { height: var(--h-control-sm); }
 .ap__add { align-self: flex-start; }
 
@@ -53,5 +57,33 @@
 .k-fin .k-ex { flex: 1 1 100%; }
 /* CHG v1.1.0: 모바일에서 과제 안쪽 들여쓰기를 줄여 본문 폭을 넓힘 */
 @media (max-width: 900px) {
-  .task__body { padding: 2px 10px 12px 14px; }
+  .task__body { padding: 0 14px 14px; }
+  /* CHG v1.2.0: 모바일 과제 줄 정리 — 1줄 번호·유형 + 수정·펼치기, 2줄 과제명, 3줄 가중치·기록, 4줄 상위 과제. 모두 같은 왼쪽 선에 맞춤 */
+  .task__row { gap: 4px 10px; padding: 10px 8px 12px 14px; }
+  .task__row > * { order: 4; }
+  .task__row > .task__no, .task__row > .task__type, .task__row > :has(> .task__type) { order: 0; }
+  .task__row > .btn { order: 1; margin-left: auto; }
+  .task__row > .expander__toggle { order: 2; width: 36px; height: 36px; }
+  .task__row > .task__t { order: 3; flex: 1 1 100%; padding: 2px 0; }
+  .task__row > .task__up { order: 5; flex: 1 1 100%; }
+}
+
+/* CHG v1.2.0: 모바일 과제 매핑 — 줄마다 카드. 1줄 소속·유형, 2줄 과제명, 3줄 상위 과제 고르기(전체 폭), 4줄 팀 펼치기 */
+@media (max-width: 640px) {
+  .tbl.map-tbl td:nth-child(1) { grid-area: 1 / 1; font-size: var(--fs-sm); font-weight: var(--fw-bold); color: var(--c-muted); }
+  .tbl.map-tbl td:nth-child(3) { grid-area: 1 / 2; padding: 2px 6px; border-radius: var(--radius-sm); background: var(--c-surface); font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--c-text-2); }
+  .tbl.map-tbl td:nth-child(2) { grid-area: 2 / 1 / auto / -1; font-size: var(--fs-base); font-weight: var(--fw-heavy); color: var(--c-text); }
+  .tbl.map-tbl td:nth-child(4) { grid-area: 3 / 1 / auto / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 4px; font-size: var(--fs-sm); }
+  .tbl.map-tbl td:nth-child(4)::before { content: "상위 과제"; flex: 1 1 100%; font-size: var(--fs-xs); font-weight: var(--fw-bold); color: var(--c-muted); }
+  .map-tbl .map-cell { flex: 1 1 160px; min-width: 0; }
+  .map-tbl .map-sel { width: 100%; height: var(--h-control); }
+  .tbl.map-tbl td:nth-child(5) { grid-area: 4 / 1 / auto / -1; margin-top: 2px; }
+  .map-tbl .link-btn { min-height: 32px; }
+  .team-x__list { padding-left: 18px; }
+}
+
+/* CHG v1.2.0: 모바일 KPI 머리 — 과제 추가 버튼은 화면 폭, 규칙 안내는 여백 정리 */
+@media (max-width: 640px) {
+  .kpi .tabs { align-self: stretch; }
+  .ap-edit .input { width: 100%; margin-bottom: 4px; }
 }
