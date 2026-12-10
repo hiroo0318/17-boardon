@@ -2,6 +2,8 @@
  * 대화는 서버에 남지 않는다(전달 즉시 삭제). 메뉴를 옮겨도 이어지도록 이 브라우저 탭의 sessionStorage에만 두고,
  * 새로 고침·닫기·로그아웃 때 지운다. 모바일에서는 열지 않는다. */
 (function () {
+  /* AI 답의 마크다운 기호(**, #, `)를 걷어 평문으로 보인다 */
+  function plain(x) { return String(x || '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s+/gm, '').replace(/`([^`]+)`/g, '$1').replace(/^\s*[-*]\s+/gm, '· '); }
   var $ = function (id) { return document.getElementById(id); };
   var me = window.BoardonMe; if (!me) return;
   var KEY = 'boardon.ai.' + me.id;
@@ -35,7 +37,7 @@
       }
       var d = document.createElement('div'); d.className = 'aip__msg' + (m.who === 'me' ? ' aip__msg--me' : '') + (m.kind === 'error' ? ' aip__msg--error' : '');
       var w = document.createElement('span'); w.className = 'aip__who'; w.textContent = m.who === 'me' ? '나' : 'AI';
-      var t = document.createElement('p'); t.textContent = m.text; t.style.whiteSpace = 'pre-wrap';
+      var t = document.createElement('p'); t.textContent = m.who === 'me' ? m.text : plain(m.text); t.style.whiteSpace = 'pre-wrap';
       d.appendChild(w); d.appendChild(t); log.appendChild(d);
     }
     function render() {
