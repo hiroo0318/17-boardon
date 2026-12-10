@@ -148,3 +148,16 @@ body.has-aip .page { flex-basis: 0; min-width: 0; }
 .aps-note { margin: 8px 0 12px; font-size: var(--fs-md); line-height: 1.6; }
 .aps-h { margin: 14px 0 6px; font-size: var(--fs-md); font-weight: 700; }
 #aiPanelSetup code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92em; background: var(--c-bg-sub, #f3f3f6); padding: 1px 5px; border-radius: 4px; word-break: break-all; user-select: all; }
+
+/* CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 */
+.ai-conn__btns { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin: 10px 0 6px; }
+.aip__setup .ai-conn__btns .btn { flex: 1 1 100%; }
+.ai-conn__msg:empty { display: none; }
+.ai-conn__msg { margin: 4px 0 8px; font-size: var(--fs-sm); }
+.aip__howto { color: var(--c-primary-text); text-decoration: underline; text-underline-offset: 2px; font-size: var(--fs-sm); }
+
+/* CHG v1.3.0: 역할별 한 줄 메뉴 — 설정 묶음 머리 */
+.gnb__menu--set { margin-top: var(--sp-4); padding-top: var(--sp-3); border-top: 1px solid var(--c-line); }
+.gnb__group { padding: 0 12px 2px; font-size: var(--fs-xs); font-weight: var(--fw-heavy); color: var(--c-faint); }
+/* CHG v1.3.0: 위클리 메뉴가 하나로 합쳐져, 역할에 따라 가는 화면이 달라도 아이콘은 같게 */
+.gnb__link:is([href$="team-weekly.html"], [href$="division-weekly.html"], [href$="company.html"]) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'/%3E%3C/svg%3E"); }

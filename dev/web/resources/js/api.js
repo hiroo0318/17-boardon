@@ -71,7 +71,24 @@
     mdw: function (s) { var d = D.parse(s); return D.md(d) + '(' + DAYS[d.getDay()] + ')'; },
     hm: function (ts) { var d = new Date(ts); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); },
     weekName: function (ws) { var th = D.add(ws, 3); return (th.getMonth() + 1) + '월 ' + Math.ceil(th.getDate() / 7) + '주차'; },
-    weekLabel: function (ws) { return D.weekName(ws) + ' (' + D.md(ws) + '~' + D.md(D.add(ws, 6)) + ')'; }
+    weekLabel: function (ws) { return D.weekName(ws) + ' (' + D.md(ws) + '~' + D.md(D.add(ws, 6)) + ')'; },
+    /* 주 이동(퍼블 1.3.0) — ‹ ›는 한 주, « »는 4주, 이번 주가 아니면 '이번 주로'. o: { get, set, max(없으면 제한 없음), reload } */
+    bindWeekNav: function (o) {
+      function go(step) {
+        var w = step === 0 ? D.weekStart(D.today()) : D.add(o.get(), step * 7), m = o.max && o.max();
+        if (m && +w > +m) w = m;
+        o.set(w); o.reload();
+      }
+      [['weekPrev4', -4], ['weekPrev', -1], ['weekNext', 1], ['weekNext4', 4], ['weekToday', 0]].forEach(function (x) {
+        var b = document.getElementById(x[0]); if (b) b.addEventListener('click', function () { go(x[1]); });
+      });
+    },
+    syncWeekNav: function (ws, max) {
+      var atMax = max != null && +ws >= +max, cur = +ws === +D.weekStart(D.today());
+      ['weekNext', 'weekNext4'].forEach(function (id) { var b = document.getElementById(id); if (b) b.disabled = atMax; });
+      var t = document.getElementById('weekToday'); if (t) t.hidden = cur;
+      var l = document.getElementById('weekLabel'); if (l) l.textContent = D.weekLabel(ws);
+    }
   };
 
   window.Boardon = { rpc: rpc, login: login, logout: logout, me: me, requireLogin: requireLogin, date: D,

@@ -136,7 +136,7 @@
     var w = S.w, isPast = +S.week < +D.weekStart(D.today());
     document.body.classList.toggle('is-past-week', isPast);
     $('#weekLabel').textContent = D.weekLabel(S.week);
-    $('#weekNext').disabled = !isPast;
+    D.syncWeekNav(S.week, D.weekStart(D.today()));
     var note = $('#weekPast');
     if (!note) { note = el('span', 'chip chip--empty week__past', '지난 주 · 읽기만'); note.id = 'weekPast'; $('#weekNav').appendChild(note); }
     note.hidden = !isPast;
@@ -267,8 +267,7 @@
   function init() {
     initFilter();
     $('#teamSel').addEventListener('change', function () { S.team = this.value; load().catch(fail); });
-    $('#weekPrev').addEventListener('click', function () { S.week = D.add(S.week, -7); load().catch(fail); });
-    $('#weekNext').addEventListener('click', function () { S.week = D.add(S.week, 7); load().catch(fail); });
+    D.bindWeekNav({ get: function () { return S.week; }, set: function (w) { S.week = w; }, max: function () { return D.weekStart(D.today()); }, reload: function () { load().catch(fail); } });
     document.addEventListener('click', function (e) {
       var o = e.target.closest('.orig-btn'); if (!o) return;
       var t = o.parentNode.querySelector('.orig'); t.hidden = !t.hidden; o.setAttribute('aria-expanded', String(!t.hidden));

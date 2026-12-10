@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>본부 위클리 — 보드온</title>
-<link rel="stylesheet" href="resources/css/reset.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/base.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/app.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/weekly.css?v=1.2.0">
-<script src="resources/js/common.js?v=1.2.0" defer></script>
-<script src="resources/js/config.js?v=1.2.0" defer></script>
-<script src="resources/js/api.js?v=1.2.0" defer></script>
-<script src="resources/js/shell.js?v=1.2.0" defer></script>
-<script src="resources/js/ai-panel.js?v=1.2.0" defer></script>
-<script src="resources/js/division-weekly.js?v=1.2.0" defer></script>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/weekly.css?v=1.3.0">
+<script src="resources/js/common.js?v=1.3.0" defer></script>
+<script src="resources/js/config.js?v=1.3.0" defer></script>
+<script src="resources/js/api.js?v=1.3.0" defer></script>
+<script src="resources/js/shell.js?v=1.3.0" defer></script>
+<script src="resources/js/ai-panel.js?v=1.3.0" defer></script>
+<script src="resources/js/division-weekly.js?v=1.3.0" defer></script>
 </head>
 <body>
 <div class="app">
@@ -22,28 +22,18 @@
   <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
   <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
   <div class="gnb__body" id="gnbBody">
-  <div class="gnb__areas" role="tablist" aria-label="영역">
-    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="true">업무</button>
-    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="false">업무 구조</button>
-    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="false">관리</button>
-  </div>
-  <button type="button" class="gnb__back" hidden>지금 화면: 업무 › 본부 위클리 — 돌아가기</button>
-  <div class="gnb__menu" data-area="work">
+  <!-- 역할별 한 줄 메뉴(퍼블 1.3.0) — 위클리·KPI 주소와 설정 묶음은 shell.js가 역할에 맞춤 -->
+  <div data-area="work" class="gnb__menu">
     <a class="gnb__link" href="board.html">내 업무</a>
-    <a class="gnb__link" href="my-weekly.html">내 위클리</a>
-    <a class="gnb__link" href="team-weekly.html">팀 위클리</a>
-    <a class="gnb__link" href="division-weekly.html" aria-current="page">본부 위클리</a>
-    <a class="gnb__link" href="company.html">전사 정리</a>
+    <a class="gnb__link" href="division-weekly.html" aria-current="page">위클리</a>
+    <a class="gnb__link" href="kpi-personal.html">KPI · 과제</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
   </div>
-  <div class="gnb__menu" data-area="struct" hidden>
-    <a class="gnb__link" href="kpi-division.html">KPI · 과제</a>
-    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
-  </div>
-  <div class="gnb__menu" data-area="admin" hidden>
+  <div data-area="work" class="gnb__menu gnb__menu--set">
+    <span class="gnb__group">설정</span>
+    <a class="gnb__link" href="structure.html">업무 구조 설정</a>
     <a class="gnb__link" href="accounts.html">계정 · 조직</a>
-    <a class="gnb__link" href="ai-connect.html">AI 연동</a>
   </div>
-  <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
   <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
   <div class="gnb__user">
     <span class="gnb__avatar" aria-hidden="true">이</span>
@@ -61,7 +51,7 @@
     <h1 class="page-title">본부 위클리</h1>
     <div class="pick" id="divPick">
       <select class="select pick__sel" id="divSel" aria-label="본부"></select>
-      <div class="week" id="weekNav" data-live><button type="button" class="btn btn--icon" id="weekPrev" aria-label="이전 주">‹</button><span class="week__label" id="weekLabel"></span><button type="button" class="btn btn--icon" id="weekNext" aria-label="다음 주">›</button></div>
+      <div class="week" id="weekNav" data-live><button type="button" class="btn btn--icon" id="weekPrev4" aria-label="한 달 전" title="한 달 전(4주)">«</button><button type="button" class="btn btn--icon" id="weekPrev" aria-label="이전 주">‹</button><span class="week__label" id="weekLabel"></span><button type="button" class="btn btn--icon" id="weekNext" aria-label="다음 주">›</button><button type="button" class="btn btn--icon" id="weekNext4" aria-label="한 달 뒤" title="한 달 뒤(4주)">»</button><button type="button" class="btn btn--sm" id="weekToday" hidden>이번 주로</button></div>
     </div>
     <div class="page-head__end view-only">
       <span class="confirmed" id="confirmInfo" hidden><span class="chip chip--ok">확정</span> <span id="confirmWho"></span> · 전사 정리 반영 <button type="button" class="btn btn--sm" id="unconfirmBtn" hidden>확정 취소</button></span>
@@ -69,6 +59,7 @@
       <button type="button" class="btn btn--primary" id="confirmBtn" hidden>본부 위클리 확정</button>
     </div>
   </header>
+  <nav class="tabs wk-tabs" id="wkTabs" aria-label="위클리 범위"><a href="my-weekly.html">개인</a><a href="team-weekly.html">팀</a><a href="division-weekly.html" aria-current="page">본부</a><a href="company.html">전사</a></nav>
 
   <div class="notice notice--info edit-only" hidden>본부장 수정 중 — 고친 내용은 이 본부 위클리와 위(전사 정리)로만 반영됩니다. 팀 위클리·팀원 카드는 바뀌지 않습니다.</div>
   <div class="notice" id="notReady" hidden></div>
@@ -141,7 +132,7 @@
 <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
 <aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
   <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
-  <div class="aip__setup" id="aiSetup" hidden><p>내 PC의 연결 프로그램에 닿지 않아요. AI 창을 쓰려면 준비가 필요해요.</p><ol><li>내 PC의 CLI에 본인 계정으로 로그인</li><li>CLI에 보드온 MCP 등록</li><li>연결 프로그램 실행</li><li>메일·Jira를 불러오려면 CLI에 메일·Jira 로컬 MCP 연결</li></ol><a class="btn btn--sm" href="ai-connect.html">AI 연동에서 준비하기</a></div>
+  <div class="aip__setup" id="aiSetup" hidden></div>
   <div class="aip__log" id="aiLog" aria-live="polite"></div>
   <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
 </aside>

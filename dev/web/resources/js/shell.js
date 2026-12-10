@@ -2,6 +2,10 @@
 (function () {
   var KPI_PAGE = { member: 'kpi-personal.html', team_lead: 'kpi-team.html', division_head: 'kpi-division.html',
                    ceo: 'kpi-company.html', admin: 'kpi-company.html' };
+  /* 위클리는 메뉴 하나 — 역할의 기본 범위로 들어가고, 화면 위 범위 탭으로 옮긴다(퍼블 1.3.0) */
+  var WEEKLY_PAGE = { member: 'my-weekly.html', team_lead: 'team-weekly.html', division_head: 'division-weekly.html',
+                      ceo: 'company.html', admin: 'my-weekly.html' };
+  var WEEKLY = ['my-weekly.html', 'team-weekly.html', 'division-weekly.html', 'company.html'];
 
   var me = Boardon.requireLogin();
   window.BoardonMe = me;
@@ -21,6 +25,14 @@
       if (/^kpi-/.test(href)) a.setAttribute('href', KPI_PAGE[me.role]);          // 'KPI · 과제'는 본인 KPI로
       if (href === 'structure.html' && ['member', 'team_lead', 'admin'].indexOf(me.role) < 0) a.hidden = true;
       if (href === 'accounts.html' && me.role !== 'admin') a.hidden = true;
+      if (WEEKLY.indexOf(href) >= 0 && a.closest('.gnb')) {                     // 위클리 메뉴 → 역할의 기본 범위
+        if (WEEKLY.indexOf(location.pathname.split('/').pop()) >= 0) a.setAttribute('aria-current', 'page');
+        a.setAttribute('href', WEEKLY_PAGE[me.role]);
+      }
+    });
+    /* 설정 묶음 — 보일 메뉴가 없으면(본부장·대표) 묶음째 숨김 */
+    document.querySelectorAll('.gnb__menu--set').forEach(function (m) {
+      m.hidden = !m.querySelector('.gnb__link:not([hidden])');
     });
     var logo = document.querySelector('.gnb__logo');
     if (logo) logo.setAttribute('href', Boardon.firstPage(me.role));

@@ -9,6 +9,37 @@
 .search__sel, .search__date { width: auto; }
 .search .select, .search .input { border-color: var(--c-border); }
 
+/* CHG v1.3.0: 빠른 추가 — 제목 줄 바로 아래 한 줄(구분·제목·과제·추가)과 그 아래 미리보기 줄. 좁은 폭에서는 제목·추가가 윗줄, 구분·과제가 아랫줄 */
+.qlog { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-3); border: 1px solid var(--c-primary-line); border-radius: var(--radius-xl); background: var(--c-surface); box-shadow: var(--shadow-card); }
+.qlog__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.qlog__kind { flex: none; }
+.qlog__kind span { height: 40px; padding: 0 var(--sp-4); }
+.qlog__in { flex: 4 1 280px; display: flex; align-items: center; gap: 10px; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid var(--c-border-strong); border-radius: var(--radius-lg); background: var(--c-surface); cursor: text; }
+.qlog__in:hover { border-color: var(--c-border-dash); }
+.qlog__in:focus-within { border-color: var(--c-primary); box-shadow: 0 0 0 3px var(--c-focus); }
+.qlog__plus { font-size: 18px; color: var(--c-primary-text); }
+.qlog__in input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; font-size: var(--fs-base); font-weight: var(--fw-bold); color: var(--c-text); }
+.qlog__in input::placeholder { font-weight: 400; color: var(--c-faint); }
+.qlog__in input:focus { outline: none; }
+.qlog__kpi { flex: 1 1 200px; max-width: 300px; height: 48px; border-color: var(--c-border); }
+.qlog__add { flex: none; height: 48px; padding: 0 var(--sp-5); font-size: var(--fs-base); }
+.qlog__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px var(--sp-3); padding: 0 2px; font-size: var(--fs-sm); color: var(--c-muted); }
+.qlog__hint { flex: 1 1 280px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; min-height: 22px; }
+.qlog__pv { font-weight: var(--fw-bold); color: var(--c-text-2); }
+.qlog__today { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qlog__today b { font-weight: 800; color: var(--c-primary-text); }
+/* CHG v1.3.0: 한 일을 오늘·어제·그 전으로 묶는 머리 */
+.day-head { display: flex; align-items: center; gap: 6px; padding: 6px 4px 0; font-size: var(--fs-sm); font-weight: var(--fw-heavy); color: var(--c-text-2); }
+.day-head span { font-weight: 400; color: var(--c-muted); }
+@media (max-width: 900px) {
+  .qlog__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "in in add" "kind kpi kpi"; }
+  .qlog__in { grid-area: in; }
+  .qlog__add { grid-area: add; padding: 0 var(--sp-4); }
+  .qlog__kind { grid-area: kind; }
+  .qlog__kind span { padding: 0 var(--sp-3); }
+  .qlog__kpi { grid-area: kpi; max-width: none; }
+}
+
 /* 넓은 화면: 보기 전환을 제목 줄 오른쪽 끝으로 올려 한 줄을 아낌 */
 @media (min-width: 1280px) {
   #board { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-2); align-items: center; align-content: start; }
@@ -61,6 +92,32 @@
   .card__grip { display: none; }
   .card.is-plan[draggable="true"] { padding-left: var(--sp-4); }
 }
+/* CHG v1.3.0: 계획 카드 완료 체크 — 제목 앞 ○를 한 번 눌러 한 일로. 한 일 카드의 완료 표시와 같은 자리, 누름 영역은 28px(모바일 40px) */
+.card__main { position: relative; }
+.card.is-plan .card__title { padding-left: 29px; }
+.card__check { position: absolute; left: -5px; top: -1px; z-index: 1; width: 28px; height: 28px; border-radius: 50%; }
+.card__check::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border: 2px solid var(--c-faint); border-radius: 50%; background: var(--c-surface); transition: border-color .15s ease, background-color .15s ease; }
+.card__check::after { content: ""; position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--c-ok); opacity: 0; transition: opacity .15s ease; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.card__check:hover::before, .card__check:focus-visible::before { border-color: var(--c-ok-dot); background: var(--c-ok-soft); }
+.card__check:hover::after, .card__check:focus-visible::after { opacity: 1; }
+.card__check:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 0; }
+@media (max-width: 900px), (hover: none) {
+  .card__check { left: -11px; top: -7px; width: 40px; height: 40px; }
+}
+/* CHG v1.3.0: 한 일 카드의 완료 표시도 버튼 — 다시 누르면 계획으로 되돌림(올리면 빈 동그라미로 바뀌어 되돌린다는 것을 보임) */
+.card.is-done .card__main .card__title::before, .card.is-done .card__main .card__title::after { content: none; }
+.card.is-done .card__check::before { border-color: var(--c-ok-dot); background: var(--c-ok-dot); }
+.card.is-done .card__check::after { background: #fff; opacity: 1; }
+@media (hover: hover) {
+  .card.is-done .card__check:hover::before { border-color: var(--c-faint); background: var(--c-surface); }
+  .card.is-done .card__check:hover::after { opacity: 0; }
+}
+/* 새로 생기거나 옮겨진 카드·줄을 잠깐 표시 */
+@keyframes cardFlash { 0%, 30% { background: var(--c-primary-soft); border-color: var(--c-accent); } 100% { background: var(--c-surface); border-color: var(--c-border); } }
+@keyframes rowFlash { 0%, 30% { background: var(--c-primary-soft); } 100% { background: transparent; } }
+.card.is-flash { animation: cardFlash 1.4s ease-out; }
+.list-tbl tr.is-flash td { animation: rowFlash 1.4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .card.is-flash, .list-tbl tr.is-flash td { animation: none; } .card__check::before, .card__check::after { transition: none; } }
 .card__title { margin: 0 -5px; padding: 1px 5px; border-radius: var(--radius-sm); font-size: var(--fs-lg); font-weight: var(--fw-heavy); line-height: 1.45; cursor: text; }
 .card__title:hover { background: var(--c-row); }
 .card__title[contenteditable="true"] { outline: 2px solid var(--c-primary); background: var(--c-surface); }
@@ -73,14 +130,6 @@
 .card__src a { color: var(--c-primary-text); font-weight: var(--fw-bold); text-decoration: underline; text-decoration-color: var(--c-primary-line); text-underline-offset: 2px; }
 .carry-chip { position: relative; }
 .carry-chip__pop { position: absolute; left: 0; top: 28px; z-index: 3; padding: 8px 12px; border-radius: var(--radius); background: var(--c-text); color: #fff; font-size: var(--fs-sm); white-space: nowrap; box-shadow: var(--shadow-raise); }
-
-.quick { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border-radius: var(--radius-lg); border: 1px dashed var(--c-border-dash); color: var(--c-muted); cursor: text; }
-.quick__plus { font-size: 18px; color: var(--c-primary-text); }
-.quick input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; font-size: var(--fs-md); color: var(--c-text); }
-.quick input::placeholder { color: var(--c-muted); }
-.quick input:focus { outline: none; }
-.quick:hover { background: rgba(255, 255, 255, .6); }
-.quick:focus-within { border-style: solid; border-color: var(--c-primary); background: var(--c-surface); box-shadow: 0 0 0 3px var(--c-focus); }
 
 .list-tbl { min-width: 1000px; }
 .kind { padding: 2px 6px; border-radius: var(--radius-sm); font-size: var(--fs-xs); font-weight: var(--fw-heavy); }
@@ -107,6 +156,14 @@
 .weekly-pick { display: flex; flex-direction: column; gap: 4px; padding: var(--sp-3) 14px; border-radius: var(--radius); background: var(--c-primary-tint); }
 .weekly-pick .check { font-size: var(--fs-md); color: var(--c-text); font-weight: var(--fw-heavy); }
 .weekly-pick__hint { padding-left: 22px; font-size: var(--fs-sm); color: var(--c-muted); }
+
+/* CHG v1.3.0: 카드 패널의 상세 항목 접기 */
+.more { display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: 44px; padding: 0 var(--sp-3); border: 1px dashed var(--c-border-dash); border-radius: var(--radius-lg); background: var(--c-surface); font-size: var(--fs-md); font-weight: var(--fw-heavy); color: var(--c-text-2); text-align: left; white-space: nowrap; }
+.more:hover { border-color: var(--c-accent); color: var(--c-primary-text); }
+.more[aria-expanded="true"] { border-style: solid; }
+.more__caret { flex: none; width: 14px; font-size: 13px; color: var(--c-muted); }
+.more__sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: var(--fs-sm); font-weight: 400; color: var(--c-muted); }
+.more__body { display: flex; flex-direction: column; gap: var(--sp-4); }
 
 .carry-list { display: flex; flex-direction: column; gap: var(--sp-2); }
 .carry-item { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 10px 14px; border-radius: var(--radius-lg); border: 1px solid var(--c-border); cursor: pointer; }
@@ -150,4 +207,49 @@
   .col__hint { order: 3; flex: 1 1 100%; }
   .grid2 { grid-template-columns: minmax(0, 1fr); }
   .span2 { grid-column: auto; }
+}
+
+/* CHG v1.3.0: 계획·한 일 열의 높이를 같게 맞춤 */
+.cols { align-items: stretch; }
+
+/* CHG v1.3.0: 완료 체크를 동그란 라디오 모양에서 작은 버튼 모양으로 — 흰 바탕·옅은 선·옅은 체크, 한 일은 진한 초록 채움 대신 옅은 초록 바탕 */
+.card__check::before { width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 1px solid var(--c-border-strong); border-radius: 6px; background: var(--c-surface); box-shadow: 0 1px 2px rgba(30, 30, 35, .08); }
+.card__check::after { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; background: var(--c-border-dash); opacity: 1; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 13px no-repeat; }
+.card__check:hover::before, .card__check:focus-visible::before { border-color: var(--c-accent); background: var(--c-primary-soft); }
+.card__check:hover::after, .card__check:focus-visible::after { background: var(--c-primary); opacity: 1; }
+.card.is-done .card__check::before { border-color: #bfe3d8; background: var(--c-ok-soft); }
+.card.is-done .card__check::after { background: var(--c-ok); opacity: 1; }
+@media (hover: hover) {
+  .card.is-done .card__check:hover::before { border-color: var(--c-border-strong); background: var(--c-surface); }
+  .card.is-done .card__check:hover::after { background: var(--c-border-dash); opacity: 1; }
+}
+
+/* CHG v1.3.0: 계획·한 일 카드의 가로 줄을 맞춤 — 한 일 열의 날짜 묶음 머리만큼 계획 열에도 같은 높이의 머리 줄을 두고, 카드 높이를 같게 함(2칸 배치일 때만) */
+.card__meta { min-height: 26px; }
+@media (min-width: 901px) {
+  #planCol > .col__head { order: -2; }
+  .cols:has(#doneCol > .day-head) #planCol::before { content: "남은 계획"; order: -1; display: flex; align-items: center; min-height: 26px; padding: 6px 4px 0; font-size: var(--fs-sm); font-weight: var(--fw-heavy); line-height: 1.5; color: var(--c-text-2); }
+}
+
+/* CHG v1.3.0: 버튼 중요도 정리 — 보라 채움은 화면의 주 동작인 빠른 추가 '추가' 하나만. 나머지는 회색·흰 바탕으로 낮춤 */
+/* 2순위: 검색 — 회색 채움 */
+#searchGo { background: var(--c-surface-3); border-color: transparent; color: var(--c-text); font-weight: var(--fw-heavy); }
+#searchGo:hover { background: var(--c-border); color: var(--c-text); }
+/* 2순위: 이월하기 — 주황 안내 안에서는 흰 바탕 + 주황 선, 지난 주에 두기는 글자만 */
+#carryOpen { background: var(--c-surface); border-color: var(--c-warm-line); color: var(--c-warm); font-weight: var(--fw-heavy); }
+#carryOpen:hover { background: #ffe6d5; border-color: var(--c-warm-dot); color: var(--c-warm); }
+.carry .carry__keep { background: transparent; border-color: transparent; color: var(--c-warm); font-weight: var(--fw-medium); text-decoration: underline; text-underline-offset: 3px; }
+.carry .carry__keep:hover { background: #ffe6d5; }
+/* 3순위: 열 머리의 추가 버튼 — 흰 바탕 + 회색 글자 */
+.col__add { background: var(--c-surface); border-color: var(--c-border); color: var(--c-text-2); }
+.col__add:hover { background: var(--c-surface); border-color: var(--c-accent); color: var(--c-primary-text); }
+.list-add .btn--soft { border-color: var(--c-border); color: var(--c-text-2); }
+/* 상태 표시: 주간 반영 켜짐은 회색 바탕에 진한 글자, 체크만 보라 */
+.card__weekly:has(input:checked) { background: var(--c-surface-3); color: var(--c-text); }
+/* 정보 태그: 카드의 과제 태그는 옅은 회색 바탕 */
+.card .chip--kpi { background: var(--c-row); color: var(--c-text-2); }
+/* 보기 전환: 고른 쪽은 회색 바탕에 진한 글자 */
+#board > .toolbar .seg button[aria-pressed="true"] { background: var(--c-surface-3); color: var(--c-text); }
+@media (max-width: 640px) {
+  .carry .carry__keep { text-decoration: none; border-color: var(--c-warm-line); }
 }

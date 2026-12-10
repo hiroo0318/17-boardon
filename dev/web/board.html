@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>내 업무 — 보드온</title>
-<link rel="stylesheet" href="resources/css/reset.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/base.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/app.css?v=1.2.0">
-<link rel="stylesheet" href="resources/css/board.css?v=1.2.0">
-<script src="resources/js/common.js?v=1.2.0" defer></script>
-<script src="resources/js/config.js?v=1.2.0" defer></script>
-<script src="resources/js/api.js?v=1.2.0" defer></script>
-<script src="resources/js/shell.js?v=1.2.0" defer></script>
-<script src="resources/js/ai-panel.js?v=1.2.0" defer></script>
-<script src="resources/js/board.js?v=1.2.0" defer></script>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/board.css?v=1.3.0">
+<script src="resources/js/common.js?v=1.3.0" defer></script>
+<script src="resources/js/config.js?v=1.3.0" defer></script>
+<script src="resources/js/api.js?v=1.3.0" defer></script>
+<script src="resources/js/shell.js?v=1.3.0" defer></script>
+<script src="resources/js/ai-panel.js?v=1.3.0" defer></script>
+<script src="resources/js/board.js?v=1.3.0" defer></script>
 </head>
 <body>
 <div class="app">
@@ -22,26 +22,17 @@
   <!-- CHG v1.1.0: 좁은 폭에서 왼쪽 메뉴를 상단 바와 접는 메뉴로 바꿈 -->
   <button type="button" class="gnb__toggle" aria-expanded="false" aria-controls="gnbBody">메뉴</button>
   <div class="gnb__body" id="gnbBody">
-  <div class="gnb__areas" role="tablist" aria-label="영역">
-    <button type="button" class="gnb__area" role="tab" data-area="work" aria-selected="true">업무</button>
-    <button type="button" class="gnb__area" role="tab" data-area="struct" aria-selected="false">업무 구조</button>
-    <button type="button" class="gnb__area" role="tab" data-area="admin" aria-selected="false">관리</button>
-  </div>
-  <button type="button" class="gnb__back" hidden>지금 화면: 업무 › 내 업무 — 돌아가기</button>
-  <div class="gnb__menu" data-area="work">
+  <!-- 역할별 한 줄 메뉴(퍼블 1.3.0) — 위클리·KPI 주소와 설정 묶음은 shell.js가 역할에 맞춤 -->
+  <div data-area="work" class="gnb__menu">
     <a class="gnb__link" href="board.html" aria-current="page">내 업무</a>
-    <a class="gnb__link" href="my-weekly.html">내 위클리</a>
-    <a class="gnb__link" href="team-weekly.html">팀 위클리</a>
-    <a class="gnb__link" href="division-weekly.html">본부 위클리</a>
-    <a class="gnb__link" href="company.html">전사 정리</a>
-  </div>
-  <div class="gnb__menu" data-area="struct" hidden>
+    <a class="gnb__link" href="my-weekly.html">위클리</a>
     <a class="gnb__link" href="kpi-personal.html">KPI · 과제</a>
-    <a class="gnb__link" href="structure.html">업무군 · 프로젝트</a>
+    <a class="gnb__link" href="ai-connect.html">AI 가져오기</a>
   </div>
-  <div class="gnb__menu" data-area="admin" hidden>
+  <div data-area="work" class="gnb__menu gnb__menu--set">
+    <span class="gnb__group">설정</span>
+    <a class="gnb__link" href="structure.html">업무 구조 설정</a>
     <a class="gnb__link" href="accounts.html">계정 · 조직</a>
-    <a class="gnb__link" href="ai-connect.html">AI 연동</a>
   </div>
   <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
   <button type="button" class="gnb__ai" id="aiToggle" aria-expanded="false" aria-controls="aiPanel">AI 창</button>
@@ -60,17 +51,41 @@
   <header class="page-head">
     <h1 class="page-title">내 업무</h1>
     <div class="week" id="weekNav">
+      <!-- CHG v1.3.0: 주 이동을 넓힘 — ‹ ›는 한 주씩 제한 없이, « »는 한 달(4주)씩, 벗어나면 이번 주로 버튼 -->
+      <button type="button" class="btn btn--icon" id="monthPrev" aria-label="한 달 전" title="한 달 전(4주)">«</button>
       <button type="button" class="btn btn--icon" id="weekPrev" aria-label="이전 주">‹</button>
-      <span class="week__label" id="weekLabel">11월 4주차 (11/23~11/29)</span>
+      <span class="week__label" id="weekLabel"></span>
       <button type="button" class="btn btn--icon" id="weekNext" aria-label="다음 주">›</button>
+      <button type="button" class="btn btn--icon" id="monthNext" aria-label="한 달 뒤" title="한 달 뒤(4주)">»</button>
     </div>
     <span class="badge-now" id="weekNow">이번 주</span>
+    <button type="button" class="btn btn--sm" id="weekToday" hidden>이번 주로</button>
     <div class="page-head__end">
       <a class="btn" id="importBtn" href="import.html">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>업무 가져오기
       </a>
     </div>
   </header>
+
+  <!-- CHG v1.3.0: 빠른 추가를 열 맨 아래에서 화면 맨 위로 올림 — 제목만 적으면 날짜·과제·주간 반영이 채워지고, 과제는 제목을 보고 고름(마커 25를 이어받음) -->
+  <section class="qlog" id="quickLog" aria-label="빠른 추가">
+    <div class="qlog__row">
+      <div class="seg qlog__kind" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="qKind" value="plan"><span>계획</span></label>
+        <label><input type="radio" name="qKind" value="done" checked><span>한 일</span></label>
+      </div>
+      <label class="qlog__in">
+        <span aria-hidden="true" class="qlog__plus">+</span>
+        <input id="qTitle" placeholder="오늘 한 일을 적고 Enter (예: 주간 회의 참석)" aria-label="빠른 추가 제목" aria-describedby="qHint" autocomplete="off" enterkeyhint="done">
+      </label>
+      <select class="select qlog__kpi" id="qKpi" aria-label="과제"><option value="auto">과제 자동 연결</option><option value="">과제 미연결</option></select>
+      <button type="button" class="btn btn--primary qlog__add" id="qAdd">추가</button>
+    </div>
+    <div class="qlog__foot">
+      <p class="qlog__hint" id="qHint">제목만 적으면 날짜·과제·주간 반영은 자동이에요. 끝에 ‘어제’나 요일을 붙이면 그 날짜로 적혀요.</p>
+      <span class="qlog__today" id="qToday">오늘 <span id="qTodayD"></span> · 한 일 <b id="qTodayN">0</b>건</span>
+    </div>
+  </section>
 
   <div class="search" id="searchBar" role="search">
     <label class="search__kw">
@@ -113,34 +128,27 @@
   </section>
 
   <div class="box box--dashed empty" id="emptyBox" hidden>
-    <span class="empty__txt"><b>이 주에 기록한 업무가 없습니다.</b><span class="muted">아래 빠른 추가로 적거나, AI 앱에서 올릴 수 있어요.</span></span>
-    <a class="btn btn--sm" href="ai-connect.html">AI 연동 설정</a>
+    <span class="empty__txt"><b>이 주에 기록한 업무가 없습니다.</b><span class="muted">위 빠른 추가로 적거나, AI 앱에서 올릴 수 있어요.</span></span>
+    <!-- CHG v1.3.0: 메뉴 이름이 'AI 가져오기'로 바뀐 데 맞춰 화면 안의 'AI 연동' 이름도 바꿈 -->
+    <a class="btn btn--sm" href="ai-connect.html">AI 가져오기 설정</a>
   </div>
   <div class="box noresult" id="noResult" hidden>찾는 카드가 없습니다. 검색 조건을 바꾸거나 검색을 지워 보세요.</div>
 
   <!-- 카드형 -->
   <div class="cols" id="cardView">
     <section class="col" id="planCol" aria-label="계획">
-      <h2 class="col__head">계획<span class="col__count" id="planCount">3</span><span class="col__hint">체크 → 다음 주 계획</span>
+      <h2 class="col__head">계획<span class="col__count" id="planCount">3</span><span class="col__hint">끝나면 ✓ 버튼을 눌러 한 일로</span>
         <button type="button" class="btn btn--soft btn--sm col__add" id="addPlan">+ 계획 추가</button></h2>
 
 
 
-      <label class="quick" id="planQuick">
-        <span aria-hidden="true" class="quick__plus">+</span>
-        <input placeholder="새 계획 — 끝에 요일을 붙이면 목표일 (예: 회의록 정리 금)" aria-label="계획 빠른 추가">
-      </label>
     </section>
 
     <section class="col col--done" id="doneCol" aria-label="한 일">
-      <h2 class="col__head">한 일<span class="col__count" id="doneCount">3</span><span class="col__hint">체크 → 이번 주 한 일</span>
+      <h2 class="col__head">한 일<span class="col__count" id="doneCount">3</span><span class="col__hint">주간 반영을 켠 카드가 위클리에 올라가요</span>
         <button type="button" class="btn btn--soft btn--sm col__add" id="addDone">+ 한 일 작성</button></h2>
       <div class="drop-hint" id="dropHint" hidden>여기에 놓으면 한 일로 옮겨져요</div>
 
-      <label class="quick" id="doneQuick">
-        <span aria-hidden="true" class="quick__plus">+</span>
-        <input placeholder="한 일 — 입력 후 Enter" aria-label="한 일 빠른 추가">
-      </label>
     </section>
   </div>
 
@@ -161,17 +169,11 @@
 <aside class="panel" id="cardPanel" role="dialog" aria-modal="true" aria-labelledby="cardPanelTitle" hidden>
   <div class="panel__head"><b class="panel__title" id="cardPanelTitle">업무 카드</b><button type="button" class="btn--icon" data-ui-close="cardPanel" aria-label="닫기">✕</button></div>
   <div class="panel__body">
-    <div class="grid2">
-      <div class="field" id="fKind"><span class="field__label">구분</span>
-        <div class="seg" role="radiogroup" aria-label="구분">
-          <label><input type="radio" name="fKind" value="plan" checked><span>계획</span></label>
-          <label><input type="radio" name="fKind" value="done"><span>한 일</span></label>
-        </div>
-      </div>
-      <div class="field" id="fGroup"><label class="field__label" for="fGroupSel">업무군</label>
-        <select class="select" id="fGroupSel">
-          <option>기획·개발</option><option>영업·제휴</option><option>운영·정산·CS</option><option>스탭·지원</option>
-        </select>
+    <!-- CHG v1.3.0: 기본 항목(구분·제목·업무 내역·과제·날짜·주간 반영)만 먼저 보이고, 업무군·프로젝트·Action plan·관련 링크는 상세 항목에 접음 -->
+    <div class="field" id="fKind"><span class="field__label">구분</span>
+      <div class="seg" role="radiogroup" aria-label="구분">
+        <label><input type="radio" name="fKind" value="plan" checked><span>계획</span></label>
+        <label><input type="radio" name="fKind" value="done"><span>한 일</span></label>
       </div>
     </div>
     <div class="field" id="fTitle">
@@ -180,30 +182,39 @@
       <label class="field__label" for="fBody">업무 내역</label>
       <textarea class="textarea" id="fBody" rows="3"></textarea>
     </div>
-    <div class="tint grid2" id="fWgFields">
+    <div class="field" id="fKpi"><label class="field__label" for="fKpiSel">과제</label>
+      <select class="select" id="fKpiSel"><option value="">과제 미연결</option></select>
+      <!-- CHG v1.3.0: 과제 추천 받기 버튼 없이 제목을 보고 바로 고름 — 새 카드는 추천을 채워 두고, 이미 있는 카드는 과제 미연결일 때만 추천을 보임 -->
+      <p class="field__hint" id="fKpiAuto" hidden>제목을 보고 골랐어요. 다르면 바꿔 주세요.</p>
+      <button type="button" class="chip chip--ok rec" id="kpiRec" hidden>추천 · 과제 2 업무관리 PoC 시연 — 이 과제로</button>
+      <!-- 추천은 규칙(제목 낱말 ↔ 과제 이름) — AI 추천의 실행 계정·경로는 미정(02 ⑯) -->
+      <p class="field__hint" id="fKpiNone" hidden>아직 과제가 없어요 — <a href="kpi-personal.html">내 KPI에서 과제 만들기 ›</a></p>
     </div>
     <div class="grid2">
       <div class="field" id="fDate"><label class="field__label" for="fDateIn" id="fDateLabel">목표일</label><input type="date" class="input" id="fDateIn" value="2026-11-24"><div class="date-reason" id="fDateReason" hidden><span class="field__hint" id="fDateOld">기존 목표일(11/20)은 기록에 남아요.</span><input class="input" id="fDateReasonIn" placeholder="변경 사유 (선택)" aria-label="목표일 변경 사유"></div></div>
       <div class="field" id="fStatus"><label class="field__label" for="fStatusSel">상태</label>
         <select class="select" id="fStatusSel"><option>예정</option><option>진행중</option><option>회신대기</option><option>확인필요</option><option>검토중</option><option>보류</option><option>이슈</option></select></div>
     </div>
-    <div class="field" id="fKpi"><label class="field__label" for="fKpiSel">과제</label>
-      <div class="row">
-        <select class="select" id="fKpiSel"><option value="">과제 미연결</option></select>
-        <button type="button" class="btn btn--sm" id="kpiRecommend" hidden>과제 추천 받기</button>
-      </div>
-      <button type="button" class="chip chip--ok rec" id="kpiRec" hidden>추천 · 과제 2 업무관리 PoC 시연 — 이 과제로</button>
-      <!-- DEMO: 추천은 제목에 'PoC'가 있으면 과제 2를 고른다 | 교체: 요청자 계정으로 AI 추천 호출(TBD: 실행 계정·경로) -->
-      <p class="field__hint" id="fKpiNone" hidden>아직 과제가 없어요 — <a href="kpi-personal.html">내 KPI에서 과제 만들기 ›</a></p>
-      <select class="select" id="fApSel" aria-label="Action plan"><option value="">Action plan (선택)</option></select>
-    </div>
-    <div class="field" id="fLinks"><label class="field__label" for="fLinkIn">관련 링크</label>
-      <div class="row"><input class="input" id="fLinkIn" placeholder="Jira 티켓 번호(SWB-15) 또는 주소"><button type="button" class="btn btn--sm" id="fLinkAdd">연결</button></div>
-      <div class="links" id="fLinkList"></div>
-    </div>
     <div class="tint weekly-pick" id="fWeekly">
       <label class="check"><input type="checkbox" id="fWeeklyIn" checked>주간 반영 — 위클리에 올림</label>
       <span class="weekly-pick__hint">체크하면 팀장 등 소속 직책자가 위클리에서 이 카드의 업무 내역·관련 링크까지 봅니다.</span>
+    </div>
+    <button type="button" class="more" id="fMoreBtn" aria-expanded="false" aria-controls="fMore"><span class="more__caret" aria-hidden="true">▸</span>상세 항목<span class="more__sub">업무군 · 프로젝트 · Action plan · 관련 링크</span></button>
+    <div class="more__body" id="fMore" hidden>
+      <div class="field" id="fGroup"><label class="field__label" for="fGroupSel">업무군</label>
+        <select class="select" id="fGroupSel">
+          <option>기획·개발</option><option>영업·제휴</option><option>운영·정산·CS</option><option>스탭·지원</option>
+        </select>
+      </div>
+      <div class="tint grid2" id="fWgFields">
+      </div>
+      <div class="field" id="fAp"><label class="field__label" for="fApSel">Action plan</label>
+        <select class="select" id="fApSel"><option value="">Action plan (선택)</option></select>
+      </div>
+      <div class="field" id="fLinks"><label class="field__label" for="fLinkIn">관련 링크</label>
+        <div class="row"><input class="input" id="fLinkIn" placeholder="Jira 티켓 번호(SWB-15) 또는 주소"><button type="button" class="btn btn--sm" id="fLinkAdd">연결</button></div>
+        <div class="links" id="fLinkList"></div>
+      </div>
     </div>
   </div>
   <div class="panel__foot" id="cardPanelActions">
@@ -243,7 +254,7 @@
 <!-- CHG v1.2.0: 모든 화면 왼쪽 메뉴 아래에 AI 창 열기 버튼 추가(오른쪽에 붙는 채팅 창, PC만) -->
 <aside class="aip" id="aiPanel" aria-labelledby="aiTitle" hidden>
   <div class="aip__head"><b class="aip__title" id="aiTitle">AI 창</b><button type="button" class="btn btn--sm btn--ghost" id="aiClose">닫기</button></div>
-  <div class="aip__setup" id="aiSetup" hidden><p>내 PC의 연결 프로그램에 닿지 않아요. AI 창을 쓰려면 준비가 필요해요.</p><ol><li>내 PC의 CLI에 본인 계정으로 로그인</li><li>CLI에 보드온 MCP 등록</li><li>연결 프로그램 실행</li><li>메일·Jira를 불러오려면 CLI에 메일·Jira 로컬 MCP 연결</li></ol><a class="btn btn--sm" href="ai-connect.html">AI 연동에서 준비하기</a></div>
+  <div class="aip__setup" id="aiSetup" hidden></div>
   <div class="aip__log" id="aiLog" aria-live="polite"></div>
   <form class="aip__form" id="aiForm"><textarea class="textarea" id="aiInput" rows="2" placeholder="한 일·계획을 자유롭게 적어 보내세요" aria-label="AI에게 보낼 말"></textarea><button type="submit" class="btn btn--primary">보내기</button></form>
 </aside>

@@ -6,12 +6,19 @@
   var HOW = { direct: '직접 작성', quick: '빠른 추가', mcp: 'AI에서 올림', import: '업무 가져오기', recurring: '반복 업무' };
   var SRC = { sent_mail: '보낸 메일', recv_mail: '받은 메일', jira: 'Jira', wiki: '위키' };
   var STATUS_CLS = { '진행중': 'status--doing', '회신대기': 'status--wait', '이슈': 'status--issue' };
+  var DAYS = '일월화수목금토';
+  var TIP = {
+    done: '제목만 적으면 날짜·과제·주간 반영은 자동이에요. 끝에 ‘어제’나 요일을 붙이면 그 날짜로 적혀요.',
+    plan: '제목만 적으면 과제·주간 반영은 자동이에요. 끝에 ‘내일’이나 요일을 붙이면 그 날이 목표일이 돼요.'
+  };
+  var HOLD = { done: '오늘 한 일을 적고 Enter (예: 주간 회의 참석)', plan: '새 계획을 적고 Enter (예: 회의록 정리 금)' };
+  var HOLD_NARROW = { done: '오늘 한 일 적기', plan: '새 계획 적기' };
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var board, plan, done, drag = null;
   var S = { week: null, cards: [], tasks: [], structure: null, projects: [], searching: false, view: 'card',
-            editing: null, pendingLinks: [], origDate: '' };
+            editing: null, pendingLinks: [], origDate: '', kpiTouched: false, moreOpen: false, flash: null };
 
   /* ───── 날짜 ───── */
   function today() { var d = new Date(); d.setHours(0, 0, 0, 0); return d; }
@@ -25,6 +32,7 @@
   function weekName(ws) { var th = addDays(ws, 3); return (th.getMonth() + 1) + '월 ' + Math.ceil(th.getDate() / 7) + '주차'; }
   function weekLabel(ws) { return weekName(ws) + ' (' + md(ws) + '~' + md(addDays(ws, 6)) + ')'; }
   function cardDate(c) { return c.kind === 'plan' ? c.target_date : c.done_date; }
+  function mdw(d) { return md(d) + '(' + DAYS[d.getDay()] + ')'; }
 
   function taskLabel(id) {
     var t = S.tasks.find(function (x) { return x.id === id; });
@@ -53,7 +61,10 @@
       '<div class="card__top"><span class="card__proj"></span><span class="card__wk" hidden></span>' +
       '<label class="check card__weekly"><input type="checkbox">주간 반영</label>' +
       '<button type="button" class="btn--icon card__open" aria-label="카드 열기">›</button></div>' +
-      '<div class="card__title" tabindex="0"></div><div class="card__meta"></div>';
+      '<div class="card__main"><button type="button" class="card__check"></button><div class="card__title" tabindex="0"></div></div><div class="card__meta"></div>';
+    var ck = $('.card__check', a), lbl = c.kind === 'plan' ? '완료 — 한 일로 옮기기' : '계획으로 되돌리기';
+    ck.setAttribute('aria-label', lbl); ck.title = lbl;
+    if (S.flash === c.id) a.classList.add('is-flash');
     $('.card__proj', a).textContent = c.key_value || '';
     if (S.searching) { var wk = $('.card__wk', a); wk.hidden = false; wk.textContent = '· ' + weekName(weekStart(parseIso(cardDate(c)))); }
     $('.card__weekly', a).title = HINT;
@@ -87,7 +98,7 @@
       '<td>' + md(c.target_date) + carry + '</td><td class="c-done">' + (c.kind === 'done' ? md(c.done_date) : '') + '</td>' +
       '<td class="c-kpi' + (c.task_id ? '' : ' muted') + '"></td>' +
       '<td><input type="checkbox" class="row-weekly" aria-label="주간 반영" title="' + HINT + '"' + (c.weekly_include ? ' checked' : '') + '></td>' +
-      '<td class="c-move">' + (c.kind === 'plan' ? '<button type="button" class="btn btn--sm row-done">한 일로</button>' : '') + '</td>';
+      '<td class="c-move">' + (c.kind === 'plan' ? '<button type="button" class="btn btn--sm row-done">한 일로</button>' : '<button type="button" class="btn btn--sm btn--ghost row-plan">계획으로</button>') + '</td>';
     $('.row-title', tr).textContent = c.title;
     $('.c-key', tr).textContent = c.key_value || '';
     if (c.kind === 'plan') $('.status', tr).textContent = c.status;
@@ -96,12 +107,28 @@
   }
 
   function render() {
-    $$('.card', board).forEach(function (x) { x.remove(); });
+    $$('.card, .day-head', board).forEach(function (x) { x.remove(); });
     var list = S.cards.slice();
     var plans = list.filter(function (c) { return c.kind === 'plan'; }).sort(function (a, b) { return a.target_date < b.target_date ? -1 : 1; });
     var dones = list.filter(function (c) { return c.kind === 'done'; }).sort(function (a, b) { return a.done_date < b.done_date ? -1 : 1; });
-    plans.forEach(function (c) { plan.insertBefore(makeCard(c), $('#planQuick')); });
-    dones.forEach(function (c) { done.insertBefore(makeCard(c), $('#doneQuick')); });
+    plans.forEach(function (c) { plan.appendChild(makeCard(c)); });
+    /* 한 일은 오늘·어제·그 전으로 묶는다(검색 중에는 묶지 않음, 02 ⑤) */
+    var tIso = iso(today()), yIso = iso(addDays(today(), -1));
+    function dayKey(c) { return c.done_date === tIso ? 0 : c.done_date === yIso ? 1 : 2; }
+    if (!S.searching) dones.sort(function (a, b) { return dayKey(a) - dayKey(b) || (a.done_date < b.done_date ? 1 : a.done_date > b.done_date ? -1 : 0); });
+    var lastKey = -1, names = ['오늘 ' + mdw(today()), '어제 ' + mdw(addDays(today(), -1)), '그 전'];
+    dones.forEach(function (c) {
+      var k = dayKey(c);
+      if (!S.searching && k !== lastKey) {
+        var h = document.createElement('div'); h.className = 'day-head'; h.textContent = names[k] + ' ';
+        var n = document.createElement('span'); n.textContent = dones.filter(function (x) { return dayKey(x) === k; }).length + '건';
+        h.appendChild(n); done.appendChild(h); lastKey = k;
+      }
+      done.appendChild(makeCard(c));
+    });
+    S.flash = null;
+    $('#qTodayD').textContent = mdw(today());
+    $('#qTodayN').textContent = dones.filter(function (c) { return c.done_date === tIso; }).length;
     var body = $('#listBody'); body.innerHTML = '';
     plans.concat(dones).forEach(function (c) { body.appendChild(makeRow(c)); });
 
@@ -113,7 +140,7 @@
     $('#searchCount').textContent = list.length;
     $('#noResult').hidden = !(S.searching && list.length === 0);
     $('#emptyBox').hidden = S.searching || list.length > 0;
-    $('#planQuick').hidden = S.searching; $('#doneQuick').hidden = S.searching;
+    $('#quickLog').hidden = S.searching;
   }
 
   function applyView() {
@@ -124,7 +151,9 @@
     $('#listView').hidden = !isList; $('#listAdd').hidden = !isList || S.searching;
     $('#searchResult').hidden = !S.searching;
     $('#weekNav').hidden = S.searching; $('#weekStats').hidden = S.searching;
-    $('#weekNow').hidden = S.searching || +S.week !== +weekStart(today());
+    var isNow = +S.week === +weekStart(today());
+    $('#weekNow').hidden = S.searching || !isNow;
+    $('#weekToday').hidden = S.searching || isNow;
     $('#weekLabel').textContent = weekLabel(S.week);
   }
 
@@ -175,11 +204,17 @@
     catch (e) { fail(e); await reload(); }
   }
 
-  async function moveToDone(id) {
-    try { await Boardon.rpc('move_card', { p_id: id, p_to: 'done', p_source: '계획에서 이동' }); UI.toast('한 일로 옮겼어요'); }
-    catch (e) { fail(e); }
-    await reload();
+  /* ○ 한 번으로 한 일로, 알림의 '되돌리기'로 바로 되돌림. 한 일의 ✓를 다시 누르면 계획으로(02 ⑦㊳) */
+  async function move(id, to, quiet) {
+    try { await Boardon.rpc('move_card', { p_id: id, p_to: to, p_source: '계획에서 이동' }); }
+    catch (e) { fail(e); await reload(); return false; }
+    S.flash = id; await reload();
+    if (quiet) return true;
+    if (to === 'done') UI.toast('한 일로 옮겼어요', { label: '되돌리기', run: function () { move(id, 'plan', true); } });
+    else UI.toast('계획으로 되돌렸어요', { label: '다시 한 일로', run: function () { move(id, 'done', true); } });
+    return true;
   }
+  function moveToDone(id) { return move(id, 'done'); }
 
   /* ───── 끌어 옮기기 ───── */
   function initDrag() {
@@ -225,29 +260,81 @@
     });
   }
 
-  /* ───── 빠른 추가 — 끝 단어가 오늘·내일·모레·요일이면 날짜로 ───── */
-  function parse(v) {
-    var w = v.trim().split(/\s+/), last = w[w.length - 1], d = today(), rel = { '오늘': 0, '내일': 1, '모레': 2 }, days = '일월화수목금토';
-    if (w.length > 1 && Object.prototype.hasOwnProperty.call(rel, last)) { d.setDate(d.getDate() + rel[last]); w.pop(); }
-    else if (w.length > 1 && last.length === 1 && days.indexOf(last) >= 0) {
-      /* 이번 주(월~일)의 그 요일 */
-      d = addDays(weekStart(today()), (days.indexOf(last) + 6) % 7); w.pop();
+  /* ───── 맨 위 빠른 추가 — 구분·제목·과제를 한 줄에서(02 ㉕). 끝 낱말이 날짜면 그 날로 ───── */
+  function parse(v, kind) {
+    var w = v.trim().split(/\s+/), last = w[w.length - 1], d = today(), hit = false;
+    var rel = kind === 'done' ? { '오늘': 0, '어제': -1, '그제': -2 } : { '오늘': 0, '내일': 1, '모레': 2 };
+    if (w.length > 1 && Object.prototype.hasOwnProperty.call(rel, last)) { d = addDays(d, rel[last]); hit = true; }
+    else if (w.length > 1 && last.length === 1 && DAYS.indexOf(last) >= 0) {
+      /* 한 일은 오늘이거나 가장 가까운 지난 그 요일, 계획은 오늘이거나 다가오는 그 요일 */
+      var diff = DAYS.indexOf(last) - d.getDay();
+      d = addDays(d, kind === 'done' ? (diff > 0 ? diff - 7 : diff) : (diff + 7) % 7); hit = true;
     }
+    if (hit) w.pop();
     return { title: w.join(' '), date: iso(d) };
   }
-  function initQuick() {
-    $$('.quick input').forEach(function (inp) {
-      inp.addEventListener('keydown', async function (e) {
-        if (e.key !== 'Enter' || !inp.value.trim() || e.isComposing || !S.structure) return;
-        e.preventDefault();
-        var p = parse(inp.value), isPlan = !!inp.closest('#planCol');
-        var body = { kind: isPlan ? 'plan' : 'done', work_group: S.structure.default_work_group, title: p.title, creation_method: 'quick' };
-        body[isPlan ? 'target_date' : 'done_date'] = p.date;
-        inp.value = '';
-        try { await Boardon.rpc('save_card', { p_id: null, p: body }); } catch (err) { fail(err); }
-        await reload();
-      });
+  /* 과제 추천 — 규칙: 과제 이름의 낱말(2자 이상)이 제목에 있으면 그 과제. AI 추천의 실행 계정·경로는 미정(02 ⑯) */
+  function recommend(title) {
+    var t = String(title || '').toLowerCase(), best = '', score = 0;
+    S.tasks.forEach(function (k) {
+      var n = 0;
+      String(k.name || '').toLowerCase().split(/[^0-9a-z가-힣]+/).forEach(function (w) { if (w.length >= 2 && t.indexOf(w) > -1) n += w.length; });
+      if (n > score) { score = n; best = k.id; }
     });
+    return best;
+  }
+  function quickKind() { return $('input[name="qKind"]:checked').value; }
+  function quickKpi(title) { var v = $('#qKpi').value; return v === 'auto' ? recommend(title) : v; }
+  function quickHold() {
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 900px)').matches;
+    $('#qTitle').placeholder = (narrow ? HOLD_NARROW : HOLD)[quickKind()];
+  }
+  function previewQuick() {
+    var v = $('#qTitle').value.trim(), kind = quickKind(), hint = $('#qHint');
+    quickHold();
+    if (!v) { hint.textContent = TIP[kind]; return; }
+    var p = parse(v, kind), k = quickKpi(p.title);
+    function chip(cls, text) { var x = document.createElement('span'); x.className = cls; x.textContent = text; hint.appendChild(x); }
+    hint.textContent = '';
+    chip('qlog__pv', '추가하면');
+    chip('chip', (kind === 'plan' ? '목표 ' : '완료 ') + mdw(parseIso(p.date)));
+    chip(k ? 'chip chip--kpi' : 'chip chip--empty', k ? taskLabel(k) : '과제 미연결 · 기타·일상 업무');
+    chip('chip', '주간 반영');
+  }
+  async function quickAdd() {
+    var inp = $('#qTitle'), v = inp.value.trim();
+    if (!v || !S.structure) { inp.focus(); return; }
+    var kind = quickKind(), p = parse(v, kind);
+    if (!p.title) { inp.focus(); return; }
+    var body = { kind: kind, work_group: S.structure.default_work_group, title: p.title, creation_method: 'quick',
+                 task_id: quickKpi(p.title) || null };
+    body[kind === 'plan' ? 'target_date' : 'done_date'] = p.date;
+    inp.value = ''; $('#qKpi').value = 'auto'; previewQuick(); inp.focus();
+    try {
+      var nc = await Boardon.rpc('save_card', { p_id: null, p: body });
+      S.flash = nc && nc.id;
+      /* 다른 주의 날짜면 그 주로 옮겨 보인다 */
+      var ws = weekStart(parseIso(p.date)); if (!S.searching && +ws !== +S.week) S.week = ws;
+      UI.toast(kind === 'plan' ? '계획에 추가했어요' : '한 일에 추가했어요');
+    } catch (err) { fail(err); }
+    await reload();
+  }
+  function fillQuickKpi() {
+    var s = $('#qKpi'); s.innerHTML = '';
+    s.appendChild(new Option('과제 자동 연결', 'auto'));
+    S.tasks.forEach(function (t) { s.appendChild(new Option('과제 ' + t.seq + ' · ' + t.name, t.id)); });
+    s.appendChild(new Option('과제 미연결', ''));
+    s.value = 'auto';
+  }
+  function initQuick() {
+    var inp = $('#qTitle');
+    inp.addEventListener('input', previewQuick);
+    inp.addEventListener('keydown', function (e) { if (e.key !== 'Enter' || e.isComposing) return; e.preventDefault(); quickAdd(); });
+    $('#qAdd').addEventListener('click', quickAdd);
+    $('#qKpi').addEventListener('change', previewQuick);
+    $$('input[name="qKind"]').forEach(function (r) { r.addEventListener('change', previewQuick); });
+    window.addEventListener('resize', quickHold);
+    previewQuick();
   }
 
   /* ───── 카드 패널 ───── */
@@ -330,8 +417,26 @@
     });
   }
 
+  /* 상세 항목(업무군·프로젝트·Action plan·관련 링크) 접기 — 이 화면에서 마지막 상태를 기억 */
+  function setMore(on) {
+    S.moreOpen = on;
+    $('#fMore').hidden = !on; $('#fMoreBtn').setAttribute('aria-expanded', String(on));
+    $('.more__caret', $('#fMoreBtn')).textContent = on ? '▾' : '▸';
+  }
+  /* 과제 추천 — 버튼 없이: 새 카드는 직접 고르기 전까지 추천을 채우고, 이미 있는 카드는 미연결일 때만 칩으로 */
+  function suggestKpi() {
+    var k = recommend($('#fTitleIn').value), sel = $('#fKpiSel'), rec = $('#kpiRec');
+    rec.hidden = true; $('#fKpiAuto').hidden = true;
+    if (!S.editing) {
+      if (S.kpiTouched) return;
+      if (sel.value !== k) { sel.value = k; fillActionItems(k, ''); }
+      $('#fKpiAuto').hidden = !k;
+    } else if (k && !sel.value) {
+      rec.textContent = '추천 · ' + taskLabel(k) + ' — 이 과제로'; rec.dataset.k = k; rec.hidden = false;
+    }
+  }
   function openPanel(c, kind) {
-    S.editing = c || null; S.pendingLinks = [];
+    S.editing = c || null; S.pendingLinks = []; S.kpiTouched = false;
     var k = c ? c.kind : kind;
     $('#cardPanelTitle').textContent = c ? '업무 카드' : (k === 'plan' ? '새 계획' : '새 한 일');
     setKind(k);
@@ -349,7 +454,12 @@
     fillActionItems(c ? c.task_id : '', c ? c.action_item_id : '');
     $('#fWeeklyIn').checked = c ? c.weekly_include : true;
     renderLinks(c);
+    /* 상세 항목에 값이 있으면 펼쳐서 보임 */
+    var filled = c && (c.action_item_id || (c.links || []).length || c.key_value);
+    setMore(S.moreOpen || !!filled);
+    suggestKpi();
     UI.open('cardPanel');
+    $('#fTitleIn').focus();
   }
 
   async function save() {
@@ -387,6 +497,8 @@
     $('#addDone').addEventListener('click', function () { openPanel(null, 'done'); });
     $$('#listAdd [data-add]').forEach(function (b) { b.addEventListener('click', function () { openPanel(null, b.getAttribute('data-add')); }); });
     board.addEventListener('click', function (e) {
+      var ck = e.target.closest('.card__check');
+      if (ck) { var cd = ck.closest('.card'); ck.disabled = true; move(cd.dataset.id, cd.classList.contains('is-plan') ? 'done' : 'plan'); return; }
       var o = e.target.closest('.card__open');
       if (o) { openPanel(byId(o.closest('.card').dataset.id)); return; }
       var r = e.target.closest('.row-title');
@@ -415,8 +527,12 @@
     $$('input[name="fKind"]').forEach(function (r) { r.addEventListener('change', function () { setKind(r.value); }); });
     /* 업무군을 바꾸면 항목이 바뀌고 이전 업무군 값은 저장하지 않는다(02 ㉓) */
     $('#fGroupSel').addEventListener('change', function () { renderWgFields(WG_CODE[this.value], null); });
-    $('#fKpiSel').addEventListener('change', function () { fillActionItems(this.value, ''); });
-    $('#fTitleIn').addEventListener('input', function () { this.removeAttribute('aria-invalid'); });
+    $('#fKpiSel').addEventListener('change', function () { S.kpiTouched = true; $('#fKpiAuto').hidden = true; $('#kpiRec').hidden = true; fillActionItems(this.value, ''); });
+    $('#fTitleIn').addEventListener('input', function () { this.removeAttribute('aria-invalid'); suggestKpi(); });
+    $('#fMoreBtn').addEventListener('click', function () { setMore($('#fMore').hidden); });
+    $('#kpiRec').addEventListener('click', function () {
+      $('#fKpiSel').value = this.dataset.k; S.kpiTouched = true; this.hidden = true; fillActionItems(this.dataset.k, '');
+    });
     $('#fLinkAdd').addEventListener('click', async function () {
       var v = $('#fLinkIn').value.trim(); if (!v) return;
       var isJira = /^[A-Z][A-Z0-9]+-\d+$/.test(v);
@@ -483,10 +599,14 @@
       $('#searchKw').value = ''; $('#searchProj').value = ''; $('#searchFrom').value = ''; $('#searchTo').value = '';
       loadWeek().catch(fail);
     });
-    $('#weekNext').addEventListener('click', function () { S.week = addDays(S.week, 7); loadWeek().catch(fail); });
-    $('#weekPrev').addEventListener('click', function () { S.week = addDays(S.week, -7); loadWeek().catch(fail); });
+    /* ‹ ›는 한 주씩, « »는 4주씩 제한 없이, 이번 주가 아니면 '이번 주로'(02 ②) */
+    [['weekPrev', -7], ['weekNext', 7], ['monthPrev', -28], ['monthNext', 28]].forEach(function (x) {
+      $('#' + x[0]).addEventListener('click', function () { S.week = addDays(S.week, x[1]); loadWeek().catch(fail); });
+    });
+    $('#weekToday').addEventListener('click', function () { S.week = weekStart(today()); loadWeek().catch(fail); });
     $('#listBody').addEventListener('click', function (e) {
-      var b = e.target.closest('.row-done'); if (b) moveToDone(b.closest('tr').dataset.id);
+      var b = e.target.closest('.row-done'); if (b) { b.disabled = true; move(b.closest('tr').dataset.id, 'done'); }
+      var pb = e.target.closest('.row-plan'); if (pb) { pb.disabled = true; move(pb.closest('tr').dataset.id, 'plan'); }
     });
   }
 
@@ -499,7 +619,7 @@
     try {
       var r = await Promise.all([Boardon.rpc('my_tasks'), Boardon.rpc('my_structure'), Boardon.rpc('my_projects')]);
       S.tasks = r[0]; S.structure = r[1]; S.projects = r[2];
-      fillSearchProj();
+      fillSearchProj(); fillQuickKpi(); previewQuick();
       await loadWeek();
     } catch (e) { fail(e); }
   });

@@ -1,6 +1,6 @@
 /* 로그인(SW-WB-01-00) — 사이트 계정 인증, 역할별 첫 화면으로 이동 */
 (function () {
-  var ROLE_LABEL = { member: '담당자', team_lead: '팀장', division_head: '본부장', ceo: '대표', admin: '관리자' };
+  var ROLE_LABEL = { member: '담당자', team_lead: '팀장', division_head: '본부장', ceo: '대표이사', admin: '관리자' };
   var ROLE_ORDER = ['member', 'team_lead', 'division_head', 'ceo', 'admin'];
 
   function $(id) { return document.getElementById(id); }

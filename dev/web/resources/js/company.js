@@ -17,7 +17,7 @@
   function render() {
     var w = S.w, confirmed = w.divisions.filter(function (d) { return d.confirmed_at; });
     $('#weekLabel').textContent = D.weekLabel(S.week);
-    $('#weekNext').disabled = +S.week >= +S.latest;
+    D.syncWeekNav(S.week, D.weekStart(D.today()));   // 기본은 최근 정리된 주, 다음 주로는 이번 주까지(07 ①)
 
     /* ⑥ 본부 확정 현황 */
     var dc = $('#divConfirm'); dc.innerHTML = '';
@@ -118,8 +118,7 @@
 
   document.addEventListener('DOMContentLoaded', async function () {
     if (!window.BoardonMe) return;
-    $('#weekPrev').addEventListener('click', function () { S.week = D.add(S.week, -7); load().catch(fail); });
-    $('#weekNext').addEventListener('click', function () { S.week = D.add(S.week, 7); load().catch(fail); });
+    D.bindWeekNav({ get: function () { return S.week; }, set: function (w) { S.week = w; }, max: function () { return D.weekStart(D.today()); }, reload: function () { load().catch(fail); } });
     $('#retrySum').addEventListener('click', requestSummary);
     $('#regenBtn').addEventListener('click', requestSummary);
     try {

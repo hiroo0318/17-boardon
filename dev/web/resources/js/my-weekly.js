@@ -42,7 +42,7 @@
     $('#weekLabel').textContent = D.weekLabel(ws);
     /* 다음 주는 아직 정리할 것이 없어 이번 주까지만 */
     var isPast = +ws < +D.weekStart(D.today());
-    $('#weekNext').disabled = !isPast;
+    D.syncWeekNav(ws, D.weekStart(D.today()));
     /* 지난 주는 정리된 그대로 읽기만(04 ①) */
     var note = $('#weekPast');
     if (!note) { note = el('span', 'chip chip--empty week__past', '지난 주 · 읽기만'); note.id = 'weekPast'; $('#weekNav').appendChild(note); }
@@ -89,8 +89,7 @@
   document.addEventListener('DOMContentLoaded', async function () {
     if (!window.BoardonMe) return;
     S.week = D.weekStart(D.today());
-    $('#weekPrev').addEventListener('click', function () { go(-7); });
-    $('#weekNext').addEventListener('click', function () { go(7); });
+    D.bindWeekNav({ get: function () { return S.week; }, set: function (w) { S.week = w; }, max: function () { return D.weekStart(D.today()); }, reload: function () { load().catch(function (e) { UI.toast(e.message); }); } });
     try { S.tasks = await Boardon.rpc('my_tasks'); await load(); }
     catch (e) { UI.toast(e.message); }
   });

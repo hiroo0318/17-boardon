@@ -22,7 +22,9 @@
     lastFocus = document.activeElement;
     ensureScrim().hidden = false;
     el.hidden = false;
-    var first = el.querySelector('[autofocus], input:not([type="checkbox"]), select, textarea, button');
+    var shown = document.getElementById('uiToast'); if (shown) shown.hidden = true; // CHG v1.3.0: 떠 있던 알림이 패널 아래쪽 버튼을 가리지 않게
+    /* CHG v1.3.0: [autofocus] 칸이 있으면 그 칸부터 — 전에는 문서 순서상 앞에 있는 닫기 버튼에 초점이 갔음 */
+    var first = el.querySelector('[autofocus]') || el.querySelector('input:not([type="checkbox"]), select, textarea, button');
     if (first) first.focus();
   }
 
@@ -35,7 +37,8 @@
   }
 
   var toastTimer = null;
-  function toast(msg) {
+  /* CHG v1.3.0: action({ label, run })을 주면 알림 안에 실행 버튼을 두고 6초 동안 보인다(예: 되돌리기) */
+  function toast(msg, action) {
     var t = document.getElementById('uiToast');
     if (!t) {
       t = document.createElement('div');
@@ -44,7 +47,13 @@
     }
     t.textContent = msg; t.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+    if (action && action.label && typeof action.run === 'function') {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'toast__act'; b.textContent = action.label;
+      b.addEventListener('click', function () { clearTimeout(toastTimer); t.hidden = true; action.run(); });
+      t.appendChild(b);
+    }
+    toastTimer = setTimeout(function () { t.hidden = true; }, action ? 6000 : 2200);
   }
 
   /* 펼치기: [data-expand="대상 id"] 버튼이 대상의 hidden을 바꾼다 */
@@ -91,7 +100,8 @@
       if (t) { pick(t.getAttribute('data-area')); return; }
       if (e.target.closest('.gnb__back')) pick(home);
     });
-    pick(home);
+    /* CHG v1.3.0: 영역 탭이 없어져 메뉴 묶음(설정 포함)을 모두 보인다 — 영역 탭이 있을 때만 다른 영역 메뉴를 숨김 */
+    if (gnb.querySelector('.gnb__area')) pick(home);
   }
 
   document.addEventListener('click', function (e) {
@@ -119,30 +129,59 @@
 
   document.addEventListener('DOMContentLoaded', initGnb);
 
-  /* 위클리 화면 주 이동 — 지난 주는 정리된 그대로 읽기만(확정·수정 버튼 숨김), 다음 주는 이번 주까지 */
+  /* CHG v1.3.0: 위클리 주 이동을 내 업무와 같게 — ‹ ›는 한 주씩, « »는 4주씩, 이번 주가 아니면 이번 주로 버튼(다음 주로는 이번 주까지) */
+  /* 지난 주는 정리된 그대로 읽기만(확정·수정 버튼 숨김). 주 이름은 그 주 목요일이 속한 달의 몇째 주 */
   function initWeekNav() {
+    var TODAY = new Date(2026, 10, 24); // DEMO: 오늘을 11/24로 고정 | 교체: 서버 기준 오늘 날짜
+    function md(d) { return (d.getMonth() + 1) + '/' + d.getDate(); }
+    function weekLabel(off) {
+      var mon = new Date(TODAY); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7 + off * 7);
+      var sun = new Date(mon); sun.setDate(mon.getDate() + 6);
+      var thu = new Date(mon); thu.setDate(mon.getDate() + 3);
+      return (thu.getMonth() + 1) + '월 ' + Math.ceil(thu.getDate() / 7) + '주차 (' + md(mon) + '~' + md(sun) + ')';
+    }
     Array.prototype.slice.call(document.querySelectorAll('.week')).forEach(function (w) {
       if (w.closest('#board') || w.hasAttribute('data-live')) return; // 보드·실데이터 연결 화면은 각 화면 JS가 맡는다
-      var btns = w.querySelectorAll('button'), label = w.querySelector('.week__label');
-      if (btns.length < 2 || !label) return;
-      var cur = label.textContent, past = '11월 3주차 (11/16~11/22)';
+      var label = w.querySelector('.week__label'), btn = {};
+      if (!label || !w.querySelector('[data-wk]')) return;
+      Array.prototype.slice.call(w.querySelectorAll('[data-wk]')).forEach(function (b) { btn[b.getAttribute('data-wk')] = b; });
+      var off = 0;
       var note = document.createElement('span');
       note.className = 'chip chip--empty week__past'; note.textContent = '지난 주 · 읽기만'; note.hidden = true;
       w.appendChild(note);
-      function go(isPast) {
-        label.textContent = isPast ? past : cur;
-        document.body.classList.toggle('is-past-week', isPast);
-        note.hidden = !isPast;
-        btns[0].disabled = isPast; btns[1].disabled = !isPast;
+      function go(to, quiet) {
+        off = Math.min(0, to);
+        var past = off < 0;
+        label.textContent = weekLabel(off);
+        document.body.classList.toggle('is-past-week', past);
+        note.hidden = !past;
+        btn['1'].disabled = !past; btn['4'].disabled = !past;
+        btn['0'].hidden = !past;
+        if (past && !quiet) toast('지난 주 위클리예요 — 정리된 그대로 읽기만 해요'); // DEMO: 내용은 이번 주 예시 그대로 | 교체: 그 주 확정본 조회
       }
-      btns[0].addEventListener('click', function () { go(true); toast('지난 주 위클리예요 — 정리된 그대로 읽기만 해요'); }); // DEMO: 내용은 이번 주 예시 그대로 | 교체: 지난 주 확정본 조회
-      btns[1].addEventListener('click', function () { go(false); });
-      go(false);
+      Object.keys(btn).forEach(function (k) {
+        btn[k].addEventListener('click', function () { go(k === '0' ? 0 : off + Number(k)); });
+      });
+      go(0, true);
     });
   }
   document.addEventListener('DOMContentLoaded', initWeekNav);
 
   /* 비밀번호 변경은 shell.js, AI 창은 ai-panel.js(실데이터) */
+
+  /* CHG v1.3.0: 연결 프로그램 켜기·Mac/Windows 받기 — AI 창 안내와 AI 가져오기 화면에서 같은 버튼 */
+  document.addEventListener('click', function (e) {
+    var on = e.target.closest('[data-ai-on]'), get = e.target.closest('[data-ai-get]');
+    if (!on && !get) return;
+    var box = (on || get).closest('.ai-conn'), msg = box && box.querySelector('[data-ai-msg]');
+    if (get) { toast(get.getAttribute('data-ai-get') + '용 연결 프로그램을 받아요'); return; } // DEMO: 받지 않고 알림만 | 교체: 운영체제별 설치 파일 내려받기
+    on.disabled = true;
+    if (msg) msg.textContent = '연결 프로그램을 켜는 중이에요…';
+    setTimeout(function () {
+      on.disabled = false;
+      if (msg) msg.textContent = '16초 안에 연결되지 않았어요. 연결 프로그램이 설치돼 있지 않다면 Mac용 또는 Windows용을 받아 설치해 주세요.';
+    }, 16000); // DEMO: 늘 연결되지 않은 것으로 본다 | 교체: 설치된 연결 프로그램을 켜고 16초 안에 연결되면 대화로, 아니면 받기 안내
+  });
 
   window.UI ={ open: open, close: close, toast: toast, expandAll: expandAll, setExpanded: setExpanded };
 })();

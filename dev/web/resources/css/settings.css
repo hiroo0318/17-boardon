@@ -141,3 +141,6 @@
   .keyrow > .btn { flex: 1 1 0; height: 40px; }
   .org__add { width: 100%; height: 40px; }
 }
+/* CHG v1.3.0: 사이트 AI 창 준비를 연결 프로그램 상태·켜기·Mac/Windows 받기와 설치 4단계(받아서 설치·처음 열기·연결 키 넣기·Claude Code 로그인)로 바꿈 */
+.ai-conn__state { margin: 0; font-size: var(--fs-md); }
+.ai-conn__state b { color: var(--c-danger); }
