@@ -30,14 +30,16 @@
     return w;
   }
   /* boardon:// 주소로 내 PC의 연결 프로그램을 켠다(설치돼 있을 때만). 켜졌는지는 사이트 연결 상태로 확인 */
+  /* 정식 서명이 없어 macOS가 처음(새 버전마다) 막는다 — 막혔을 때 할 일 */
+  var MAC_BLOCKED = "Mac에서 '열지 않음' 창이 뜨면 '완료'를 누르고, 시스템 설정 › 개인정보 보호 및 보안 아래쪽의 '그래도 열기'를 누르세요(처음과 새 버전마다 한 번).";
   function launch(note, onOnline) {
     window.location.href = 'boardon://open';
-    note.hidden = false; note.textContent = '켜는 중이에요… 브라우저가 열지 물으면 열기를 누르세요.';
+    note.hidden = false; note.textContent = '켜는 중이에요… 브라우저가 열지 물으면 열기를 누르세요.' + (IS_WIN ? '' : ' ' + MAC_BLOCKED);
     var n = 0, t = setInterval(async function () {
       n++; var on = false;
       try { on = (await Boardon.rpc('chat_status')).online; } catch (e) { /* 다음에 */ }
       if (on) { clearInterval(t); note.textContent = '켜졌어요.'; if (onOnline) onOnline(); }
-      else if (n >= 8) { clearInterval(t); note.textContent = '켜지지 않았어요. 처음이면 연결 프로그램을 받아 설치하세요.'; }
+      else if (n >= 8) { clearInterval(t); note.textContent = '켜지지 않았어요. ' + (IS_WIN ? '' : MAC_BLOCKED + ' ') + '처음이면 연결 프로그램을 받아 설치하세요.'; }
     }, 2000);
   }
   /* 연결 프로그램 버전(caps의 ver=) — 0.2.1부터 보낸다. 없으면 과제 추천 가능(suggest) 여부로 0.2.0·그 이전을 가늠 */
@@ -96,6 +98,7 @@
       b.addEventListener('click', function () { launch(note, function () { checkPc(); }); });
       setup.appendChild(b); setup.appendChild(note);
       setup.appendChild(el('p', 'aip__sub', '처음이면 받아서 설치하세요.'));
+      if (!IS_WIN) setup.appendChild(el('p', 'muted aip__note', MAC_BLOCKED));
       setup.appendChild(dlLinks());
       var g = el('a', 'aip__guide', '설치·설정 방법 보기'); g.href = 'ai-connect.html#aiPanelSetup'; setup.appendChild(g);
     })();
