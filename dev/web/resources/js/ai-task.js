@@ -23,6 +23,7 @@
   async function checkPc() {
     try {
       var st = await call('chat_status'); A.online = !!st.online; A.caps = st.caps || ''; A.cliOk = st.cli_ok;
+      if (window.BoardonConnector) await BoardonConnector.ready;
       A.old = !!(window.BoardonConnector && BoardonConnector.verInfo(A.caps).block);   // 최소 버전보다 낮음
     }
     catch (e) { A.online = false; }

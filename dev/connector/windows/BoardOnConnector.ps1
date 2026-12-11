@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$VERSION = '0.2.1'
+$VERSION = '0.2.2'
 $SITE_URL = 'https://17-boardon-web.vercel.app'
 # 공개 값(사이트 config.js와 같음 — secret key 아님)
 $DEF_SUPABASE = 'https://ultrjuxpudxlfllovcqq.supabase.co'
@@ -392,11 +392,36 @@ function Check-Job {
   Update-Icon
 }
 
+# ───── 새 버전 확인(사이트 downloads/version.json, 30분마다) — 기획자 결정 12/11: 최신이 아니면 무조건 업데이트 ─────
+$script:latest = $null; $script:minVer = $null; $script:toldVer = $null; $script:lastVerCheck = [datetime]::MinValue
+function Compare-Ver([string]$a, [string]$b) { try { return ([version]$a).CompareTo([version]$b) } catch { return 0 } }
+function Test-Outdated { return [bool]($script:latest -and (Compare-Ver $VERSION $script:latest) -lt 0) }
+function Test-MustUpdate { return [bool]($script:minVer -and (Compare-Ver $VERSION $script:minVer) -lt 0) }
+function Check-Version {
+  $script:lastVerCheck = Get-Date
+  try {
+    $r = Invoke-WebRequest -Uri ($SITE_URL + '/downloads/version.json') -UseBasicParsing -TimeoutSec 10 -Headers @{ 'Cache-Control' = 'no-cache' }
+    $o = $r.Content | ConvertFrom-Json
+    if ($o.latest) { $script:latest = [string]$o.latest; $script:minVer = [string]$o.min }
+    if ((Test-Outdated) -and $script:toldVer -ne $script:latest) {
+      $script:toldVer = $script:latest
+      Write-Log ('새 버전 ' + $script:latest + '이 있어요 — 메뉴의 ''새 버전 받기''로 업데이트하세요' + $(if (Test-MustUpdate) { ' (업데이트해야 AI 창을 쓸 수 있어요)' } else { '' }))
+    }
+    Update-Icon
+  } catch {}
+}
+function Get-Update {
+  Start-Process ($SITE_URL + '/downloads/boardon-connector-windows.zip')
+  $t = "1. 이 프로그램을 끝내요('예')`n2. 받은 파일을 오른쪽 클릭 › 속성 › '차단 해제' 체크 뒤 풀어요`n3. 풀린 파일을 쓰던 폴더에 덮어써요`n4. 폴더 안 'BoardOn Connector.vbs'를 두 번 눌러 다시 켜요`n`n연결 키와 설정은 그대로 남아 다시 넣지 않아도 돼요.`n`n지금 끝낼까요?"
+  if ([System.Windows.Forms.MessageBox]::Show($t, ('새 버전 ' + $script:latest + '을 받고 있어요'), 'YesNo', 'Information') -eq 'Yes') { Stop-App }
+}
+
 function Tick {
   if ($script:ticking -or -not $script:running) { return }
   $script:ticking = $true
   try {
     Check-Job
+    if (((Get-Date) - $script:lastVerCheck).TotalMinutes -gt 30) { Check-Version }
     $gap = if ($script:cliOk) { 300 } else { 30 }
     if (-not $script:job -and ((Get-Date) - $script:lastCliCheck).TotalSeconds -gt $gap) { Check-Cli; Update-Icon }
     try {
@@ -434,11 +459,12 @@ function Get-StatusLine {
   if ($script:lastErr) { return '연결 안 됨 — ' + $script:lastErr }
   if (-not $script:online) { return '연결하는 중…' }
   if ($script:job) { return 'AI 요청 처리 중…' }
+  if (Test-MustUpdate) { return '업데이트 필요 — 새 버전 ' + $script:latest + '을 받아 설치하세요' }
   if ($script:cliOk -eq $false) { if ($script:claudeExe) { return '연결됨 — Claude Code 로그인 필요' } else { return '연결됨 — Claude Code가 없어요' } }
   return '연결됨 — 사이트에서 AI 창을 쓸 수 있어요'
 }
 function Update-Icon {
-  $k = if ((Get-Problem $script:cfg) -or $script:lastErr -or $script:cliOk -eq $false) { 'warn' } elseif (-not $script:online) { 'wait' } elseif ($script:job) { 'work' } else { 'ok' }
+  $k = if ((Get-Problem $script:cfg) -or $script:lastErr -or $script:cliOk -eq $false -or ($script:online -and (Test-MustUpdate))) { 'warn' } elseif (-not $script:online) { 'wait' } elseif ($script:job) { 'work' } else { 'ok' }
   $script:tray.Icon = $ICON[$k]
   $t = '보드온 연결 — ' + (Get-StatusLine); if ($t.Length -gt 63) { $t = $t.Substring(0, 62) + '…' }
   $script:tray.Text = $t
@@ -528,6 +554,8 @@ function Build-Menu($menu) {
   $menu.Items.Clear()
   $h = Add-Item $menu '보드온 연결' $null $false; $h.Font = New-Object System.Drawing.Font('Malgun Gothic', 9, [System.Drawing.FontStyle]::Bold)
   [void](Add-Item $menu (Get-StatusLine) $null $false)
+  [void](Add-Item $menu ('버전 ' + $VERSION + $(if (Test-Outdated) { ' · 새 버전 ' + $script:latest + ' 있어요' } elseif ($script:latest) { ' (최신)' } else { '' })) $null $false)
+  if (Test-Outdated) { [void](Add-Item $menu '새 버전 받기…' { Get-Update }) }
   if (-not (Get-Problem $script:cfg)) {
     [void](Add-Item $menu ('PC 이름: ' + (Get-PcName)) $null $false)
     $w = '쓸 수 있는 곳: 보드온'

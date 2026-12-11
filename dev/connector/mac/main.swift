@@ -14,7 +14,7 @@
 import AppKit
 import ServiceManagement
 
-let APP_VERSION = "0.2.1"
+let APP_VERSION = "0.2.2"
 let SITE_URL = "https://17-boardon-web.vercel.app"
 /* 공개 값(사이트 config.js와 같음 — secret key 아님) */
 let DEF_SUPABASE = "https://ultrjuxpudxlfllovcqq.supabase.co"
@@ -205,6 +205,13 @@ func checkShape(_ scope: String, _ v: Any) throws -> Any {
 
 struct RpcError: Error { let code: String?; let message: String }
 
+/* 버전 비교 — "0.2.1" 꼴. 음수면 a가 낮다 */
+func cmpVer(_ a: String, _ b: String) -> Int {
+  let x = a.split(separator: ".").map { Int($0) ?? 0 }, y = b.split(separator: ".").map { Int($0) ?? 0 }
+  for i in 0..<3 { let d = (i < x.count ? x[i] : 0) - (i < y.count ? y[i] : 0); if d != 0 { return d } }
+  return 0
+}
+
 // MARK: - 앱
 @MainActor
 final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
@@ -228,6 +235,24 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var quitting = false
   var askedSetup = false, installing = false
   var imported: [String] = []
+  var latest: String?, minVer: String?, toldVer: String?   // 사이트의 downloads/version.json
+  var lastVerCheck = Date.distantPast
+  var outdated: Bool { latest.map { cmpVer(APP_VERSION, $0) < 0 } ?? false }
+  var mustUpdate: Bool { minVer.map { cmpVer(APP_VERSION, $0) < 0 } ?? false }
+
+  /* 새 버전 확인 — 30분마다. 최신이 아니면 메뉴에 '새 버전 받기'(기획자 결정 12/11: 최신이 아니면 무조건 업데이트) */
+  func checkVersion() async {
+    guard let url = URL(string: SITE_URL + "/downloads/version.json") else { return }
+    var q = URLRequest(url: url); q.timeoutInterval = 10; q.cachePolicy = .reloadIgnoringLocalCacheData
+    guard let (d, _) = try? await http.data(for: q),
+          let o = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], let l = o["latest"] as? String else { return }
+    latest = l; minVer = o["min"] as? String
+    if outdated && toldVer != l {
+      toldVer = l
+      log("새 버전 \(l)이 있어요 — 메뉴의 '새 버전 받기'로 업데이트하세요" + (mustUpdate ? " (업데이트해야 AI 창을 쓸 수 있어요)" : ""))
+    }
+    refreshIcon()
+  }
 
   func applicationDidFinishLaunching(_ n: Notification) {
     if let id = Bundle.main.bundleIdentifier, NSRunningApplication.runningApplications(withBundleIdentifier: id).count > 1 {
@@ -397,6 +422,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
 
   func tick() async {
+    if Date().timeIntervalSince(lastVerCheck) > 1800 { lastVerCheck = Date(); Task { await checkVersion() } }
     if Date().timeIntervalSince(lastCliCheck) > (cliOk == true ? 300 : 30) { await checkCli() }
     do {
       let got = try await rpc("pc_pull", ["p_pc_name": cfg.pcName, "p_cli": "claude", "p_cli_ok": cliOk.map { $0 as Any } ?? NSNull(), "p_caps": "suggest ver=\(APP_VERSION) os=mac"])
@@ -548,12 +574,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let e = lastErr { return "연결 안 됨 — \(e)" }
     if !online { return "연결하는 중…" }
     if working > 0 { return "AI 요청 처리 중…" }
+    if mustUpdate { return "업데이트 필요 — 새 버전 \(latest ?? "")을 받아 설치하세요" }
     if cliOk == false { return claudeExe == nil ? "연결됨 — Claude Code가 없어요" : "연결됨 — Claude Code 로그인 필요" }
     return "연결됨 — 사이트에서 AI 창을 쓸 수 있어요"
   }
   func refreshIcon() {
     let name: String
-    if cfg.problem != nil || lastErr != nil || cliOk == false { name = "exclamationmark.bubble" }
+    if cfg.problem != nil || lastErr != nil || cliOk == false || (online && mustUpdate) { name = "exclamationmark.bubble" }
     else if !online { name = "bubble.left" }
     else if working > 0 { name = "ellipsis.bubble.fill" }
     else { name = "bubble.left.and.bubble.right.fill" }
@@ -576,6 +603,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     head.attributedTitle = NSAttributedString(string: "보드온 연결", attributes: [.font: NSFont.boldSystemFont(ofSize: 13)])
     menu.addItem(head)
     info(statusLine)
+    info("버전 \(APP_VERSION)" + (outdated ? " · 새 버전 \(latest ?? "") 있어요" : (latest != nil ? " (최신)" : "")))
+    if outdated { act("새 버전 받기…", #selector(getUpdate)) }
     if cfg.problem == nil { info("PC 이름: \(cfg.pcName)") }
     if cfg.problem == nil { info("쓸 수 있는 곳: 보드온" + (imported.contains("naverworks-mail") ? " · 메일(조회)" : "") + (imported.contains("mcp-atlassian-jira") ? " · Jira" : "") + (imported.contains("mcp-atlassian-skmns") ? " · 위키" : "")) }
     if cfg.summaryToken != nil { info("위클리 AI 요약 처리: 켬") }
@@ -595,6 +624,15 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   }
 
   @objc func openSite() { NSWorkspace.shared.open(URL(string: SITE_URL)!) }
+  /* 새 버전 받기 — 브라우저로 받고, 바꿔 설치하는 순서를 보여 준다. 연결 키·설정은 ~/.boardon에 남는다 */
+  @objc func getUpdate() {
+    NSWorkspace.shared.open(URL(string: SITE_URL + "/downloads/boardon-connector-mac.zip")!)
+    let a = NSAlert(); a.messageText = "새 버전 \(latest ?? "")을 받고 있어요"
+    a.informativeText = "1. 이 앱을 끝내요(아래 '지금 끝내기')\n2. 다운로드 폴더에서 받은 파일을 두 번 눌러 풀어요\n3. 'BoardOn Connector'를 응용 프로그램 폴더로 옮겨요 — 물으면 '대치'\n4. 응용 프로그램 폴더에서 열어요. '열지 않음'이 뜨면 '완료'를 누르고 시스템 설정 › 개인정보 보호 및 보안 아래쪽의 '그래도 열기'\n\n연결 키와 설정은 그대로 남아 다시 넣지 않아도 돼요."
+    a.addButton(withTitle: "지금 끝내기"); a.addButton(withTitle: "나중에")
+    NSApp.activate(ignoringOtherApps: true)
+    if a.runModal() == .alertFirstButtonReturn { quit() }
+  }
   @objc func openLog() {
     if !fm.fileExists(atPath: LOG_FILE) { fm.createFile(atPath: LOG_FILE, contents: Data()) }
     NSWorkspace.shared.open(URL(fileURLWithPath: LOG_FILE))

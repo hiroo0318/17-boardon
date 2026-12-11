@@ -41,7 +41,11 @@
     }, 2000);
   }
   /* 연결 프로그램 버전(caps의 ver=) — 0.2.1부터 보낸다. 없으면 과제 추천 가능(suggest) 여부로 0.2.0·그 이전을 가늠 */
-  var VC = (window.BOARDON_CONFIG || {}).connector || {};
+  /* 최신·최소 버전은 downloads/version.json 한 곳에 — 연결 프로그램도 같은 파일을 읽는다.
+     기획자 결정(12/11): 최신이 아니면 무조건 업데이트 — 새로 배포할 때 latest와 min을 같이 올린다 */
+  var VC = {};
+  var verReady = fetch('downloads/version.json', { cache: 'no-store' }).then(function (r) { return r.json(); })
+    .then(function (o) { VC = o || {}; }).catch(function () { /* 못 읽으면 안내하지 않는다 */ });
   function cmpVer(a, b) {
     a = String(a).split('.').map(Number); b = String(b).split('.').map(Number);
     for (var i = 0; i < 3; i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; }
@@ -76,7 +80,7 @@
     var a = document.createElement('a'); a.className = 'btn btn--primary btn--sm'; a.setAttribute('download', '');
     a.href = IS_WIN ? DL.win : DL.mac; a.textContent = IS_WIN ? 'Windows용 받기' : 'Mac용 받기'; return a;
   }
-  window.BoardonConnector = { dlLinks: dlLinks, launch: launch, verInfo: verInfo, verNote: verNote, verSteps: verSteps };
+  window.BoardonConnector = { dlLinks: dlLinks, launch: launch, verInfo: verInfo, verNote: verNote, verSteps: verSteps, ready: verReady };
 
   document.addEventListener('DOMContentLoaded', function () {
     var p = $('aiPanel'), tg = $('aiToggle'), log = $('aiLog'), form = $('aiForm'), inp = $('aiInput'), setup = $('aiSetup');
@@ -132,7 +136,7 @@
 
     async function checkPc() {
       try {
-        var st = await Boardon.rpc('chat_status'); showSetup(!st.online && !S.waiting);
+        var st = await Boardon.rpc('chat_status'); showSetup(!st.online && !S.waiting); await verReady;
         var info = verInfo(st.caps), note = st.online ? verNote(info) : '';
         upd.hidden = !note; updT.textContent = note; upd.classList.toggle('is-err', !!(st.online && info.block));
         if (blocked !== !!(st.online && info.block)) { blocked = !blocked; render(); }

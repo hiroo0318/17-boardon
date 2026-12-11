@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync, mkdirSync, chmodSync, existsSync } from 'n
 import { homedir, hostname } from 'node:os';
 import { join } from 'node:path';
 
-const VERSION = '0.2.1';
+const VERSION = '0.2.2';
 const CAPS = 'suggest ver=' + VERSION + ' os=node';   // 사이트가 버전을 보고 업데이트를 안내한다
 const HOME = process.env.BOARDON_HOME || join(homedir(), '.boardon');
 const CONFIG_FILE = process.env.BOARDON_CONFIG || join(HOME, 'connector.json');
@@ -233,6 +233,20 @@ async function tick() {
   }
 }
 
+/* 새 버전 확인 — 사이트 downloads/version.json(30분마다). 최신이 아니면 기록에 알린다 */
+const SITE_URL = 'https://17-boardon-web.vercel.app';
+let toldVer = null;
+function cmpVer(a, b) { a = String(a).split('.').map(Number); b = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (a[i] || 0) - (b[i] || 0); if (d) return d; } return 0; }
+async function checkVersion() {
+  try {
+    const o = await (await fetch(SITE_URL + '/downloads/version.json', { cache: 'no-store', signal: AbortSignal.timeout(10000) })).json();
+    if (o.latest && cmpVer(VERSION, o.latest) < 0 && toldVer !== o.latest) {
+      toldVer = o.latest;
+      log('새 버전 ' + o.latest + '이 있어요 (지금 ' + VERSION + ') — 새 boardon-connector.mjs로 바꿔 다시 켜세요' + (o.min && cmpVer(VERSION, o.min) < 0 ? ' · 업데이트해야 AI 창을 쓸 수 있어요' : ''));
+    }
+  } catch { /* 다음에 다시 */ }
+}
+
 async function main() {
   log('보드온 연결 프로그램 ' + VERSION + ' — PC: ' + C.pcName + ', 허용 도구: ' + C.allowedTools.join(', ') + (C.summaryToken ? ', 위클리 요약 처리: 켬' : ''));
   writeMcpConfig();
@@ -243,6 +257,7 @@ async function main() {
     return;
   }
   setInterval(checkCli, 5 * 60e3).unref();
+  checkVersion(); setInterval(checkVersion, 30 * 60e3).unref();
   const loop = async () => { await tick(); setTimeout(loop, C.pollMs); };
   loop();
   log('실행 중 — 사이트의 AI 창에서 말을 보내 보세요. 끄려면 Ctrl+C');

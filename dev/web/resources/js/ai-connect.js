@@ -67,8 +67,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!window.BoardonConnector || !dl || !btn) return;
   dl.appendChild(window.BoardonConnector.dlLinks());
   btn.addEventListener('click', function () { window.BoardonConnector.launch(note); });
-  Boardon.rpc('chat_status').then(function (st) {   // 연결돼 있으면 버전과 업데이트 여부를 보인다
-    if (!st.online) return;
+  Promise.all([Boardon.rpc('chat_status'), window.BoardonConnector.ready]).then(function (x) {   // 연결돼 있으면 버전과 업데이트 여부를 보인다
+    var st = x[0]; if (!st.online) return;
     var info = window.BoardonConnector.verInfo(st.caps);
     note.hidden = false;
     var msg = window.BoardonConnector.verNote(info);
