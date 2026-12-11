@@ -1,5 +1,5 @@
 {
-  "revision": 1660,
+  "revision": 1705,
   "nextScreenNo": {
     "SW-WB": 16
   },
@@ -27,7 +27,9 @@
         "4": {
           "title": "데모 계정 선택",
           "actorRoom": 2,
-          "issuedBy": "r-0006"
+          "issuedBy": "r-0006",
+          "deleted": true,
+          "deletedBy": "g44-001"
         },
         "5": {
           "title": "오류 문구",
@@ -274,9 +276,19 @@
           "title": "올린 결과",
           "actorRoom": 2,
           "issuedBy": "g35-005"
+        },
+        "47": {
+          "title": "AI로 과제 찾기",
+          "actorRoom": 2,
+          "issuedBy": "g43-001"
+        },
+        "48": {
+          "title": "과제 추천 결과",
+          "actorRoom": 2,
+          "issuedBy": "g43-002"
         }
       },
-      "nextAvailable": 47,
+      "nextAvailable": 49,
       "states": {
         "search": {
           "label": null,
@@ -1551,5 +1563,5 @@
       }
     }
   },
-  "hash": "sha256:4b1ea24e6dd712bf25072c2dd6b79a4747b297db052009f6cf3c512d7bdfcf0e"
+  "hash": "sha256:313038d72c92d134d9315869570f34a3f3a55d05545e978fff0b6c67ecbc67ac"
 }

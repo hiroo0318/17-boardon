@@ -34,8 +34,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -43,21 +43,20 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "2|article|SW-WB-01-00": "sha256:b954601699b8ff7ca07a37109b0c381eda31384f94618714e70a502a3a2f63d4",
-          "2|desc.screen|SW-WB-01-00": "sha256:78c4bb5fc8faa948917f88dbd0c974ec77f6dd4419f29f1cdd5b0f4389a3c51b",
-          "2|desc.policy|SW-WB-01-00": "sha256:5488b66f7b79aa2f27810309a31579a98cd107af5022958b77f11c67629e45a1",
+          "2|article|SW-WB-01-00": "sha256:bc6b37412bdeb823751175ab2e2ae5e629217bfbdd811dacb2ae077248d5e3ed",
+          "2|desc.screen|SW-WB-01-00": "sha256:ce8af27af894a3484055bb7c7830901740124e8f0b9b5abfa1eb60449d4e859c",
+          "2|desc.policy|SW-WB-01-00": "sha256:39530f0e5dacd509ec1c48f851e6c3a281dee8477219e4e8092ab330c27f0b73",
           "2|desc.cases|SW-WB-01-00": "sha256:326b1789cc42cc458daa3d29e92b8c96dd2e899d5d40af5adc36c23099bbafcb",
           "2|desc.marker.1|SW-WB-01-00": "sha256:c9b8970beb830bbde604e974c2a6861221f94806ab85e39067330ad38b46c7c5",
           "2|desc.marker.2|SW-WB-01-00": "sha256:05f363c9a424c067e8ad074f1f790d66244a2847f8d3927a9b354072958439b7",
           "2|desc.marker.3|SW-WB-01-00": "sha256:2c97e8e18d9c715eeb5f9634e7e4a6668a4754c092dd9b96ca88979c0cc142c3",
-          "2|desc.marker.4|SW-WB-01-00": "sha256:9fb0523b828e55609b15bf431460b6e7d875d59f4811973f2218f7c2e14d08be",
           "2|desc.marker.5|SW-WB-01-00": "sha256:c9e54111a792920578d0078aba1d0f3ed219c9673ca5d352f66d5cecccd1f215",
           "2|descmd|SW-WB-01-00": null,
-          "2|article|SW-WB-02-00": "sha256:9a724b5175ab5f0208738f91663b5daa3c27b6c75006ae84e0a21db7a312bc61",
+          "2|article|SW-WB-02-00": "sha256:cf7bdf45762cfc86b06ed30898357afa20565e7e4f83f8fe171bc2f56c9e856d",
           "2|desc.screen|SW-WB-02-00": "sha256:7ca59e3ae59abe55057da55eb813c1a81008c804b15392501e4f245b8e135fd1",
-          "2|desc.policy|SW-WB-02-00": "sha256:754d040e65f2d59d7de063c60c67f3cabe316ea856d09028fdae6d6255e8fbaf",
-          "2|desc.cases|SW-WB-02-00": "sha256:fd26535309ec3eac63be4e8c07dbb25e43ab7a54026b02933e75ea6028fbf783",
-          "2|desc.marker.1|SW-WB-02-00": "sha256:225931049526e603b57b9a4f2456d5f3371d6540b3bf66be991b1cb94f794686",
+          "2|desc.policy|SW-WB-02-00": "sha256:1565dfd18fcf7ee76b7ee566e0de13cb6a9b182565dcd2978b06e25a73f99bfb",
+          "2|desc.cases|SW-WB-02-00": "sha256:e9d688bd0fdf0754e457d80cf7922999d82671f1342b59f5be56fd87c00d9b70",
+          "2|desc.marker.1|SW-WB-02-00": "sha256:8801bc0a0bebbe75818873d9d4543647949ca4b025214bec0dc85d207de710ee",
           "2|desc.marker.2|SW-WB-02-00": "sha256:9f1cad5d099fff11602e66fff3223c9ad96b03305dba4b5a680383b1df1b97ab",
           "2|desc.marker.3|SW-WB-02-00": "sha256:0534e1ece803d7984d7499ba13e116004d5d6a87ef20370dfbc60fdfb68e0e7a",
           "2|desc.marker.4|SW-WB-02-00": "sha256:c49b75c5c9c591b01522d7986dd6c10e1949fbab1750967fa9cfe94dbd928c97",
@@ -71,7 +70,7 @@
           "2|desc.marker.13|SW-WB-02-00": "sha256:fd1282843d57fc0a36dc813db4558ce49dd29ec391414c6256fb7e8320387dde",
           "2|desc.marker.14|SW-WB-02-00": "sha256:b12a0f7a808cf58ec9522b972a614a76fe1aa8433d0bf4d8ea9629dbd3ef1437",
           "2|desc.marker.15|SW-WB-02-00": "sha256:a796d442ce5507875bc09e0bcbf802201c8587db7151ad5230d77d4ca39c508f",
-          "2|desc.marker.16|SW-WB-02-00": "sha256:8a531889c0d944f40c6202516909908ab057dbb366e83a8b0f39c40b5e134b33",
+          "2|desc.marker.16|SW-WB-02-00": "sha256:0ca020a1a13fe1ff181e9d6169fa235ef817b89e1c3fc6f7da880b87d4e34ca4",
           "2|desc.marker.17|SW-WB-02-00": "sha256:18ba7002e7b3671804b2cf32f5c2ed3e81a35745085623b689348dd883618d29",
           "2|desc.marker.18|SW-WB-02-00": "sha256:40797d4fcdcc0fbe5d93c535e353e2c62a1d963e8ef141066b0e4d905f86348a",
           "2|desc.marker.19|SW-WB-02-00": "sha256:6de9688d6d372673288940820cd9b2fa49f425ddf64b870008b34585fce2a493",
@@ -98,10 +97,12 @@
           "2|desc.marker.40|SW-WB-02-00": "sha256:b1738120623bd06dcd44b6024419f1d89a707c88ee8b26e165b6b7563d2e7174",
           "2|desc.marker.41|SW-WB-02-00": "sha256:f61a96e1b7812c051918a87981e0cc4ca40d1f511231677b3cee8f8880ff7a06",
           "2|desc.marker.42|SW-WB-02-00": "sha256:d0090712bd6021f07d3bf847a8d93bebba0b2fd442aafb8cd02b3ca57d9861ed",
-          "2|desc.marker.43|SW-WB-02-00": "sha256:e76ae01970bf00d8a14ef27000773e52e532ee5ca139dc8b44384f61350af765",
-          "2|desc.marker.44|SW-WB-02-00": "sha256:224f84f70fdd6ac1477e8b0dfb225638718ab625b2ae0732a3aa08409924ab55",
+          "2|desc.marker.43|SW-WB-02-00": "sha256:078962a75eceef278cff24433ea1804db45ba9c4c05a9bb2226c04678aba6c49",
+          "2|desc.marker.44|SW-WB-02-00": "sha256:94d6ba5c1c012eb1827addad9d6429ea7f2d099d6203b0e27caa9c111b5f0a40",
           "2|desc.marker.45|SW-WB-02-00": "sha256:1b36d90708f3aebb6e1a59515d88fedd12867f9039fd151f35e3c6a9aedde7d0",
           "2|desc.marker.46|SW-WB-02-00": "sha256:c041c2cc66b0958503a7ae20aa66f4f1e2aabae19017298da64813f3e83f5464",
+          "2|desc.marker.47|SW-WB-02-00": "sha256:50da71a9f7099c01428147f2620604e73ed3fdb2d5efa12ad50d2cab15ba4ebd",
+          "2|desc.marker.48|SW-WB-02-00": "sha256:15a7d8b053a00f6c37082802f32ea53713687ca83ead541e0acef5cd5810c044",
           "2|descmd|SW-WB-02-00": null,
           "2|article|SW-WB-04-00": "sha256:65d7f8bc37d5cb7d895d833554b3b1e6ebe4a6d9bbc593f1afaf22da8d91dbc3",
           "2|desc.screen|SW-WB-04-00": "sha256:d7795669d2f1d2b9b5cd2fdfc37d9c7769ce3abbe3a6bb1cdf931b947d90b043",
@@ -117,8 +118,8 @@
           "2|descmd|SW-WB-04-00": null,
           "2|article|SW-WB-05-00": "sha256:904f0c3de9af7134a75cdce17b79e156088b8b3f570593a34761b474efb4e78c",
           "2|desc.screen|SW-WB-05-00": "sha256:0dc5d4720741d384c79b65eec07e0e2f076229bd5d3aaaa9bc64bd10508b008b",
-          "2|desc.policy|SW-WB-05-00": "sha256:5cba7dc4a28aeccdf87229147a357eaa6145cc38cfb6c4bcf55fa301519bfc2c",
-          "2|desc.cases|SW-WB-05-00": "sha256:7206a30abda464c67c8643a3f41ae539697a41c2c68b5ad6ca87c96c435d24cd",
+          "2|desc.policy|SW-WB-05-00": "sha256:b540bf613a9a3de90142da50e6803f51ebbcd2566be13c1a1bbd8a62c2797e47",
+          "2|desc.cases|SW-WB-05-00": "sha256:ae9d3a5104991d8b5028d883193df09a9bd46e7b49790b12cee3be74094e5a31",
           "2|desc.marker.1|SW-WB-05-00": "sha256:6322853730a0e5e5c0516a0d44d0e1e94a710b355a5e7b2bbf2961f0cdfb860e",
           "2|desc.marker.2|SW-WB-05-00": "sha256:5a02223067039ff3598deaf8d1e426958b7c1d86ba94dbe1b98a77cc59dd0c38",
           "2|desc.marker.3|SW-WB-05-00": "sha256:0e3fa814eb6ae1b67dcd48f41b73146e9dfebc47cd595ebb3b73b55648026e4d",
@@ -126,7 +127,7 @@
           "2|desc.marker.5|SW-WB-05-00": "sha256:36e021e4d57bf45861c1128ba30152b6b5ab8fd5a43b18b8d85d1d7fb3a1976f",
           "2|desc.marker.6|SW-WB-05-00": "sha256:61d06a3c84f259eac8a2cdd7237a87ca494450a95f9faf9599b3fc049c85497b",
           "2|desc.marker.7|SW-WB-05-00": "sha256:341a2f14dbb36cb3b0d1466f06c9e321917cf16fb994d29bd63e9b8f9afb1fac",
-          "2|desc.marker.8|SW-WB-05-00": "sha256:aaaa2aa1c48bfc19ec4e80a147edc892cf2b893adbd4dcd6e2a09042a7dce4dc",
+          "2|desc.marker.8|SW-WB-05-00": "sha256:ff8a86d43c159d2d9c4af0e8da8e1ff083a907f84390a6a1e1c49bd967d1f39c",
           "2|desc.marker.9|SW-WB-05-00": "sha256:f917cbce8ee417f22f18bf56841724d031e55aeec0b592fdf1f8ec4993c3ab7a",
           "2|desc.marker.10|SW-WB-05-00": "sha256:8aa290c532e47ec5616af40332a49dd9c6dc3a41baf52afb6660f211ec7be578",
           "2|desc.marker.11|SW-WB-05-00": "sha256:5b897cabe462b20a9d41ad5e0bb4b2aadc7ad36209ee0dc806576640b32b1e61",
@@ -140,8 +141,8 @@
           "2|descmd|SW-WB-05-00": null,
           "2|article|SW-WB-06-00": "sha256:0f9a03481c3b0f0f7d083e159efdc4497f278871e45ebe8c7562f77f689131e6",
           "2|desc.screen|SW-WB-06-00": "sha256:0b12324683078c4d97e3491c007c34c677eddd3856b6c6f9b58439e8ef51d81c",
-          "2|desc.policy|SW-WB-06-00": "sha256:383464f212b35d9c7816219b71c9fb5ec0e965c1a82ad3fffadcd18e258e7c98",
-          "2|desc.cases|SW-WB-06-00": "sha256:71426d023566bf81312633ca9d5fcc937f5d7270b1d293cf7b6e8bbf32e16b0f",
+          "2|desc.policy|SW-WB-06-00": "sha256:df79240a80231a4cc8e567d7fd58b1df42e4419156ad6645bdff5a7ee9b5b406",
+          "2|desc.cases|SW-WB-06-00": "sha256:9d982b0867442b47d339cf8e013685edbde5c964ade0c2705fd0959f4a850c26",
           "2|desc.marker.1|SW-WB-06-00": "sha256:11097ef6a61a0f00d83dbaf9a3947640346589b33b9d47b017f4f9c5cefc6427",
           "2|desc.marker.2|SW-WB-06-00": "sha256:26879c7f15c9964e6401b74ef1a0e25d846373c49f7b4132340fab5da3a48375",
           "2|desc.marker.3|SW-WB-06-00": "sha256:d6d305935bde573dfce082a1373abb4cc654026ff78668747240fbff726a4a6e",
@@ -149,7 +150,7 @@
           "2|desc.marker.5|SW-WB-06-00": "sha256:1774b1b05d54f6a24e4e214d1ff61f4e8937c910470a094a44f61296882b00f2",
           "2|desc.marker.6|SW-WB-06-00": "sha256:d5ab1813b94d84faf5b58b1fc9f878ea7aed3846655111d0aba75b8276f929ca",
           "2|desc.marker.7|SW-WB-06-00": "sha256:51dad3d6164bbf0e8759d6ea3f1ea8636fc5533127e3a1426f2887215e115760",
-          "2|desc.marker.8|SW-WB-06-00": "sha256:58b3494e5e367522a0c6fe085a8b937177dee4c83e36b019ee44ff37c4c1a384",
+          "2|desc.marker.8|SW-WB-06-00": "sha256:0b60f259a091a754f45b87c26ada2d915c61f9d2b152fbfe0367b6e171f0ce81",
           "2|desc.marker.9|SW-WB-06-00": "sha256:e5c4d6478e0e2ef85a64ce03a2b5c2abf582e3544012e238f6cea2b2e94a0e5b",
           "2|desc.marker.10|SW-WB-06-00": "sha256:e9c365fdaf21804d4ecb9e7db1432d99a81239bb1f820cf45fc8281961b48740",
           "2|desc.marker.11|SW-WB-06-00": "sha256:8f55c0c045c4d57fea3bf62a58cf041fad0129c9bfcc67128ce1a5e4fb1f59d7",
@@ -161,8 +162,8 @@
           "2|descmd|SW-WB-06-00": null,
           "2|article|SW-WB-07-00": "sha256:bab2d18cdd29f54c4f9563f13fd05d839758aec11eb5e0c009704b3623c642be",
           "2|desc.screen|SW-WB-07-00": "sha256:dfd5689019ab462908318e419c85a0d76c24992d975eb8c4e3aec8ad21287b8a",
-          "2|desc.policy|SW-WB-07-00": "sha256:8706983180aec8a24ecc9506c7deca868bae152142b627f35d73dbb930c60b0b",
-          "2|desc.cases|SW-WB-07-00": "sha256:734373abbbb7d48eef856f154e77b81c32891ace8cfd03a31648da942cf8b4b3",
+          "2|desc.policy|SW-WB-07-00": "sha256:3469152f43b156e582c2c9e1675b5cf671843e8ba79814756ab10159c08fe722",
+          "2|desc.cases|SW-WB-07-00": "sha256:b523bd1e37f8aa405432d9773dc4b6bd5f50b9a9bbaf318caf14f23ae581c53a",
           "2|desc.marker.1|SW-WB-07-00": "sha256:eaee9f6c47aff8a9f50131b78136a8cf74ae442b93032fd3549e5f37ba3151dc",
           "2|desc.marker.2|SW-WB-07-00": "sha256:31a7065ec4d130ed06575f7f526e236b79e1c39341f04ed1545d7a4d05617ad5",
           "2|desc.marker.3|SW-WB-07-00": "sha256:a1bd9b9eb02cecebd36bf0fa6809150be6223ebd57319dd30d3c73b6b89f40bd",
@@ -170,7 +171,7 @@
           "2|desc.marker.5|SW-WB-07-00": "sha256:85a2a73dd1dba9bf441ab14cd263e2518ca95c335b8a12373cd485f0ae665305",
           "2|desc.marker.6|SW-WB-07-00": "sha256:032614119b2dee07987f93a0ae20492363d4eaa3d4d0a4e526ce9fde5fa34d51",
           "2|desc.marker.7|SW-WB-07-00": "sha256:de74f343d2dd97782feb11b5368033291945ed27f67cd0eb0e58c2b9e559ef48",
-          "2|desc.marker.8|SW-WB-07-00": "sha256:611ed51f3a525477139fa0b950c12c459eca32ac7bc85d77eed0884f06001d4c",
+          "2|desc.marker.8|SW-WB-07-00": "sha256:f514e62b344c52bb57b537ff5074f5e37569ace650cc6f02dc4a8b9fb41df294",
           "2|descmd|SW-WB-07-00": null,
           "2|article|SW-WB-08-00": "sha256:4b01fb7b4c7e3926ee7fa8caf83910d378efdd928c28479083237ee06561de6f",
           "2|desc.screen|SW-WB-08-00": "sha256:f03e1dbdb6a847203ed178072e9dd4a35f559b84638535a10c958b6cdb43db7f",
@@ -202,10 +203,10 @@
           "2|descmd|SW-WB-08-00": null,
           "2|article|SW-WB-09-00": "sha256:b9dde03e23923170392992be47c5f300a4d080527e033787efe9f560473938d8",
           "2|desc.screen|SW-WB-09-00": "sha256:3a7a82af62e531048730c79a2d38d985f14b1b7c2aaee32c466058d98d110e18",
-          "2|desc.policy|SW-WB-09-00": "sha256:f194e9a8849f3bde0d2b53dc108da0bb9df4f32ad7b540345d1aaf5806852e80",
+          "2|desc.policy|SW-WB-09-00": "sha256:cabe772ae1532820e733e4e09831881ba6d4e0e3c8f13a86a59afaec60ac2df6",
           "2|desc.cases|SW-WB-09-00": "sha256:3e509b3c4fab05e8c554213a76523e4556914390c86ef31d2a9766b84ef16501",
           "2|desc.marker.1|SW-WB-09-00": "sha256:2b079c1848f21bc30bffcfa4434083ae9e2ca5b916952948abd62b9242e81d50",
-          "2|desc.marker.2|SW-WB-09-00": "sha256:09e21e40463c8ac121ed6dee71aaf53ea83d584983775a065900a7d0cc97e788",
+          "2|desc.marker.2|SW-WB-09-00": "sha256:b3eac44f68e4e2bfc26fdf9596fcc9d38a4a9080b5b6d91ff9a2156d9f7809c7",
           "2|desc.marker.3|SW-WB-09-00": "sha256:9ffe875a5f91fe4ccbd9df516286bbee2a4c590434fcc15e10f281a3326dfb3f",
           "2|desc.marker.4|SW-WB-09-00": "sha256:405ea8373a983f143835af0a3b9695e83be94b904648a0f394b173ef950ad79f",
           "2|desc.marker.5|SW-WB-09-00": "sha256:75b2fac04c335fd048b15a74d91f33ceb8af4e9244e056fb9b6b026d1294940c",
@@ -214,15 +215,15 @@
           "2|desc.marker.8|SW-WB-09-00": "sha256:aa5156a94e4bf91723c8488fb34944ab8c4e823210174c7a67c1e76dd2937488",
           "2|desc.marker.9|SW-WB-09-00": "sha256:b49aa46a4ec18f2fe905fdde662b4c099921c9880273bcafe5bbe6bcfc460aef",
           "2|desc.marker.10|SW-WB-09-00": "sha256:d98b8393d9362723f36c979aef9b0dc4b12bfda4098020f04738ad1983cd653f",
-          "2|desc.marker.11|SW-WB-09-00": "sha256:6c2a510fddac871c6fe1910013a5d0fbcf98edd356f46a4198408c40270150f6",
+          "2|desc.marker.11|SW-WB-09-00": "sha256:b8c244df9c93710a58aaa6ed2d6029db60251520bcd494ed112102ef3741a07e",
           "2|desc.marker.12|SW-WB-09-00": "sha256:20bd9d9125f08406442869d8d734eada5a3497c49628325e9684562c5131d944",
           "2|descmd|SW-WB-09-00": null,
-          "2|article|SW-WB-10-00": "sha256:ee01da3800707efbd59bde6d17ad87d22dde0a8781b4de9969e4d0fb695dd8d2",
+          "2|article|SW-WB-10-00": "sha256:c41b8237b2e180d2d9a87c467e2755643603dc7af2cfd501f3eec2f0fca3f195",
           "2|desc.screen|SW-WB-10-00": "sha256:2d838cd38cf61e40c19ca9f3ac3ce7237d3157c0f0ee089efd602d00a2784aba",
           "2|desc.policy|SW-WB-10-00": "sha256:bb8fb0c08857a15bef0dd0b59a5738a4361dea2132fdf30b5b71d70e936aebc2",
           "2|desc.cases|SW-WB-10-00": "sha256:c3fd8b38b5068698df5c619cc5196be059178fdfbb2f51d01a61b4a5c1c27b05",
           "2|desc.marker.1|SW-WB-10-00": "sha256:9a96191b99e184dd071f5deb6612f9910e9cf7299963b97d0a11332cc4abe4c6",
-          "2|desc.marker.2|SW-WB-10-00": "sha256:4041a194273f5dcc3e1c64138df3e98254c936f14e912c232ebbc65f636d4b03",
+          "2|desc.marker.2|SW-WB-10-00": "sha256:b7a1237da7c2fe98cca61899686372f21766be24f1174d9ef5de5f4a2babf237",
           "2|desc.marker.3|SW-WB-10-00": "sha256:2d12267ae62c65f6ca7d7ce771f03b5c4c571d94f4fc5b9ddc3699e16acfb13a",
           "2|desc.marker.4|SW-WB-10-00": "sha256:b0b663c22592d7996063f6b90019e2457d83dcf556ec04d9281da41663a78aa5",
           "2|desc.marker.5|SW-WB-10-00": "sha256:421dfce1b6d9ff227a1d1925d4a00278995812bff732bd3de4fcf9984ef01369",
@@ -235,9 +236,9 @@
           "2|desc.marker.12|SW-WB-10-00": "sha256:192c12fa2a5db7941a80b40b2902c5187cfe6f53203fb5083e3467233d98a2e5",
           "2|desc.marker.13|SW-WB-10-00": "sha256:84a77719404882c2d10e4386ace903f56cfe273dc3ac660d83256faf55f11485",
           "2|descmd|SW-WB-10-00": null,
-          "2|article|SW-WB-11-00": "sha256:00da5ffe1f5ca2e8f8a1c20dd702734a1db64648e1b2a5617203e7143b44334a",
+          "2|article|SW-WB-11-00": "sha256:dbcc978e96b5b7c73f1f607da2e518e91e60eb0cf70265588bfe1e70203ab622",
           "2|desc.screen|SW-WB-11-00": "sha256:4e58c3ac32d71f2cff760817c794cd17ba717f422d76c69521baee79cdc292ac",
-          "2|desc.policy|SW-WB-11-00": "sha256:03e97f7365f81a1f7df99dd2f3e8339db5924a7cca6090cd59da9a27e6e17b6c",
+          "2|desc.policy|SW-WB-11-00": "sha256:bbb5f5ac6e7ea2cf5217be055f0e02fe8caaedd7263d0c6cadef868b350d175a",
           "2|desc.cases|SW-WB-11-00": "sha256:03ec1fe7fafd115cc91a62986e77f771394cf4b88e9448064c92322c839154b1",
           "2|desc.marker.1|SW-WB-11-00": "sha256:8467d9a3e6b639e4397f4a649f5d84c27333357ec7409c094c61514fb50c5dbd",
           "2|desc.marker.2|SW-WB-11-00": "sha256:254769ae83da8814377b9dab07f0e519aa5f94ad9f61eb5fb00c7c93bfecdebd",
@@ -246,12 +247,12 @@
           "2|desc.marker.5|SW-WB-11-00": "sha256:f526a291cc82dc5fa404d38c1fc78af1839f27cc5d853131aa0d50ae01cb5023",
           "2|desc.marker.6|SW-WB-11-00": "sha256:c35a56c68f0a3cd47c7812aaa53d51131a3b195e1561e902b4c30e7af4c8eb8c",
           "2|desc.marker.7|SW-WB-11-00": "sha256:3307e000776a2fdeaf992b1f7f1a2c913352ce56d1c70d7a52b95932de3d9164",
-          "2|desc.marker.8|SW-WB-11-00": "sha256:1eaed3f0574c762f1ba4c7b5d38428a9912e7be4ca1b7127f5d1b95274fa7acf",
-          "2|desc.marker.9|SW-WB-11-00": "sha256:f27408fb4b3e9f3189586d8deba6d1213224ba6e5026d24a11fbe616c419438b",
+          "2|desc.marker.8|SW-WB-11-00": "sha256:1d39c11d40bcd71d66d0591f12c7e3b6948ab31f042fc196bae553a1c75dbfd8",
+          "2|desc.marker.9|SW-WB-11-00": "sha256:7382e8190087f584c657b31aab3a8436ec8d386d8d35f3711ba128425d167a72",
           "2|descmd|SW-WB-11-00": null,
-          "2|article|SW-WB-12-00": "sha256:8611446a80d9799bf7d0e0c9a9b223b610281df80303ea74d39031a01e23891b",
+          "2|article|SW-WB-12-00": "sha256:de3ddfae6f2ff4bdb571f01eb8aef63ac3080013779e09c80ae42daa9382a705",
           "2|desc.screen|SW-WB-12-00": "sha256:5b53fdd393c18e8a7eef9de7b767b043a86fd57396119f813de0032a5ecd6c1e",
-          "2|desc.policy|SW-WB-12-00": "sha256:df0d231b2ce998d38159008957fd91225e2a33ff9c2c1b3eb432736799bfdec7",
+          "2|desc.policy|SW-WB-12-00": "sha256:af80aab8f37cb231189a63ef2c7925087cbe23da2302e72064b4addad7bf6625",
           "2|desc.cases|SW-WB-12-00": "sha256:b6f168c709175bcaf507b6852549c0a4f7e936e82d003eb35ecdb514c39b4b2d",
           "2|desc.marker.1|SW-WB-12-00": "sha256:fb5c77e8862f5ae088fb53727511c69229fcf45565d0c8bdb965a60e5f76da7c",
           "2|desc.marker.7|SW-WB-12-00": "sha256:320d5fb24159423b2d083007a8aba41515560feb738c9691c5241316acb71715",
@@ -260,8 +261,8 @@
           "2|desc.marker.12|SW-WB-12-00": "sha256:6dd3f4482a176c324e93aa3e43694eb0c471b06bad08622f7581026179b91622",
           "2|desc.marker.13|SW-WB-12-00": "sha256:debcc27503ef1ac3603f54fd4e16bc8d00b9a2b5a3624f7bee3de66452646f64",
           "2|desc.marker.14|SW-WB-12-00": "sha256:fea63bef513a4eab7b9b9d720970924fc67a585d2a228f0d4fc0b88f9de9eaa9",
-          "2|desc.marker.15|SW-WB-12-00": "sha256:32438c2bcd1ae92f9052c643eb01a0064c3391d4a7e70ab561aa26db87759ece",
-          "2|desc.marker.16|SW-WB-12-00": "sha256:985d05041d283d34a862407f75e6730065492a265a339c04a439a9ff328539fd",
+          "2|desc.marker.15|SW-WB-12-00": "sha256:5f73cd1761e5ce37bd564a4cafde39dab7a977e98524786cc54733e398676da3",
+          "2|desc.marker.16|SW-WB-12-00": "sha256:56d58f314eec5cb3b3adfd2e3b9c134cc3469cfd0e6b074d44819af6fb9ab684",
           "2|desc.marker.17|SW-WB-12-00": "sha256:0e32f56a2a5c6fa19651f6d7e63e31ad1b9051a6b8141ecf8f5b492c7eafd021",
           "2|desc.marker.18|SW-WB-12-00": "sha256:bb3590667d8ec1ec02140cd6adcd5804d7cdd74942c3189ff53b224c32a39212",
           "2|desc.marker.19|SW-WB-12-00": "sha256:aa25ed99315979d1b0dd212e30ef4a1e42ea958d5f5c914ffd0dbcf7ef8e6f82",
@@ -274,7 +275,7 @@
           "2|desc.marker.26|SW-WB-12-00": "sha256:691c5646292638bbaeacdb7cf1116ab8d59db25990f842d4fdcb664d0e5beee6",
           "2|desc.marker.27|SW-WB-12-00": "sha256:767ce027f6fe04af9c32a2df8a50bbdb35a28763f81074e51e6159ba034eb0f3",
           "2|descmd|SW-WB-12-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -439,6 +440,29 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|article|SW-WB-02-00",
+            "2|channel-assets|*",
+            "2|desc|SW-WB-02-00",
+            "2|desc|SW-WB-09-00",
+            "2|desc|SW-WB-11-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -463,8 +487,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -571,7 +595,7 @@
           "2|desc.marker.18|SW-WB-15-00": "sha256:c5ce5db8bc43437b789e380abf932e13a1881e1a64c5eacb7080471b48a76207",
           "2|desc.marker.19|SW-WB-15-00": "sha256:31f48c8f16d56865537400d185d089f08178c9a2cc829800659feabc7c868b4f",
           "2|descmd|SW-WB-15-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -715,6 +739,25 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|channel-assets|*"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -744,8 +787,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -852,11 +895,11 @@
           "2|desc.marker.18|SW-WB-15-00": "sha256:c5ce5db8bc43437b789e380abf932e13a1881e1a64c5eacb7080471b48a76207",
           "2|desc.marker.19|SW-WB-15-00": "sha256:31f48c8f16d56865537400d185d089f08178c9a2cc829800659feabc7c868b4f",
           "2|descmd|SW-WB-15-00": null,
-          "2|article|SW-WB-02-00": "sha256:9a724b5175ab5f0208738f91663b5daa3c27b6c75006ae84e0a21db7a312bc61",
+          "2|article|SW-WB-02-00": "sha256:cf7bdf45762cfc86b06ed30898357afa20565e7e4f83f8fe171bc2f56c9e856d",
           "2|desc.screen|SW-WB-02-00": "sha256:7ca59e3ae59abe55057da55eb813c1a81008c804b15392501e4f245b8e135fd1",
-          "2|desc.policy|SW-WB-02-00": "sha256:754d040e65f2d59d7de063c60c67f3cabe316ea856d09028fdae6d6255e8fbaf",
-          "2|desc.cases|SW-WB-02-00": "sha256:fd26535309ec3eac63be4e8c07dbb25e43ab7a54026b02933e75ea6028fbf783",
-          "2|desc.marker.1|SW-WB-02-00": "sha256:225931049526e603b57b9a4f2456d5f3371d6540b3bf66be991b1cb94f794686",
+          "2|desc.policy|SW-WB-02-00": "sha256:1565dfd18fcf7ee76b7ee566e0de13cb6a9b182565dcd2978b06e25a73f99bfb",
+          "2|desc.cases|SW-WB-02-00": "sha256:e9d688bd0fdf0754e457d80cf7922999d82671f1342b59f5be56fd87c00d9b70",
+          "2|desc.marker.1|SW-WB-02-00": "sha256:8801bc0a0bebbe75818873d9d4543647949ca4b025214bec0dc85d207de710ee",
           "2|desc.marker.2|SW-WB-02-00": "sha256:9f1cad5d099fff11602e66fff3223c9ad96b03305dba4b5a680383b1df1b97ab",
           "2|desc.marker.3|SW-WB-02-00": "sha256:0534e1ece803d7984d7499ba13e116004d5d6a87ef20370dfbc60fdfb68e0e7a",
           "2|desc.marker.4|SW-WB-02-00": "sha256:c49b75c5c9c591b01522d7986dd6c10e1949fbab1750967fa9cfe94dbd928c97",
@@ -870,7 +913,7 @@
           "2|desc.marker.13|SW-WB-02-00": "sha256:fd1282843d57fc0a36dc813db4558ce49dd29ec391414c6256fb7e8320387dde",
           "2|desc.marker.14|SW-WB-02-00": "sha256:b12a0f7a808cf58ec9522b972a614a76fe1aa8433d0bf4d8ea9629dbd3ef1437",
           "2|desc.marker.15|SW-WB-02-00": "sha256:a796d442ce5507875bc09e0bcbf802201c8587db7151ad5230d77d4ca39c508f",
-          "2|desc.marker.16|SW-WB-02-00": "sha256:8a531889c0d944f40c6202516909908ab057dbb366e83a8b0f39c40b5e134b33",
+          "2|desc.marker.16|SW-WB-02-00": "sha256:0ca020a1a13fe1ff181e9d6169fa235ef817b89e1c3fc6f7da880b87d4e34ca4",
           "2|desc.marker.17|SW-WB-02-00": "sha256:18ba7002e7b3671804b2cf32f5c2ed3e81a35745085623b689348dd883618d29",
           "2|desc.marker.18|SW-WB-02-00": "sha256:40797d4fcdcc0fbe5d93c535e353e2c62a1d963e8ef141066b0e4d905f86348a",
           "2|desc.marker.19|SW-WB-02-00": "sha256:6de9688d6d372673288940820cd9b2fa49f425ddf64b870008b34585fce2a493",
@@ -897,10 +940,12 @@
           "2|desc.marker.40|SW-WB-02-00": "sha256:b1738120623bd06dcd44b6024419f1d89a707c88ee8b26e165b6b7563d2e7174",
           "2|desc.marker.41|SW-WB-02-00": "sha256:f61a96e1b7812c051918a87981e0cc4ca40d1f511231677b3cee8f8880ff7a06",
           "2|desc.marker.42|SW-WB-02-00": "sha256:d0090712bd6021f07d3bf847a8d93bebba0b2fd442aafb8cd02b3ca57d9861ed",
-          "2|desc.marker.43|SW-WB-02-00": "sha256:e76ae01970bf00d8a14ef27000773e52e532ee5ca139dc8b44384f61350af765",
-          "2|desc.marker.44|SW-WB-02-00": "sha256:224f84f70fdd6ac1477e8b0dfb225638718ab625b2ae0732a3aa08409924ab55",
+          "2|desc.marker.43|SW-WB-02-00": "sha256:078962a75eceef278cff24433ea1804db45ba9c4c05a9bb2226c04678aba6c49",
+          "2|desc.marker.44|SW-WB-02-00": "sha256:94d6ba5c1c012eb1827addad9d6429ea7f2d099d6203b0e27caa9c111b5f0a40",
           "2|desc.marker.45|SW-WB-02-00": "sha256:1b36d90708f3aebb6e1a59515d88fedd12867f9039fd151f35e3c6a9aedde7d0",
           "2|desc.marker.46|SW-WB-02-00": "sha256:c041c2cc66b0958503a7ae20aa66f4f1e2aabae19017298da64813f3e83f5464",
+          "2|desc.marker.47|SW-WB-02-00": "sha256:50da71a9f7099c01428147f2620604e73ed3fdb2d5efa12ad50d2cab15ba4ebd",
+          "2|desc.marker.48|SW-WB-02-00": "sha256:15a7d8b053a00f6c37082802f32ea53713687ca83ead541e0acef5cd5810c044",
           "2|descmd|SW-WB-02-00": null,
           "2|article|SW-WB-04-00": "sha256:65d7f8bc37d5cb7d895d833554b3b1e6ebe4a6d9bbc593f1afaf22da8d91dbc3",
           "2|desc.screen|SW-WB-04-00": "sha256:d7795669d2f1d2b9b5cd2fdfc37d9c7769ce3abbe3a6bb1cdf931b947d90b043",
@@ -916,8 +961,8 @@
           "2|descmd|SW-WB-04-00": null,
           "2|article|SW-WB-05-00": "sha256:904f0c3de9af7134a75cdce17b79e156088b8b3f570593a34761b474efb4e78c",
           "2|desc.screen|SW-WB-05-00": "sha256:0dc5d4720741d384c79b65eec07e0e2f076229bd5d3aaaa9bc64bd10508b008b",
-          "2|desc.policy|SW-WB-05-00": "sha256:5cba7dc4a28aeccdf87229147a357eaa6145cc38cfb6c4bcf55fa301519bfc2c",
-          "2|desc.cases|SW-WB-05-00": "sha256:7206a30abda464c67c8643a3f41ae539697a41c2c68b5ad6ca87c96c435d24cd",
+          "2|desc.policy|SW-WB-05-00": "sha256:b540bf613a9a3de90142da50e6803f51ebbcd2566be13c1a1bbd8a62c2797e47",
+          "2|desc.cases|SW-WB-05-00": "sha256:ae9d3a5104991d8b5028d883193df09a9bd46e7b49790b12cee3be74094e5a31",
           "2|desc.marker.1|SW-WB-05-00": "sha256:6322853730a0e5e5c0516a0d44d0e1e94a710b355a5e7b2bbf2961f0cdfb860e",
           "2|desc.marker.2|SW-WB-05-00": "sha256:5a02223067039ff3598deaf8d1e426958b7c1d86ba94dbe1b98a77cc59dd0c38",
           "2|desc.marker.3|SW-WB-05-00": "sha256:0e3fa814eb6ae1b67dcd48f41b73146e9dfebc47cd595ebb3b73b55648026e4d",
@@ -925,7 +970,7 @@
           "2|desc.marker.5|SW-WB-05-00": "sha256:36e021e4d57bf45861c1128ba30152b6b5ab8fd5a43b18b8d85d1d7fb3a1976f",
           "2|desc.marker.6|SW-WB-05-00": "sha256:61d06a3c84f259eac8a2cdd7237a87ca494450a95f9faf9599b3fc049c85497b",
           "2|desc.marker.7|SW-WB-05-00": "sha256:341a2f14dbb36cb3b0d1466f06c9e321917cf16fb994d29bd63e9b8f9afb1fac",
-          "2|desc.marker.8|SW-WB-05-00": "sha256:aaaa2aa1c48bfc19ec4e80a147edc892cf2b893adbd4dcd6e2a09042a7dce4dc",
+          "2|desc.marker.8|SW-WB-05-00": "sha256:ff8a86d43c159d2d9c4af0e8da8e1ff083a907f84390a6a1e1c49bd967d1f39c",
           "2|desc.marker.9|SW-WB-05-00": "sha256:f917cbce8ee417f22f18bf56841724d031e55aeec0b592fdf1f8ec4993c3ab7a",
           "2|desc.marker.10|SW-WB-05-00": "sha256:8aa290c532e47ec5616af40332a49dd9c6dc3a41baf52afb6660f211ec7be578",
           "2|desc.marker.11|SW-WB-05-00": "sha256:5b897cabe462b20a9d41ad5e0bb4b2aadc7ad36209ee0dc806576640b32b1e61",
@@ -939,8 +984,8 @@
           "2|descmd|SW-WB-05-00": null,
           "2|article|SW-WB-06-00": "sha256:0f9a03481c3b0f0f7d083e159efdc4497f278871e45ebe8c7562f77f689131e6",
           "2|desc.screen|SW-WB-06-00": "sha256:0b12324683078c4d97e3491c007c34c677eddd3856b6c6f9b58439e8ef51d81c",
-          "2|desc.policy|SW-WB-06-00": "sha256:383464f212b35d9c7816219b71c9fb5ec0e965c1a82ad3fffadcd18e258e7c98",
-          "2|desc.cases|SW-WB-06-00": "sha256:71426d023566bf81312633ca9d5fcc937f5d7270b1d293cf7b6e8bbf32e16b0f",
+          "2|desc.policy|SW-WB-06-00": "sha256:df79240a80231a4cc8e567d7fd58b1df42e4419156ad6645bdff5a7ee9b5b406",
+          "2|desc.cases|SW-WB-06-00": "sha256:9d982b0867442b47d339cf8e013685edbde5c964ade0c2705fd0959f4a850c26",
           "2|desc.marker.1|SW-WB-06-00": "sha256:11097ef6a61a0f00d83dbaf9a3947640346589b33b9d47b017f4f9c5cefc6427",
           "2|desc.marker.2|SW-WB-06-00": "sha256:26879c7f15c9964e6401b74ef1a0e25d846373c49f7b4132340fab5da3a48375",
           "2|desc.marker.3|SW-WB-06-00": "sha256:d6d305935bde573dfce082a1373abb4cc654026ff78668747240fbff726a4a6e",
@@ -948,7 +993,7 @@
           "2|desc.marker.5|SW-WB-06-00": "sha256:1774b1b05d54f6a24e4e214d1ff61f4e8937c910470a094a44f61296882b00f2",
           "2|desc.marker.6|SW-WB-06-00": "sha256:d5ab1813b94d84faf5b58b1fc9f878ea7aed3846655111d0aba75b8276f929ca",
           "2|desc.marker.7|SW-WB-06-00": "sha256:51dad3d6164bbf0e8759d6ea3f1ea8636fc5533127e3a1426f2887215e115760",
-          "2|desc.marker.8|SW-WB-06-00": "sha256:58b3494e5e367522a0c6fe085a8b937177dee4c83e36b019ee44ff37c4c1a384",
+          "2|desc.marker.8|SW-WB-06-00": "sha256:0b60f259a091a754f45b87c26ada2d915c61f9d2b152fbfe0367b6e171f0ce81",
           "2|desc.marker.9|SW-WB-06-00": "sha256:e5c4d6478e0e2ef85a64ce03a2b5c2abf582e3544012e238f6cea2b2e94a0e5b",
           "2|desc.marker.10|SW-WB-06-00": "sha256:e9c365fdaf21804d4ecb9e7db1432d99a81239bb1f820cf45fc8281961b48740",
           "2|desc.marker.11|SW-WB-06-00": "sha256:8f55c0c045c4d57fea3bf62a58cf041fad0129c9bfcc67128ce1a5e4fb1f59d7",
@@ -960,8 +1005,8 @@
           "2|descmd|SW-WB-06-00": null,
           "2|article|SW-WB-07-00": "sha256:bab2d18cdd29f54c4f9563f13fd05d839758aec11eb5e0c009704b3623c642be",
           "2|desc.screen|SW-WB-07-00": "sha256:dfd5689019ab462908318e419c85a0d76c24992d975eb8c4e3aec8ad21287b8a",
-          "2|desc.policy|SW-WB-07-00": "sha256:8706983180aec8a24ecc9506c7deca868bae152142b627f35d73dbb930c60b0b",
-          "2|desc.cases|SW-WB-07-00": "sha256:734373abbbb7d48eef856f154e77b81c32891ace8cfd03a31648da942cf8b4b3",
+          "2|desc.policy|SW-WB-07-00": "sha256:3469152f43b156e582c2c9e1675b5cf671843e8ba79814756ab10159c08fe722",
+          "2|desc.cases|SW-WB-07-00": "sha256:b523bd1e37f8aa405432d9773dc4b6bd5f50b9a9bbaf318caf14f23ae581c53a",
           "2|desc.marker.1|SW-WB-07-00": "sha256:eaee9f6c47aff8a9f50131b78136a8cf74ae442b93032fd3549e5f37ba3151dc",
           "2|desc.marker.2|SW-WB-07-00": "sha256:31a7065ec4d130ed06575f7f526e236b79e1c39341f04ed1545d7a4d05617ad5",
           "2|desc.marker.3|SW-WB-07-00": "sha256:a1bd9b9eb02cecebd36bf0fa6809150be6223ebd57319dd30d3c73b6b89f40bd",
@@ -969,9 +1014,9 @@
           "2|desc.marker.5|SW-WB-07-00": "sha256:85a2a73dd1dba9bf441ab14cd263e2518ca95c335b8a12373cd485f0ae665305",
           "2|desc.marker.6|SW-WB-07-00": "sha256:032614119b2dee07987f93a0ae20492363d4eaa3d4d0a4e526ce9fde5fa34d51",
           "2|desc.marker.7|SW-WB-07-00": "sha256:de74f343d2dd97782feb11b5368033291945ed27f67cd0eb0e58c2b9e559ef48",
-          "2|desc.marker.8|SW-WB-07-00": "sha256:611ed51f3a525477139fa0b950c12c459eca32ac7bc85d77eed0884f06001d4c",
+          "2|desc.marker.8|SW-WB-07-00": "sha256:f514e62b344c52bb57b537ff5074f5e37569ace650cc6f02dc4a8b9fb41df294",
           "2|descmd|SW-WB-07-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -1142,6 +1187,27 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|article|SW-WB-02-00",
+            "2|channel-assets|*",
+            "2|desc|SW-WB-02-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -1166,8 +1232,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -1274,7 +1340,7 @@
           "2|desc.marker.18|SW-WB-15-00": "sha256:c5ce5db8bc43437b789e380abf932e13a1881e1a64c5eacb7080471b48a76207",
           "2|desc.marker.19|SW-WB-15-00": "sha256:31f48c8f16d56865537400d185d089f08178c9a2cc829800659feabc7c868b4f",
           "2|descmd|SW-WB-15-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -1416,6 +1482,25 @@
           "event": "confirmed",
           "by": "노완순",
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+          "via": "confirm",
+          "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|channel-assets|*"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
           "via": "confirm",
           "checkpoint": null
         }
@@ -1625,8 +1710,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -1634,9 +1719,9 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "2|article|SW-WB-11-00": "sha256:00da5ffe1f5ca2e8f8a1c20dd702734a1db64648e1b2a5617203e7143b44334a",
+          "2|article|SW-WB-11-00": "sha256:dbcc978e96b5b7c73f1f607da2e518e91e60eb0cf70265588bfe1e70203ab622",
           "2|desc.screen|SW-WB-11-00": "sha256:4e58c3ac32d71f2cff760817c794cd17ba717f422d76c69521baee79cdc292ac",
-          "2|desc.policy|SW-WB-11-00": "sha256:03e97f7365f81a1f7df99dd2f3e8339db5924a7cca6090cd59da9a27e6e17b6c",
+          "2|desc.policy|SW-WB-11-00": "sha256:bbb5f5ac6e7ea2cf5217be055f0e02fe8caaedd7263d0c6cadef868b350d175a",
           "2|desc.cases|SW-WB-11-00": "sha256:03ec1fe7fafd115cc91a62986e77f771394cf4b88e9448064c92322c839154b1",
           "2|desc.marker.1|SW-WB-11-00": "sha256:8467d9a3e6b639e4397f4a649f5d84c27333357ec7409c094c61514fb50c5dbd",
           "2|desc.marker.2|SW-WB-11-00": "sha256:254769ae83da8814377b9dab07f0e519aa5f94ad9f61eb5fb00c7c93bfecdebd",
@@ -1645,10 +1730,10 @@
           "2|desc.marker.5|SW-WB-11-00": "sha256:f526a291cc82dc5fa404d38c1fc78af1839f27cc5d853131aa0d50ae01cb5023",
           "2|desc.marker.6|SW-WB-11-00": "sha256:c35a56c68f0a3cd47c7812aaa53d51131a3b195e1561e902b4c30e7af4c8eb8c",
           "2|desc.marker.7|SW-WB-11-00": "sha256:3307e000776a2fdeaf992b1f7f1a2c913352ce56d1c70d7a52b95932de3d9164",
-          "2|desc.marker.8|SW-WB-11-00": "sha256:1eaed3f0574c762f1ba4c7b5d38428a9912e7be4ca1b7127f5d1b95274fa7acf",
-          "2|desc.marker.9|SW-WB-11-00": "sha256:f27408fb4b3e9f3189586d8deba6d1213224ba6e5026d24a11fbe616c419438b",
+          "2|desc.marker.8|SW-WB-11-00": "sha256:1d39c11d40bcd71d66d0591f12c7e3b6948ab31f042fc196bae553a1c75dbfd8",
+          "2|desc.marker.9|SW-WB-11-00": "sha256:7382e8190087f584c657b31aab3a8436ec8d386d8d35f3711ba128425d167a72",
           "2|descmd|SW-WB-11-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -1789,6 +1874,26 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|channel-assets|*",
+            "2|desc|SW-WB-11-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -1817,8 +1922,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -1826,11 +1931,11 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "2|article|SW-WB-02-00": "sha256:9a724b5175ab5f0208738f91663b5daa3c27b6c75006ae84e0a21db7a312bc61",
+          "2|article|SW-WB-02-00": "sha256:cf7bdf45762cfc86b06ed30898357afa20565e7e4f83f8fe171bc2f56c9e856d",
           "2|desc.screen|SW-WB-02-00": "sha256:7ca59e3ae59abe55057da55eb813c1a81008c804b15392501e4f245b8e135fd1",
-          "2|desc.policy|SW-WB-02-00": "sha256:754d040e65f2d59d7de063c60c67f3cabe316ea856d09028fdae6d6255e8fbaf",
-          "2|desc.cases|SW-WB-02-00": "sha256:fd26535309ec3eac63be4e8c07dbb25e43ab7a54026b02933e75ea6028fbf783",
-          "2|desc.marker.1|SW-WB-02-00": "sha256:225931049526e603b57b9a4f2456d5f3371d6540b3bf66be991b1cb94f794686",
+          "2|desc.policy|SW-WB-02-00": "sha256:1565dfd18fcf7ee76b7ee566e0de13cb6a9b182565dcd2978b06e25a73f99bfb",
+          "2|desc.cases|SW-WB-02-00": "sha256:e9d688bd0fdf0754e457d80cf7922999d82671f1342b59f5be56fd87c00d9b70",
+          "2|desc.marker.1|SW-WB-02-00": "sha256:8801bc0a0bebbe75818873d9d4543647949ca4b025214bec0dc85d207de710ee",
           "2|desc.marker.2|SW-WB-02-00": "sha256:9f1cad5d099fff11602e66fff3223c9ad96b03305dba4b5a680383b1df1b97ab",
           "2|desc.marker.3|SW-WB-02-00": "sha256:0534e1ece803d7984d7499ba13e116004d5d6a87ef20370dfbc60fdfb68e0e7a",
           "2|desc.marker.4|SW-WB-02-00": "sha256:c49b75c5c9c591b01522d7986dd6c10e1949fbab1750967fa9cfe94dbd928c97",
@@ -1844,7 +1949,7 @@
           "2|desc.marker.13|SW-WB-02-00": "sha256:fd1282843d57fc0a36dc813db4558ce49dd29ec391414c6256fb7e8320387dde",
           "2|desc.marker.14|SW-WB-02-00": "sha256:b12a0f7a808cf58ec9522b972a614a76fe1aa8433d0bf4d8ea9629dbd3ef1437",
           "2|desc.marker.15|SW-WB-02-00": "sha256:a796d442ce5507875bc09e0bcbf802201c8587db7151ad5230d77d4ca39c508f",
-          "2|desc.marker.16|SW-WB-02-00": "sha256:8a531889c0d944f40c6202516909908ab057dbb366e83a8b0f39c40b5e134b33",
+          "2|desc.marker.16|SW-WB-02-00": "sha256:0ca020a1a13fe1ff181e9d6169fa235ef817b89e1c3fc6f7da880b87d4e34ca4",
           "2|desc.marker.17|SW-WB-02-00": "sha256:18ba7002e7b3671804b2cf32f5c2ed3e81a35745085623b689348dd883618d29",
           "2|desc.marker.18|SW-WB-02-00": "sha256:40797d4fcdcc0fbe5d93c535e353e2c62a1d963e8ef141066b0e4d905f86348a",
           "2|desc.marker.19|SW-WB-02-00": "sha256:6de9688d6d372673288940820cd9b2fa49f425ddf64b870008b34585fce2a493",
@@ -1871,10 +1976,12 @@
           "2|desc.marker.40|SW-WB-02-00": "sha256:b1738120623bd06dcd44b6024419f1d89a707c88ee8b26e165b6b7563d2e7174",
           "2|desc.marker.41|SW-WB-02-00": "sha256:f61a96e1b7812c051918a87981e0cc4ca40d1f511231677b3cee8f8880ff7a06",
           "2|desc.marker.42|SW-WB-02-00": "sha256:d0090712bd6021f07d3bf847a8d93bebba0b2fd442aafb8cd02b3ca57d9861ed",
-          "2|desc.marker.43|SW-WB-02-00": "sha256:e76ae01970bf00d8a14ef27000773e52e532ee5ca139dc8b44384f61350af765",
-          "2|desc.marker.44|SW-WB-02-00": "sha256:224f84f70fdd6ac1477e8b0dfb225638718ab625b2ae0732a3aa08409924ab55",
+          "2|desc.marker.43|SW-WB-02-00": "sha256:078962a75eceef278cff24433ea1804db45ba9c4c05a9bb2226c04678aba6c49",
+          "2|desc.marker.44|SW-WB-02-00": "sha256:94d6ba5c1c012eb1827addad9d6429ea7f2d099d6203b0e27caa9c111b5f0a40",
           "2|desc.marker.45|SW-WB-02-00": "sha256:1b36d90708f3aebb6e1a59515d88fedd12867f9039fd151f35e3c6a9aedde7d0",
           "2|desc.marker.46|SW-WB-02-00": "sha256:c041c2cc66b0958503a7ae20aa66f4f1e2aabae19017298da64813f3e83f5464",
+          "2|desc.marker.47|SW-WB-02-00": "sha256:50da71a9f7099c01428147f2620604e73ed3fdb2d5efa12ad50d2cab15ba4ebd",
+          "2|desc.marker.48|SW-WB-02-00": "sha256:15a7d8b053a00f6c37082802f32ea53713687ca83ead541e0acef5cd5810c044",
           "2|descmd|SW-WB-02-00": null,
           "2|article|SW-WB-04-00": "sha256:65d7f8bc37d5cb7d895d833554b3b1e6ebe4a6d9bbc593f1afaf22da8d91dbc3",
           "2|desc.screen|SW-WB-04-00": "sha256:d7795669d2f1d2b9b5cd2fdfc37d9c7769ce3abbe3a6bb1cdf931b947d90b043",
@@ -1890,8 +1997,8 @@
           "2|descmd|SW-WB-04-00": null,
           "2|article|SW-WB-05-00": "sha256:904f0c3de9af7134a75cdce17b79e156088b8b3f570593a34761b474efb4e78c",
           "2|desc.screen|SW-WB-05-00": "sha256:0dc5d4720741d384c79b65eec07e0e2f076229bd5d3aaaa9bc64bd10508b008b",
-          "2|desc.policy|SW-WB-05-00": "sha256:5cba7dc4a28aeccdf87229147a357eaa6145cc38cfb6c4bcf55fa301519bfc2c",
-          "2|desc.cases|SW-WB-05-00": "sha256:7206a30abda464c67c8643a3f41ae539697a41c2c68b5ad6ca87c96c435d24cd",
+          "2|desc.policy|SW-WB-05-00": "sha256:b540bf613a9a3de90142da50e6803f51ebbcd2566be13c1a1bbd8a62c2797e47",
+          "2|desc.cases|SW-WB-05-00": "sha256:ae9d3a5104991d8b5028d883193df09a9bd46e7b49790b12cee3be74094e5a31",
           "2|desc.marker.1|SW-WB-05-00": "sha256:6322853730a0e5e5c0516a0d44d0e1e94a710b355a5e7b2bbf2961f0cdfb860e",
           "2|desc.marker.2|SW-WB-05-00": "sha256:5a02223067039ff3598deaf8d1e426958b7c1d86ba94dbe1b98a77cc59dd0c38",
           "2|desc.marker.3|SW-WB-05-00": "sha256:0e3fa814eb6ae1b67dcd48f41b73146e9dfebc47cd595ebb3b73b55648026e4d",
@@ -1899,7 +2006,7 @@
           "2|desc.marker.5|SW-WB-05-00": "sha256:36e021e4d57bf45861c1128ba30152b6b5ab8fd5a43b18b8d85d1d7fb3a1976f",
           "2|desc.marker.6|SW-WB-05-00": "sha256:61d06a3c84f259eac8a2cdd7237a87ca494450a95f9faf9599b3fc049c85497b",
           "2|desc.marker.7|SW-WB-05-00": "sha256:341a2f14dbb36cb3b0d1466f06c9e321917cf16fb994d29bd63e9b8f9afb1fac",
-          "2|desc.marker.8|SW-WB-05-00": "sha256:aaaa2aa1c48bfc19ec4e80a147edc892cf2b893adbd4dcd6e2a09042a7dce4dc",
+          "2|desc.marker.8|SW-WB-05-00": "sha256:ff8a86d43c159d2d9c4af0e8da8e1ff083a907f84390a6a1e1c49bd967d1f39c",
           "2|desc.marker.9|SW-WB-05-00": "sha256:f917cbce8ee417f22f18bf56841724d031e55aeec0b592fdf1f8ec4993c3ab7a",
           "2|desc.marker.10|SW-WB-05-00": "sha256:8aa290c532e47ec5616af40332a49dd9c6dc3a41baf52afb6660f211ec7be578",
           "2|desc.marker.11|SW-WB-05-00": "sha256:5b897cabe462b20a9d41ad5e0bb4b2aadc7ad36209ee0dc806576640b32b1e61",
@@ -1913,8 +2020,8 @@
           "2|descmd|SW-WB-05-00": null,
           "2|article|SW-WB-07-00": "sha256:bab2d18cdd29f54c4f9563f13fd05d839758aec11eb5e0c009704b3623c642be",
           "2|desc.screen|SW-WB-07-00": "sha256:dfd5689019ab462908318e419c85a0d76c24992d975eb8c4e3aec8ad21287b8a",
-          "2|desc.policy|SW-WB-07-00": "sha256:8706983180aec8a24ecc9506c7deca868bae152142b627f35d73dbb930c60b0b",
-          "2|desc.cases|SW-WB-07-00": "sha256:734373abbbb7d48eef856f154e77b81c32891ace8cfd03a31648da942cf8b4b3",
+          "2|desc.policy|SW-WB-07-00": "sha256:3469152f43b156e582c2c9e1675b5cf671843e8ba79814756ab10159c08fe722",
+          "2|desc.cases|SW-WB-07-00": "sha256:b523bd1e37f8aa405432d9773dc4b6bd5f50b9a9bbaf318caf14f23ae581c53a",
           "2|desc.marker.1|SW-WB-07-00": "sha256:eaee9f6c47aff8a9f50131b78136a8cf74ae442b93032fd3549e5f37ba3151dc",
           "2|desc.marker.2|SW-WB-07-00": "sha256:31a7065ec4d130ed06575f7f526e236b79e1c39341f04ed1545d7a4d05617ad5",
           "2|desc.marker.3|SW-WB-07-00": "sha256:a1bd9b9eb02cecebd36bf0fa6809150be6223ebd57319dd30d3c73b6b89f40bd",
@@ -1922,7 +2029,7 @@
           "2|desc.marker.5|SW-WB-07-00": "sha256:85a2a73dd1dba9bf441ab14cd263e2518ca95c335b8a12373cd485f0ae665305",
           "2|desc.marker.6|SW-WB-07-00": "sha256:032614119b2dee07987f93a0ae20492363d4eaa3d4d0a4e526ce9fde5fa34d51",
           "2|desc.marker.7|SW-WB-07-00": "sha256:de74f343d2dd97782feb11b5368033291945ed27f67cd0eb0e58c2b9e559ef48",
-          "2|desc.marker.8|SW-WB-07-00": "sha256:611ed51f3a525477139fa0b950c12c459eca32ac7bc85d77eed0884f06001d4c",
+          "2|desc.marker.8|SW-WB-07-00": "sha256:f514e62b344c52bb57b537ff5074f5e37569ace650cc6f02dc4a8b9fb41df294",
           "2|descmd|SW-WB-07-00": null,
           "2|article|SW-WB-08-00": "sha256:4b01fb7b4c7e3926ee7fa8caf83910d378efdd928c28479083237ee06561de6f",
           "2|desc.screen|SW-WB-08-00": "sha256:f03e1dbdb6a847203ed178072e9dd4a35f559b84638535a10c958b6cdb43db7f",
@@ -2023,7 +2130,7 @@
           "2|desc.marker.18|SW-WB-15-00": "sha256:c5ce5db8bc43437b789e380abf932e13a1881e1a64c5eacb7080471b48a76207",
           "2|desc.marker.19|SW-WB-15-00": "sha256:31f48c8f16d56865537400d185d089f08178c9a2cc829800659feabc7c868b4f",
           "2|descmd|SW-WB-15-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -2191,6 +2298,27 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|article|SW-WB-02-00",
+            "2|channel-assets|*",
+            "2|desc|SW-WB-02-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -2214,8 +2342,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -2223,9 +2351,9 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "2|article|SW-WB-12-00": "sha256:8611446a80d9799bf7d0e0c9a9b223b610281df80303ea74d39031a01e23891b",
+          "2|article|SW-WB-12-00": "sha256:de3ddfae6f2ff4bdb571f01eb8aef63ac3080013779e09c80ae42daa9382a705",
           "2|desc.screen|SW-WB-12-00": "sha256:5b53fdd393c18e8a7eef9de7b767b043a86fd57396119f813de0032a5ecd6c1e",
-          "2|desc.policy|SW-WB-12-00": "sha256:df0d231b2ce998d38159008957fd91225e2a33ff9c2c1b3eb432736799bfdec7",
+          "2|desc.policy|SW-WB-12-00": "sha256:af80aab8f37cb231189a63ef2c7925087cbe23da2302e72064b4addad7bf6625",
           "2|desc.cases|SW-WB-12-00": "sha256:b6f168c709175bcaf507b6852549c0a4f7e936e82d003eb35ecdb514c39b4b2d",
           "2|desc.marker.1|SW-WB-12-00": "sha256:fb5c77e8862f5ae088fb53727511c69229fcf45565d0c8bdb965a60e5f76da7c",
           "2|desc.marker.7|SW-WB-12-00": "sha256:320d5fb24159423b2d083007a8aba41515560feb738c9691c5241316acb71715",
@@ -2234,8 +2362,8 @@
           "2|desc.marker.12|SW-WB-12-00": "sha256:6dd3f4482a176c324e93aa3e43694eb0c471b06bad08622f7581026179b91622",
           "2|desc.marker.13|SW-WB-12-00": "sha256:debcc27503ef1ac3603f54fd4e16bc8d00b9a2b5a3624f7bee3de66452646f64",
           "2|desc.marker.14|SW-WB-12-00": "sha256:fea63bef513a4eab7b9b9d720970924fc67a585d2a228f0d4fc0b88f9de9eaa9",
-          "2|desc.marker.15|SW-WB-12-00": "sha256:32438c2bcd1ae92f9052c643eb01a0064c3391d4a7e70ab561aa26db87759ece",
-          "2|desc.marker.16|SW-WB-12-00": "sha256:985d05041d283d34a862407f75e6730065492a265a339c04a439a9ff328539fd",
+          "2|desc.marker.15|SW-WB-12-00": "sha256:5f73cd1761e5ce37bd564a4cafde39dab7a977e98524786cc54733e398676da3",
+          "2|desc.marker.16|SW-WB-12-00": "sha256:56d58f314eec5cb3b3adfd2e3b9c134cc3469cfd0e6b074d44819af6fb9ab684",
           "2|desc.marker.17|SW-WB-12-00": "sha256:0e32f56a2a5c6fa19651f6d7e63e31ad1b9051a6b8141ecf8f5b492c7eafd021",
           "2|desc.marker.18|SW-WB-12-00": "sha256:bb3590667d8ec1ec02140cd6adcd5804d7cdd74942c3189ff53b224c32a39212",
           "2|desc.marker.19|SW-WB-12-00": "sha256:aa25ed99315979d1b0dd212e30ef4a1e42ea958d5f5c914ffd0dbcf7ef8e6f82",
@@ -2248,9 +2376,9 @@
           "2|desc.marker.26|SW-WB-12-00": "sha256:691c5646292638bbaeacdb7cf1116ab8d59db25990f842d4fdcb664d0e5beee6",
           "2|desc.marker.27|SW-WB-12-00": "sha256:767ce027f6fe04af9c32a2df8a50bbdb35a28763f81074e51e6159ba034eb0f3",
           "2|descmd|SW-WB-12-00": null,
-          "2|article|SW-WB-11-00": "sha256:00da5ffe1f5ca2e8f8a1c20dd702734a1db64648e1b2a5617203e7143b44334a",
+          "2|article|SW-WB-11-00": "sha256:dbcc978e96b5b7c73f1f607da2e518e91e60eb0cf70265588bfe1e70203ab622",
           "2|desc.screen|SW-WB-11-00": "sha256:4e58c3ac32d71f2cff760817c794cd17ba717f422d76c69521baee79cdc292ac",
-          "2|desc.policy|SW-WB-11-00": "sha256:03e97f7365f81a1f7df99dd2f3e8339db5924a7cca6090cd59da9a27e6e17b6c",
+          "2|desc.policy|SW-WB-11-00": "sha256:bbb5f5ac6e7ea2cf5217be055f0e02fe8caaedd7263d0c6cadef868b350d175a",
           "2|desc.cases|SW-WB-11-00": "sha256:03ec1fe7fafd115cc91a62986e77f771394cf4b88e9448064c92322c839154b1",
           "2|desc.marker.1|SW-WB-11-00": "sha256:8467d9a3e6b639e4397f4a649f5d84c27333357ec7409c094c61514fb50c5dbd",
           "2|desc.marker.2|SW-WB-11-00": "sha256:254769ae83da8814377b9dab07f0e519aa5f94ad9f61eb5fb00c7c93bfecdebd",
@@ -2259,14 +2387,14 @@
           "2|desc.marker.5|SW-WB-11-00": "sha256:f526a291cc82dc5fa404d38c1fc78af1839f27cc5d853131aa0d50ae01cb5023",
           "2|desc.marker.6|SW-WB-11-00": "sha256:c35a56c68f0a3cd47c7812aaa53d51131a3b195e1561e902b4c30e7af4c8eb8c",
           "2|desc.marker.7|SW-WB-11-00": "sha256:3307e000776a2fdeaf992b1f7f1a2c913352ce56d1c70d7a52b95932de3d9164",
-          "2|desc.marker.8|SW-WB-11-00": "sha256:1eaed3f0574c762f1ba4c7b5d38428a9912e7be4ca1b7127f5d1b95274fa7acf",
-          "2|desc.marker.9|SW-WB-11-00": "sha256:f27408fb4b3e9f3189586d8deba6d1213224ba6e5026d24a11fbe616c419438b",
+          "2|desc.marker.8|SW-WB-11-00": "sha256:1d39c11d40bcd71d66d0591f12c7e3b6948ab31f042fc196bae553a1c75dbfd8",
+          "2|desc.marker.9|SW-WB-11-00": "sha256:7382e8190087f584c657b31aab3a8436ec8d386d8d35f3711ba128425d167a72",
           "2|descmd|SW-WB-11-00": null,
-          "2|article|SW-WB-02-00": "sha256:9a724b5175ab5f0208738f91663b5daa3c27b6c75006ae84e0a21db7a312bc61",
+          "2|article|SW-WB-02-00": "sha256:cf7bdf45762cfc86b06ed30898357afa20565e7e4f83f8fe171bc2f56c9e856d",
           "2|desc.screen|SW-WB-02-00": "sha256:7ca59e3ae59abe55057da55eb813c1a81008c804b15392501e4f245b8e135fd1",
-          "2|desc.policy|SW-WB-02-00": "sha256:754d040e65f2d59d7de063c60c67f3cabe316ea856d09028fdae6d6255e8fbaf",
-          "2|desc.cases|SW-WB-02-00": "sha256:fd26535309ec3eac63be4e8c07dbb25e43ab7a54026b02933e75ea6028fbf783",
-          "2|desc.marker.1|SW-WB-02-00": "sha256:225931049526e603b57b9a4f2456d5f3371d6540b3bf66be991b1cb94f794686",
+          "2|desc.policy|SW-WB-02-00": "sha256:1565dfd18fcf7ee76b7ee566e0de13cb6a9b182565dcd2978b06e25a73f99bfb",
+          "2|desc.cases|SW-WB-02-00": "sha256:e9d688bd0fdf0754e457d80cf7922999d82671f1342b59f5be56fd87c00d9b70",
+          "2|desc.marker.1|SW-WB-02-00": "sha256:8801bc0a0bebbe75818873d9d4543647949ca4b025214bec0dc85d207de710ee",
           "2|desc.marker.2|SW-WB-02-00": "sha256:9f1cad5d099fff11602e66fff3223c9ad96b03305dba4b5a680383b1df1b97ab",
           "2|desc.marker.3|SW-WB-02-00": "sha256:0534e1ece803d7984d7499ba13e116004d5d6a87ef20370dfbc60fdfb68e0e7a",
           "2|desc.marker.4|SW-WB-02-00": "sha256:c49b75c5c9c591b01522d7986dd6c10e1949fbab1750967fa9cfe94dbd928c97",
@@ -2280,7 +2408,7 @@
           "2|desc.marker.13|SW-WB-02-00": "sha256:fd1282843d57fc0a36dc813db4558ce49dd29ec391414c6256fb7e8320387dde",
           "2|desc.marker.14|SW-WB-02-00": "sha256:b12a0f7a808cf58ec9522b972a614a76fe1aa8433d0bf4d8ea9629dbd3ef1437",
           "2|desc.marker.15|SW-WB-02-00": "sha256:a796d442ce5507875bc09e0bcbf802201c8587db7151ad5230d77d4ca39c508f",
-          "2|desc.marker.16|SW-WB-02-00": "sha256:8a531889c0d944f40c6202516909908ab057dbb366e83a8b0f39c40b5e134b33",
+          "2|desc.marker.16|SW-WB-02-00": "sha256:0ca020a1a13fe1ff181e9d6169fa235ef817b89e1c3fc6f7da880b87d4e34ca4",
           "2|desc.marker.17|SW-WB-02-00": "sha256:18ba7002e7b3671804b2cf32f5c2ed3e81a35745085623b689348dd883618d29",
           "2|desc.marker.18|SW-WB-02-00": "sha256:40797d4fcdcc0fbe5d93c535e353e2c62a1d963e8ef141066b0e4d905f86348a",
           "2|desc.marker.19|SW-WB-02-00": "sha256:6de9688d6d372673288940820cd9b2fa49f425ddf64b870008b34585fce2a493",
@@ -2307,12 +2435,14 @@
           "2|desc.marker.40|SW-WB-02-00": "sha256:b1738120623bd06dcd44b6024419f1d89a707c88ee8b26e165b6b7563d2e7174",
           "2|desc.marker.41|SW-WB-02-00": "sha256:f61a96e1b7812c051918a87981e0cc4ca40d1f511231677b3cee8f8880ff7a06",
           "2|desc.marker.42|SW-WB-02-00": "sha256:d0090712bd6021f07d3bf847a8d93bebba0b2fd442aafb8cd02b3ca57d9861ed",
-          "2|desc.marker.43|SW-WB-02-00": "sha256:e76ae01970bf00d8a14ef27000773e52e532ee5ca139dc8b44384f61350af765",
-          "2|desc.marker.44|SW-WB-02-00": "sha256:224f84f70fdd6ac1477e8b0dfb225638718ab625b2ae0732a3aa08409924ab55",
+          "2|desc.marker.43|SW-WB-02-00": "sha256:078962a75eceef278cff24433ea1804db45ba9c4c05a9bb2226c04678aba6c49",
+          "2|desc.marker.44|SW-WB-02-00": "sha256:94d6ba5c1c012eb1827addad9d6429ea7f2d099d6203b0e27caa9c111b5f0a40",
           "2|desc.marker.45|SW-WB-02-00": "sha256:1b36d90708f3aebb6e1a59515d88fedd12867f9039fd151f35e3c6a9aedde7d0",
           "2|desc.marker.46|SW-WB-02-00": "sha256:c041c2cc66b0958503a7ae20aa66f4f1e2aabae19017298da64813f3e83f5464",
+          "2|desc.marker.47|SW-WB-02-00": "sha256:50da71a9f7099c01428147f2620604e73ed3fdb2d5efa12ad50d2cab15ba4ebd",
+          "2|desc.marker.48|SW-WB-02-00": "sha256:15a7d8b053a00f6c37082802f32ea53713687ca83ead541e0acef5cd5810c044",
           "2|descmd|SW-WB-02-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -2445,6 +2575,28 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|article|SW-WB-02-00",
+            "2|channel-assets|*",
+            "2|desc|SW-WB-02-00",
+            "2|desc|SW-WB-11-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -2469,8 +2621,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -2492,8 +2644,8 @@
           "2|descmd|SW-WB-04-00": null,
           "2|article|SW-WB-05-00": "sha256:904f0c3de9af7134a75cdce17b79e156088b8b3f570593a34761b474efb4e78c",
           "2|desc.screen|SW-WB-05-00": "sha256:0dc5d4720741d384c79b65eec07e0e2f076229bd5d3aaaa9bc64bd10508b008b",
-          "2|desc.policy|SW-WB-05-00": "sha256:5cba7dc4a28aeccdf87229147a357eaa6145cc38cfb6c4bcf55fa301519bfc2c",
-          "2|desc.cases|SW-WB-05-00": "sha256:7206a30abda464c67c8643a3f41ae539697a41c2c68b5ad6ca87c96c435d24cd",
+          "2|desc.policy|SW-WB-05-00": "sha256:b540bf613a9a3de90142da50e6803f51ebbcd2566be13c1a1bbd8a62c2797e47",
+          "2|desc.cases|SW-WB-05-00": "sha256:ae9d3a5104991d8b5028d883193df09a9bd46e7b49790b12cee3be74094e5a31",
           "2|desc.marker.1|SW-WB-05-00": "sha256:6322853730a0e5e5c0516a0d44d0e1e94a710b355a5e7b2bbf2961f0cdfb860e",
           "2|desc.marker.2|SW-WB-05-00": "sha256:5a02223067039ff3598deaf8d1e426958b7c1d86ba94dbe1b98a77cc59dd0c38",
           "2|desc.marker.3|SW-WB-05-00": "sha256:0e3fa814eb6ae1b67dcd48f41b73146e9dfebc47cd595ebb3b73b55648026e4d",
@@ -2501,7 +2653,7 @@
           "2|desc.marker.5|SW-WB-05-00": "sha256:36e021e4d57bf45861c1128ba30152b6b5ab8fd5a43b18b8d85d1d7fb3a1976f",
           "2|desc.marker.6|SW-WB-05-00": "sha256:61d06a3c84f259eac8a2cdd7237a87ca494450a95f9faf9599b3fc049c85497b",
           "2|desc.marker.7|SW-WB-05-00": "sha256:341a2f14dbb36cb3b0d1466f06c9e321917cf16fb994d29bd63e9b8f9afb1fac",
-          "2|desc.marker.8|SW-WB-05-00": "sha256:aaaa2aa1c48bfc19ec4e80a147edc892cf2b893adbd4dcd6e2a09042a7dce4dc",
+          "2|desc.marker.8|SW-WB-05-00": "sha256:ff8a86d43c159d2d9c4af0e8da8e1ff083a907f84390a6a1e1c49bd967d1f39c",
           "2|desc.marker.9|SW-WB-05-00": "sha256:f917cbce8ee417f22f18bf56841724d031e55aeec0b592fdf1f8ec4993c3ab7a",
           "2|desc.marker.10|SW-WB-05-00": "sha256:8aa290c532e47ec5616af40332a49dd9c6dc3a41baf52afb6660f211ec7be578",
           "2|desc.marker.11|SW-WB-05-00": "sha256:5b897cabe462b20a9d41ad5e0bb4b2aadc7ad36209ee0dc806576640b32b1e61",
@@ -2515,8 +2667,8 @@
           "2|descmd|SW-WB-05-00": null,
           "2|article|SW-WB-06-00": "sha256:0f9a03481c3b0f0f7d083e159efdc4497f278871e45ebe8c7562f77f689131e6",
           "2|desc.screen|SW-WB-06-00": "sha256:0b12324683078c4d97e3491c007c34c677eddd3856b6c6f9b58439e8ef51d81c",
-          "2|desc.policy|SW-WB-06-00": "sha256:383464f212b35d9c7816219b71c9fb5ec0e965c1a82ad3fffadcd18e258e7c98",
-          "2|desc.cases|SW-WB-06-00": "sha256:71426d023566bf81312633ca9d5fcc937f5d7270b1d293cf7b6e8bbf32e16b0f",
+          "2|desc.policy|SW-WB-06-00": "sha256:df79240a80231a4cc8e567d7fd58b1df42e4419156ad6645bdff5a7ee9b5b406",
+          "2|desc.cases|SW-WB-06-00": "sha256:9d982b0867442b47d339cf8e013685edbde5c964ade0c2705fd0959f4a850c26",
           "2|desc.marker.1|SW-WB-06-00": "sha256:11097ef6a61a0f00d83dbaf9a3947640346589b33b9d47b017f4f9c5cefc6427",
           "2|desc.marker.2|SW-WB-06-00": "sha256:26879c7f15c9964e6401b74ef1a0e25d846373c49f7b4132340fab5da3a48375",
           "2|desc.marker.3|SW-WB-06-00": "sha256:d6d305935bde573dfce082a1373abb4cc654026ff78668747240fbff726a4a6e",
@@ -2524,7 +2676,7 @@
           "2|desc.marker.5|SW-WB-06-00": "sha256:1774b1b05d54f6a24e4e214d1ff61f4e8937c910470a094a44f61296882b00f2",
           "2|desc.marker.6|SW-WB-06-00": "sha256:d5ab1813b94d84faf5b58b1fc9f878ea7aed3846655111d0aba75b8276f929ca",
           "2|desc.marker.7|SW-WB-06-00": "sha256:51dad3d6164bbf0e8759d6ea3f1ea8636fc5533127e3a1426f2887215e115760",
-          "2|desc.marker.8|SW-WB-06-00": "sha256:58b3494e5e367522a0c6fe085a8b937177dee4c83e36b019ee44ff37c4c1a384",
+          "2|desc.marker.8|SW-WB-06-00": "sha256:0b60f259a091a754f45b87c26ada2d915c61f9d2b152fbfe0367b6e171f0ce81",
           "2|desc.marker.9|SW-WB-06-00": "sha256:e5c4d6478e0e2ef85a64ce03a2b5c2abf582e3544012e238f6cea2b2e94a0e5b",
           "2|desc.marker.10|SW-WB-06-00": "sha256:e9c365fdaf21804d4ecb9e7db1432d99a81239bb1f820cf45fc8281961b48740",
           "2|desc.marker.11|SW-WB-06-00": "sha256:8f55c0c045c4d57fea3bf62a58cf041fad0129c9bfcc67128ce1a5e4fb1f59d7",
@@ -2536,8 +2688,8 @@
           "2|descmd|SW-WB-06-00": null,
           "2|article|SW-WB-07-00": "sha256:bab2d18cdd29f54c4f9563f13fd05d839758aec11eb5e0c009704b3623c642be",
           "2|desc.screen|SW-WB-07-00": "sha256:dfd5689019ab462908318e419c85a0d76c24992d975eb8c4e3aec8ad21287b8a",
-          "2|desc.policy|SW-WB-07-00": "sha256:8706983180aec8a24ecc9506c7deca868bae152142b627f35d73dbb930c60b0b",
-          "2|desc.cases|SW-WB-07-00": "sha256:734373abbbb7d48eef856f154e77b81c32891ace8cfd03a31648da942cf8b4b3",
+          "2|desc.policy|SW-WB-07-00": "sha256:3469152f43b156e582c2c9e1675b5cf671843e8ba79814756ab10159c08fe722",
+          "2|desc.cases|SW-WB-07-00": "sha256:b523bd1e37f8aa405432d9773dc4b6bd5f50b9a9bbaf318caf14f23ae581c53a",
           "2|desc.marker.1|SW-WB-07-00": "sha256:eaee9f6c47aff8a9f50131b78136a8cf74ae442b93032fd3549e5f37ba3151dc",
           "2|desc.marker.2|SW-WB-07-00": "sha256:31a7065ec4d130ed06575f7f526e236b79e1c39341f04ed1545d7a4d05617ad5",
           "2|desc.marker.3|SW-WB-07-00": "sha256:a1bd9b9eb02cecebd36bf0fa6809150be6223ebd57319dd30d3c73b6b89f40bd",
@@ -2545,9 +2697,9 @@
           "2|desc.marker.5|SW-WB-07-00": "sha256:85a2a73dd1dba9bf441ab14cd263e2518ca95c335b8a12373cd485f0ae665305",
           "2|desc.marker.6|SW-WB-07-00": "sha256:032614119b2dee07987f93a0ae20492363d4eaa3d4d0a4e526ce9fde5fa34d51",
           "2|desc.marker.7|SW-WB-07-00": "sha256:de74f343d2dd97782feb11b5368033291945ed27f67cd0eb0e58c2b9e559ef48",
-          "2|desc.marker.8|SW-WB-07-00": "sha256:611ed51f3a525477139fa0b950c12c459eca32ac7bc85d77eed0884f06001d4c",
+          "2|desc.marker.8|SW-WB-07-00": "sha256:f514e62b344c52bb57b537ff5074f5e37569ace650cc6f02dc4a8b9fb41df294",
           "2|descmd|SW-WB-07-00": null,
-          "2|channel-assets|*": "sha256:7653f629dab73719f95fbab2766800e96fb2470835643215dca482d8de3c1275"
+          "2|channel-assets|*": "sha256:7cfb652997f33265827522f0c426cecf72ff8d32d6df78a45d78189c4da80035"
         }
       },
       "withdrawn": null,
@@ -2679,6 +2831,25 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T14:38:54.743Z",
+          "event": "reopened",
+          "changed": [
+            "2|channel-assets|*"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -2784,8 +2955,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -2793,14 +2964,14 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "3/front|page|SW-WB-02-00": "69d7fd4e218060f5a32d37778dfc3794b6d0f829ba92a1b71fdc2459b9a833ab",
-          "3/front|map|SW-WB-02-00": "0e4e0d7a0fd0ba02617097211515a697dddf4ddf54fe645347926cb89726648d",
-          "3/front|file|front/resources/css/app.css": "070a13a2d0e1a7c08d13700ceb6fb0dbae2c59518b82268d4aadfff123518b36",
+          "3/front|page|SW-WB-02-00": "44b031bc2220c8d2d6340240477e58720803e650d9b382bb429fc70d191ee357",
+          "3/front|map|SW-WB-02-00": "c0ef50132f2f2baf81bafe5dfd8fe86fa3b5e2ffc81352ada700d8df13879988",
+          "3/front|file|front/resources/css/app.css": "8c3e1d59f42b4e58d00b471563f56b1537f8428e16c89c1a23f36aa60bb79a53",
           "3/front|file|front/resources/css/base.css": "1ebf6d46cd286a9b541951797892fb2cf5e9088256bbde33b60077bfce6725ac",
-          "3/front|file|front/resources/css/board.css": "28be582b615d35c463fba374383669ed2e77ad06ce5d7fe2a23cec2e97a31e70",
+          "3/front|file|front/resources/css/board.css": "758980b8bd93dcd2ae9b9f472ce1ba77feeef2521e7853967f5e6ae7f149a758",
           "3/front|file|front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
-          "3/front|file|front/resources/js/board.js": "b77fa4c3fdd019c9d5a905e1f865cedee200aba4b779749dd50af6acea276b3f",
-          "3/front|file|front/resources/js/common.js": "7e09fc795f0d8101291c77d7a5eb8656ee302771df9a2270c24fe3576184b36d",
+          "3/front|file|front/resources/js/board.js": "149067171d40696ef61cc0c418af82302c422614a88fe7d8becdf0f8c43dfe83",
+          "3/front|file|front/resources/js/common.js": "c5d68981e460e1bbcddff9f5769707d460a0dfa4f3a13cd8d6bf1127d477f2fb",
           "3/front|file|front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e"
         }
       },
@@ -2906,6 +3077,30 @@
           "event": "confirmed",
           "by": "노완순",
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+          "via": "confirm",
+          "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:07:46.088Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/css/app.css",
+            "3/front|file|front/resources/css/board.css",
+            "3/front|file|front/resources/js/board.js",
+            "3/front|file|front/resources/js/common.js",
+            "3/front|map|SW-WB-02-00",
+            "3/front|page|SW-WB-02-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
           "via": "confirm",
           "checkpoint": null
         }
@@ -3063,8 +3258,8 @@
       "state": "confirmed",
       "confirmed": {
         "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
+        "at": "2026-12-11T15:14:34.827Z",
+        "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
         "via": "confirm",
         "checkpoint": null,
         "sections": [
@@ -3072,14 +3267,14 @@
         ],
         "fpVersion": 2,
         "fingerprint": {
-          "3/front|page|SW-WB-05-00": "1fa7b7b3900a367ad89231ce91c20bd16766bb5b45529b77c606497927c8c9cc",
+          "3/front|page|SW-WB-05-00": "0f1a2493c30c21c1ff4211331c7539b9fc00b1cde1ee6b826be3a31e0010e0ae",
           "3/front|map|SW-WB-05-00": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
-          "3/front|file|front/resources/css/app.css": "070a13a2d0e1a7c08d13700ceb6fb0dbae2c59518b82268d4aadfff123518b36",
+          "3/front|file|front/resources/css/app.css": "8c3e1d59f42b4e58d00b471563f56b1537f8428e16c89c1a23f36aa60bb79a53",
           "3/front|file|front/resources/css/base.css": "1ebf6d46cd286a9b541951797892fb2cf5e9088256bbde33b60077bfce6725ac",
           "3/front|file|front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
           "3/front|file|front/resources/css/weekly.css": "4bf740a1faed656839f68310a76685823d4c18a71e37a07bdce56927f0ee4db4",
-          "3/front|file|front/resources/js/common.js": "7e09fc795f0d8101291c77d7a5eb8656ee302771df9a2270c24fe3576184b36d",
-          "3/front|file|front/resources/js/weekly.js": "6874cf465fc6448eac84b112b27f67b8267458f391712917c6c87e2ebbaad395",
+          "3/front|file|front/resources/js/common.js": "c5d68981e460e1bbcddff9f5769707d460a0dfa4f3a13cd8d6bf1127d477f2fb",
+          "3/front|file|front/resources/js/weekly.js": "b957d48befd8b7adb2287f0cb51caa8b159a5087b3a2eda1bc8f9596865dbdc7",
           "3/front|file|front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e"
         }
       },
@@ -3186,6 +3381,28 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:07:46.088Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/css/app.css",
+            "3/front|file|front/resources/js/common.js",
+            "3/front|file|front/resources/js/weekly.js",
+            "3/front|page|SW-WB-05-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
         }
       ]
     },
@@ -3217,64 +3434,8 @@
         "work": "w-82e00105e8",
         "declaredAt": "2026-12-09T00:57:31.789Z"
       },
-      "state": "confirmed",
-      "confirmed": {
-        "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
-        "via": "confirm",
-        "checkpoint": null,
-        "sections": [
-          3
-        ],
-        "fpVersion": 2,
-        "fingerprint": {
-          "3/front|page|SW-WB-01-00": "353f2948853721d4ca8ed1a31a68ca999257ade714d23341158da0b0983077a9",
-          "3/front|map|SW-WB-01-00": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
-          "3/front|file|front/resources/css/app.css": "070a13a2d0e1a7c08d13700ceb6fb0dbae2c59518b82268d4aadfff123518b36",
-          "3/front|file|front/resources/css/base.css": "1ebf6d46cd286a9b541951797892fb2cf5e9088256bbde33b60077bfce6725ac",
-          "3/front|file|front/resources/css/login.css": "68e5e735fbef0eca05c17ab1b507eb104a6c820a3f0edef1ce89bff24deae48d",
-          "3/front|file|front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
-          "3/front|file|front/resources/js/common.js": "7e09fc795f0d8101291c77d7a5eb8656ee302771df9a2270c24fe3576184b36d",
-          "3/front|file|front/resources/js/login.js": "0264be442126376f7e825d8a80657c5612d97e85abe684e647e0999e16597110",
-          "3/front|file|front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e",
-          "3/front|page|SW-WB-02-00": "69d7fd4e218060f5a32d37778dfc3794b6d0f829ba92a1b71fdc2459b9a833ab",
-          "3/front|map|SW-WB-02-00": "0e4e0d7a0fd0ba02617097211515a697dddf4ddf54fe645347926cb89726648d",
-          "3/front|file|front/resources/css/board.css": "28be582b615d35c463fba374383669ed2e77ad06ce5d7fe2a23cec2e97a31e70",
-          "3/front|file|front/resources/js/board.js": "b77fa4c3fdd019c9d5a905e1f865cedee200aba4b779749dd50af6acea276b3f",
-          "3/front|page|SW-WB-04-00": "5ca18e79049ab1ea8892b12c1e21548fce084a47a27a8f4b43b323e313dc3b31",
-          "3/front|map|SW-WB-04-00": "37cd344c259ba992bbbb32cd1976948376ab87c3dddc9af9c512b75661622c9e",
-          "3/front|file|front/resources/css/weekly.css": "4bf740a1faed656839f68310a76685823d4c18a71e37a07bdce56927f0ee4db4",
-          "3/front|page|SW-WB-05-00": "1fa7b7b3900a367ad89231ce91c20bd16766bb5b45529b77c606497927c8c9cc",
-          "3/front|map|SW-WB-05-00": "a20cc108564fe5b52c36a4d4d0dd1496c2f666747361554fd8e714e77bc4bf72",
-          "3/front|file|front/resources/js/weekly.js": "6874cf465fc6448eac84b112b27f67b8267458f391712917c6c87e2ebbaad395",
-          "3/front|page|SW-WB-06-00": "fc6b7e6d16b4940e5f44634524556f488541518fb64bacda10496426f9dbefa7",
-          "3/front|map|SW-WB-06-00": "a1db815e25b29c03f941eac2d82d48d0a69f331adb22aeb47834c3f7c6e314e4",
-          "3/front|page|SW-WB-07-00": "e23cfc5828d139eb86e66fbb06d8f4741465c772a439ca418db68e0071f57ce2",
-          "3/front|map|SW-WB-07-00": "4ce1d03158dcc34c891a20960a8077f4a0fc14bd48794078fbf5add974f6413a",
-          "3/front|page|SW-WB-08-00": "43a25c9194c901cbe89060f70e9a73dd607bfddc12bd0710d06cb5327f764bde",
-          "3/front|map|SW-WB-08-00": "fcaba3e1bf4b09b0a9a8250e4c377269c9b860ecf1a13f1470da65bf8a720ba1",
-          "3/front|file|front/resources/css/kpi.css": "c3a60f48c66d276abcda9d350130f135c90e9a047a3a430914807c4263cbfe78",
-          "3/front|file|front/resources/js/kpi.js": "29adfabee4ad8f79036d1fdabba48560b3a335240f9b3ab23e01541fde9056bc",
-          "3/front|page|SW-WB-09-00": "3a6a2f71c543269ad59ad0864823fd84d47915aec8524531c468de1286fd12ce",
-          "3/front|map|SW-WB-09-00": "16095f84725e90113dc84554675c7801af3bf587403ae31cb9c2a728362e99b5",
-          "3/front|file|front/resources/css/settings.css": "6a70767ea78a3db0b6fb335424900be06be3e5057881e4f817b21eb4d8d77bce",
-          "3/front|file|front/resources/js/settings.js": "3c2ec92715055f91632d7e53b5b9879ffa71ce2c28773e9da732ee18425ee3f7",
-          "3/front|page|SW-WB-10-00": "5cca791ab9989f019ed5f6a3cb52eb18cccce047c19d304d0316568578799991",
-          "3/front|map|SW-WB-10-00": "8cf90637f2588b2495a50811869b4d6a2791d42647c6ac531b2b893af44619f1",
-          "3/front|page|SW-WB-11-00": "c091f7af179e5e71c892d44fc3be7eb203f2b21c13f384ccec2de13e2b11dde0",
-          "3/front|map|SW-WB-11-00": "4fc8e59dcf43c6a88fa37e75053f8bb0bcccfc8a56c2c91e9c328081164369a0",
-          "3/front|page|SW-WB-12-00": "38ffe90ae43f38dd4bb66f1b1babda2d641fae8b422086030e97e004d39aa5b5",
-          "3/front|map|SW-WB-12-00": "885b60fe2a38641f24a5e4764853c783c3ee55ba2f1b369aa848ba41cdd8e2a0",
-          "3/front|file|front/resources/js/import.js": "a521cdb19541668d993a57bff2ba28720232826e32b19c0d382d44c35737ed06",
-          "3/front|page|SW-WB-13-00": "52808d7a78efb73d7abc504f85bcd5bd35351ea22a7d8d30556820e948958435",
-          "3/front|map|SW-WB-13-00": "fb0e152822f8681bbb5fae96fe6b05059f3de7938262a68f93216470aab58f14",
-          "3/front|page|SW-WB-14-00": "b85a8387c6d9d781740bca6b5497d484563994161889bb1ac91829b0bef411fe",
-          "3/front|map|SW-WB-14-00": "0b180bc91ea9de0c10d057d134900571a11277e73d6796210b14d72c3dfb5ab8",
-          "3/front|page|SW-WB-15-00": "8e4dffcc7b77ed4f06242753b1cae607e09b6f7b0ca5a94f959f60d8ab3dc554",
-          "3/front|map|SW-WB-15-00": "ce713f7446798cbaeb19801621f2b1f26a1708170ca6f7b4234283bc4500eeaf"
-        }
-      },
+      "state": "open",
+      "confirmed": null,
       "withdrawn": null,
       "history": [
         {
@@ -3454,6 +3615,59 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:07:46.088Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/css/app.css",
+            "3/front|file|front/resources/css/board.css",
+            "3/front|file|front/resources/css/settings.css",
+            "3/front|file|front/resources/js/board.js",
+            "3/front|file|front/resources/js/common.js",
+            "3/front|file|front/resources/js/login.js",
+            "3/front|file|front/resources/js/settings.js",
+            "3/front|file|front/resources/js/weekly.js",
+            "3/front|map|SW-WB-01-00",
+            "3/front|map|SW-WB-02-00",
+            "3/front|page|SW-WB-01-00",
+            "3/front|page|SW-WB-02-00",
+            "3/front|page|SW-WB-04-00",
+            "3/front|page|SW-WB-05-00",
+            "3/front|page|SW-WB-06-00",
+            "3/front|page|SW-WB-07-00",
+            "3/front|page|SW-WB-08-00",
+            "3/front|page|SW-WB-09-00",
+            "3/front|page|SW-WB-10-00",
+            "3/front|page|SW-WB-11-00",
+            "3/front|page|SW-WB-12-00",
+            "3/front|page|SW-WB-13-00",
+            "3/front|page|SW-WB-14-00",
+            "3/front|page|SW-WB-15-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:14:48.369Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/js/login.js"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-11T15:14:34.827Z"
+          }
         }
       ]
     },
@@ -3472,29 +3686,8 @@
         "work": "w-6a26ff7806",
         "declaredAt": "2026-12-10T06:02:08.311Z"
       },
-      "state": "confirmed",
-      "confirmed": {
-        "by": "노완순",
-        "at": "2026-12-10T10:01:48.358Z",
-        "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
-        "via": "confirm",
-        "checkpoint": null,
-        "sections": [
-          3
-        ],
-        "fpVersion": 2,
-        "fingerprint": {
-          "3/front|page|SW-WB-01-00": "353f2948853721d4ca8ed1a31a68ca999257ade714d23341158da0b0983077a9",
-          "3/front|map|SW-WB-01-00": "98db7041a2901c37ca7b586eaf5019bf7a611b808ed7844173924e839f037f72",
-          "3/front|file|front/resources/css/app.css": "070a13a2d0e1a7c08d13700ceb6fb0dbae2c59518b82268d4aadfff123518b36",
-          "3/front|file|front/resources/css/base.css": "1ebf6d46cd286a9b541951797892fb2cf5e9088256bbde33b60077bfce6725ac",
-          "3/front|file|front/resources/css/login.css": "68e5e735fbef0eca05c17ab1b507eb104a6c820a3f0edef1ce89bff24deae48d",
-          "3/front|file|front/resources/css/reset.css": "f6e97fa76d8b05ba04325fda511165d97b80397af9fa6e4afce3912895b1292f",
-          "3/front|file|front/resources/js/common.js": "7e09fc795f0d8101291c77d7a5eb8656ee302771df9a2270c24fe3576184b36d",
-          "3/front|file|front/resources/js/login.js": "0264be442126376f7e825d8a80657c5612d97e85abe684e647e0999e16597110",
-          "3/front|file|front/spec/structure.yml": "d3ecfca9e2b2633336bbae2ceecbe978fed3e4dd23feede7bc96c16bd78c199e"
-        }
-      },
+      "state": "open",
+      "confirmed": null,
       "withdrawn": null,
       "history": [
         {
@@ -3570,12 +3763,46 @@
           "evidence": "기획서 디자인 v2 맞춤(g42) 반영 뒤 퍼블 화면(담당자·팀장 설정 메뉴, 위클리 주 이동)을 로컬 화면으로 보고 확인",
           "via": "confirm",
           "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:07:46.088Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/css/app.css",
+            "3/front|file|front/resources/js/common.js",
+            "3/front|file|front/resources/js/login.js",
+            "3/front|map|SW-WB-01-00",
+            "3/front|page|SW-WB-01-00"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-10T10:01:48.358Z"
+          }
+        },
+        {
+          "at": "2026-12-11T15:14:34.827Z",
+          "event": "confirmed",
+          "by": "노완순",
+          "evidence": "Front 1.4.0(기획서 v1.8.0 반영) 화면을 Browser 창에서 직접 확인",
+          "via": "confirm",
+          "checkpoint": null
+        },
+        {
+          "at": "2026-12-11T15:14:48.369Z",
+          "event": "reopened",
+          "changed": [
+            "3/front|file|front/resources/js/login.js"
+          ],
+          "previous": {
+            "by": "노완순",
+            "at": "2026-12-11T15:14:34.827Z"
+          }
         }
       ]
     }
   ],
   "reflections": [],
   "nextRf": 1,
-  "updatedAt": "2026-12-10T10:01:48.358Z",
-  "seal": "sha256:46506491de230e96a5ad9a0a7461f7223aae3e55588d297e1e8fbedf44a7d60c"
+  "updatedAt": "2026-12-11T15:14:48.369Z",
+  "seal": "sha256:fe69229039f3baf454f7121dd3871907ea1173ec0ef15921001a9d74b8aaeacf"
 }
