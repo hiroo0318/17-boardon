@@ -219,7 +219,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var lastErr: String?
   var working = 0
   var loop: Task<Void, Never>?
-  var queue: [(conv: String, text: String)] = []
+  var queue: [(conv: String, text: String, kind: String)] = []
   var busy = false, sumBusy = false
   var sumErr: String?
   var convs: [String: (turns: [(u: String, a: String)], at: Date)] = [:]
@@ -399,11 +399,11 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   func tick() async {
     if Date().timeIntervalSince(lastCliCheck) > (cliOk == true ? 300 : 30) { await checkCli() }
     do {
-      let got = try await rpc("pc_pull", ["p_pc_name": cfg.pcName, "p_cli": "claude", "p_cli_ok": cliOk.map { $0 as Any } ?? NSNull()])
+      let got = try await rpc("pc_pull", ["p_pc_name": cfg.pcName, "p_cli": "claude", "p_cli_ok": cliOk.map { $0 as Any } ?? NSNull(), "p_caps": "suggest"])
       if lastErr != nil { log("✓ 사이트에 다시 연결됐어요") }
       if !online || lastErr != nil { if !online && lastErr == nil { log("✓ 사이트에 연결됨") }; online = true; lastErr = nil; refreshIcon() }
       if let arr = got as? [[String: Any]], !arr.isEmpty {
-        for m in arr { if let c = m["conv"] as? String, let t = m["text"] as? String { queue.append((c, t)) } }
+        for m in arr { if let c = m["conv"] as? String, let t = m["text"] as? String { queue.append((c, t, m["kind"] as? String ?? "text")) } }
         Task { await work() }
       }
       if cfg.summaryToken != nil && !sumBusy { sumBusy = true; Task { await summaryTick(); sumBusy = false } }
@@ -437,6 +437,16 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     while !queue.isEmpty {
       let m = queue.removeFirst()
       working += 1; refreshIcon()
+      if m.kind == "suggest" {
+        log("← 과제 추천 요청")
+        _ = try? await rpc("pc_reply", ["p_conv": m.conv, "p_kind": "working", "p_text": "내 PC의 Claude Code가 과제를 찾고 있어요…"])
+        let a = await suggest(m.text)
+        do { _ = try await rpc("pc_reply", ["p_conv": m.conv, "p_kind": a.kind, "p_text": a.text]) }
+        catch { log("✗ 결과 보내기 실패: \((error as? RpcError)?.message ?? error.localizedDescription)") }
+        log("→ 과제 추천 보냄 (\(a.kind))")
+        working -= 1; refreshIcon()
+        continue
+      }
       log("← 받은 말 (\(m.text.count)자)")
       _ = try? await rpc("pc_reply", ["p_conv": m.conv, "p_kind": "working", "p_text": "내 PC의 Claude Code가 처리하고 있어요…"])
       let a = await ask(m.conv, m.text)
@@ -474,6 +484,27 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
       return ("error", "Claude 사용 한도에 닿았어요. 잠시 뒤 다시 보내 주세요. (\(why.prefix(120)))")
     }
     return ("error", "답을 만들지 못했어요: \(why.prefix(300))")
+  }
+
+  /* 과제 AI 추천 — 사이트(DB)가 만든 요청 글을 도구·MCP 없이 돌려 결과 글을 그대로 돌려준다 */
+  func suggest(_ text: String) async -> (kind: String, text: String) {
+    guard let exe = claudeExe ?? findClaude() else { return ("error", "이 PC에서 Claude Code를 찾지 못했어요.") }
+    var args = ["-p", text, "--output-format", "json", "--no-session-persistence", "--tools", "",
+                "--strict-mcp-config", "--permission-mode", "dontAsk", "--setting-sources", "project,local"]
+    if let m = cfg.model { args += ["--model", m] }
+    let a2 = args, env = childEnv, t = Double(cfg.timeoutSec)
+    let r = await Task.detached { runProcess(exe, a2, cwd: WORK_DIR, env: env, timeout: t) }.value
+    let j = (try? JSONSerialization.jsonObject(with: Data(r.out.utf8))) as? [String: Any]
+    if let j = j, let res = j["result"] as? String, (j["is_error"] as? Bool) != true { return ("suggest", res) }
+    var why = (j?["result"] as? String) ?? r.err.split(separator: "\n").suffix(3).joined(separator: " ")
+    if why.isEmpty { why = r.timedOut ? "시간 초과" : "종료 코드 \(r.code)" }
+    if why.range(of: "log ?in|login|auth", options: [.regularExpression, .caseInsensitive]) != nil {
+      cliOk = false; refreshIcon(); return ("error", "이 PC의 Claude Code가 로그인돼 있지 않아요. 로그인한 뒤 다시 눌러 주세요.")
+    }
+    if why.range(of: "limit|usage", options: [.regularExpression, .caseInsensitive]) != nil {
+      return ("error", "Claude 사용 한도에 닿았어요. 잠시 뒤 다시 눌러 주세요.")
+    }
+    return ("error", "과제를 찾지 못했어요: \(why.prefix(200))")
   }
 
   // MARK: 위클리 AI 요약

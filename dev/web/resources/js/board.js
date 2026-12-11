@@ -141,6 +141,7 @@
     $('#noResult').hidden = !(S.searching && list.length === 0);
     $('#emptyBox').hidden = S.searching || list.length > 0;
     $('#quickLog').hidden = S.searching;
+    if (window.BoardonAiTask) BoardonAiTask.update(S.cards, S.tasks, reload, S.searching);
   }
 
   function applyView() {

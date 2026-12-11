@@ -280,6 +280,25 @@ function Start-Chat($m) {
   if (CfgStr 'model') { $argv += @('--model', (CfgStr 'model')) }
   $script:job = @{ kind = 'chat'; conv = $m.conv; text = $m.text; run = (Start-Claude $argv (Prompt-For $m.conv $m.text)) }
 }
+# 과제 AI 추천 — 사이트(DB)가 만든 요청 글을 도구·MCP 없이 돌려 결과 글을 그대로 돌려준다
+function Start-Suggest($m) {
+  Write-Log '← 과제 추천 요청'
+  try { Invoke-Rpc 'pc_reply' @{ p_conv = $m.conv; p_kind = 'working'; p_text = '내 PC의 Claude Code가 과제를 찾고 있어요…' } | Out-Null } catch {}
+  if (-not $script:claudeExe) { $script:claudeExe = Find-Claude }
+  if (-not $script:claudeExe) { Send-Reply $m.conv 'error' '이 PC에서 Claude Code를 찾지 못했어요.'; return }
+  $argv = @('-p', '--output-format', 'json', '--no-session-persistence', '--tools', '', '--strict-mcp-config', '--permission-mode', 'dontAsk', '--setting-sources', 'project,local')
+  if (CfgStr 'model') { $argv += @('--model', (CfgStr 'model')) }
+  $script:job = @{ kind = 'suggest'; conv = $m.conv; run = (Start-Claude $argv ([string]$m.text)) }
+}
+function Finish-Suggest($j, [string]$out, [string]$err) {
+  $res = $null; try { $res = ConvertFrom-Json $out } catch {}
+  if ($res -and ($res.result -is [string]) -and -not $res.is_error) { Send-Reply $j.conv 'suggest' $res.result; return }
+  $why = if ($res -and $res.result) { [string]$res.result } else { (($err -split "`n") | Where-Object { $_.Trim() } | Select-Object -Last 3) -join ' ' }
+  if (-not $why) { $why = $(if ($j.run.killed) { '시간 초과' } else { '응답 없음' }) }
+  if ($why -match '(?i)log ?in|login|auth') { $script:cliOk = $false; Send-Reply $j.conv 'error' '이 PC의 Claude Code가 로그인돼 있지 않아요. 로그인한 뒤 다시 눌러 주세요.'; return }
+  if ($why -match '(?i)limit|usage') { Send-Reply $j.conv 'error' 'Claude 사용 한도에 닿았어요. 잠시 뒤 다시 눌러 주세요.'; return }
+  Send-Reply $j.conv 'error' ('과제를 찾지 못했어요: ' + $why.Substring(0, [Math]::Min(200, $why.Length)))
+}
 function Send-Reply([string]$conv, [string]$kind, [string]$text) {
   try { Invoke-Rpc 'pc_reply' @{ p_conv = $conv; p_kind = $kind; p_text = $text } | Out-Null } catch { Write-Log ('✗ 답 보내기 실패: ' + $_.Exception.Message) }
   Write-Log ('→ 답 보냄 (' + $kind + ')')
@@ -367,7 +386,9 @@ function Check-Job {
   }
   if (-not ($j.run.out.IsCompleted -and $j.run.err.IsCompleted)) { return }
   $script:job = $null
-  if ($j.kind -eq 'chat') { Finish-Chat $j $j.run.out.Result $j.run.err.Result } else { Finish-Summary $j $j.run.out.Result $j.run.err.Result }
+  if ($j.kind -eq 'chat') { Finish-Chat $j $j.run.out.Result $j.run.err.Result }
+  elseif ($j.kind -eq 'suggest') { Finish-Suggest $j $j.run.out.Result $j.run.err.Result }
+  else { Finish-Summary $j $j.run.out.Result $j.run.err.Result }
   Update-Icon
 }
 
@@ -379,7 +400,7 @@ function Tick {
     $gap = if ($script:cliOk) { 300 } else { 30 }
     if (-not $script:job -and ((Get-Date) - $script:lastCliCheck).TotalSeconds -gt $gap) { Check-Cli; Update-Icon }
     try {
-      $got = Invoke-Rpc 'pc_pull' @{ p_pc_name = (Get-PcName); p_cli = 'claude'; p_cli_ok = $script:cliOk }
+      $got = Invoke-Rpc 'pc_pull' @{ p_pc_name = (Get-PcName); p_cli = 'claude'; p_cli_ok = $script:cliOk; p_caps = 'suggest' }
       if ($script:lastErr) { Write-Log '✓ 사이트에 다시 연결됐어요' } elseif (-not $script:online) { Write-Log '✓ 사이트에 연결됨' }
       if (-not $script:online -or $script:lastErr) { $script:online = $true; $script:lastErr = $null; Update-Icon }
       foreach ($m in @($got)) { if ($m -and $m.conv) { [void]$script:queue.Add($m) } }
@@ -387,7 +408,7 @@ function Tick {
       $e = $_.Exception.Message
       Set-Fail $(if ($e -eq 'AUTH_REQUIRED') { '연결 키가 맞지 않거나 폐기됐어요' } elseif ($e -eq 'NETWORK') { '사이트에 연결하지 못했어요 — 인터넷 연결을 확인하세요' } else { $e })
     }
-    if (-not $script:job -and $script:queue.Count) { $m = $script:queue[0]; $script:queue.RemoveAt(0); Start-Chat $m; Update-Icon }
+    if (-not $script:job -and $script:queue.Count) { $m = $script:queue[0]; $script:queue.RemoveAt(0); if ($m.kind -eq 'suggest') { Start-Suggest $m } else { Start-Chat $m }; Update-Icon }
     elseif (-not $script:job -and $script:online -and (CfgStr 'summaryToken')) {
       try { $jb = Invoke-Rpc 'connector_claim_job' @{} -Connector; $script:sumErr = $null; if ($jb -and $jb.id) { Start-Summary $jb; Update-Icon } }
       catch { $e = $_.Exception.Message; if ($e -ne $script:sumErr) { Write-Log $(if ($e -eq 'CONNECTOR_AUTH') { '✗ 위클리 요약 토큰이 맞지 않아요 — 요약은 건너뛰어요' } else { '✗ 요약 요청 확인 실패: ' + $e }) }; $script:sumErr = $e }

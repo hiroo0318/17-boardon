@@ -175,6 +175,20 @@ async function summarize(job) {
   log('→ 요약 ' + (error ? '실패 (' + error + ')' : '보냄'));
 }
 
+/* ───── 과제 AI 추천 — 사이트(DB)가 만든 요청 글을 도구·MCP 없이 Claude Code로 돌려 결과 글을 그대로 돌려준다 ───── */
+async function suggest(text) {
+  const args = ['-p', text, '--output-format', 'json', '--no-session-persistence', '--tools', '',
+    '--strict-mcp-config', '--permission-mode', 'dontAsk', '--setting-sources', 'project,local'];
+  if (C.model) args.push('--model', C.model);
+  const r = await run(C.claudePath, args, { cwd: WORK, timeoutSec: C.timeoutSec });
+  let j = null; try { j = JSON.parse(r.out); } catch (e) { /* not json */ }
+  if (j && typeof j.result === 'string' && !j.is_error) return { kind: 'suggest', text: j.result };
+  const why = (j && j.result) || r.err.trim().split('\n').slice(-3).join(' ') || ('종료 코드 ' + r.code);
+  if (/log ?in|login|auth/i.test(why)) { cliOk = false; return { kind: 'error', text: 'Claude Code가 로그인돼 있지 않아요. 로그인한 뒤 다시 눌러 주세요.' }; }
+  if (/limit|usage/i.test(why)) return { kind: 'error', text: 'Claude 사용 한도에 닿았어요. 잠시 뒤 다시 눌러 주세요.' };
+  return { kind: 'error', text: '과제를 찾지 못했어요: ' + String(why).slice(0, 200) };
+}
+
 /* ───── 돌기 ───── */
 const queue = []; let busy = false;
 async function work() {
@@ -182,6 +196,14 @@ async function work() {
   try {
     while (queue.length) {
       const m = queue.shift();
+      if (m.kind === 'suggest') {
+        log('← 과제 추천 요청');
+        await rpc('pc_reply', { p_conv: m.conv, p_kind: 'working', p_text: '내 PC의 Claude Code가 과제를 찾고 있어요…' }).catch(() => {});
+        const a = await suggest(m.text);
+        await rpc('pc_reply', { p_conv: m.conv, p_kind: a.kind, p_text: a.text }).catch(e => log('✗ 결과 보내기 실패:', e.message));
+        log('→ 과제 추천 보냄 (' + a.kind + ')');
+        continue;
+      }
       log('← 받은 말 (' + m.text.length + '자)');
       await rpc('pc_reply', { p_conv: m.conv, p_kind: 'working', p_text: '내 PC의 Claude Code가 처리하고 있어요…' }).catch(() => {});
       const a = await ask(m.conv, m.text);
@@ -195,7 +217,7 @@ async function work() {
 let lastErr = '', sumBusy = false;
 async function tick() {
   try {
-    const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk });
+    const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: 'suggest' });
     if (lastErr) { log('✓ 사이트에 다시 연결됐어요'); lastErr = ''; }
     if (got && got.length) { queue.push(...got); work(); }
     if (C.summaryToken && !sumBusy) {
@@ -215,7 +237,7 @@ async function main() {
   writeMcpConfig();
   await checkCli();
   if (process.argv.includes('--check')) {
-    try { await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk }); await rpc('pc_bye'); log('✓ 사이트 연결·연결 키 확인됨'); }
+    try { await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: 'suggest' }); await rpc('pc_bye'); log('✓ 사이트 연결·연결 키 확인됨'); }
     catch (e) { log('✗ 사이트 연결 실패: ' + (e.code === 'AUTH_REQUIRED' ? '연결 키 확인' : e.message)); process.exitCode = 1; }
     return;
   }

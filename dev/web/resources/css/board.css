@@ -253,3 +253,21 @@
 @media (max-width: 640px) {
   .carry .carry__keep { text-decoration: none; border-color: var(--c-warm-line); }
 }
+
+/* DEV: 과제 AI 추천 */
+.ai-task { margin-left: auto; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); }
+.carry:not([hidden]) + .ai-task { margin-left: 0; }
+.ai-task__go { border-color: var(--c-primary); color: var(--c-primary-text); }
+.ai-task__off { display: flex; align-items: center; gap: var(--sp-2); color: var(--c-muted); font-weight: var(--fw-bold); }
+.ai-sug .box__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); }
+.ai-sug__acts { margin-left: auto; display: flex; gap: var(--sp-2); }
+.ai-sug__msg { margin: var(--sp-2) 0 0; color: var(--c-muted); font-size: var(--fs-sm); }
+.ai-sug__msg.is-err { color: var(--c-danger, #c0392b); }
+.ai-sug__msg:empty { display: none; }
+.ai-sug__list { list-style: none; margin: var(--sp-3) 0 0; padding: 0; display: grid; gap: var(--sp-2); }
+.ai-sug__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 280px) auto; align-items: center; gap: var(--sp-2) var(--sp-3); padding: 10px 12px; border: 1px solid var(--c-border); border-radius: var(--radius-lg); }
+.ai-sug__t { min-width: 0; }
+.ai-sug__t b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ai-sug__t span { display: block; color: var(--c-muted); font-size: var(--fs-sm); }
+.ai-sug__row.is-saved { opacity: .55; }
+@media (max-width: 640px) { .ai-task, .ai-sug { display: none !important; } }
