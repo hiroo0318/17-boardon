@@ -54,12 +54,29 @@
              update: !!VC.latest && cmpVer(v, VC.latest) < 0, block: !!VC.min && cmpVer(v, VC.min) < 0 };
   }
   function verNote(info) {
-    var now = info.known ? '(' + info.ver + ')' : '';
-    if (info.block) return '연결 프로그램이 예전 버전' + now + '이라 쓸 수 없어요. 새 버전(' + info.latest + ')을 받아 다시 설치하세요.';
+    if (info.block) return '연결 프로그램을 새 버전(' + info.latest + ')으로 바꿔야 쓸 수 있어요' + (info.known ? ' · 지금 ' + info.ver : '') + '. 지금 것을 끝내고 새로 설치해 주세요.';
     if (info.update) return '연결 프로그램 새 버전(' + info.latest + ')이 있어요' + (info.known ? ' · 지금 ' + info.ver : '') + '. 받아서 다시 설치하세요.';
     return '';
   }
-  window.BoardonConnector = { dlLinks: dlLinks, launch: launch, verInfo: verInfo, verNote: verNote };
+  /* 업데이트 순서 — 켜져 있는 연결 프로그램을 먼저 끝내고 바꿔 설치한다. 연결 키·설정은 내 폴더(.boardon)에 남아 다시 넣지 않는다 */
+  function verSteps() {
+    return IS_WIN ? [
+      '작업 표시줄 오른쪽의 보드온 아이콘을 오른쪽 클릭 › \'보드온 연결 끝내기\'',
+      '아래 \'Windows용 받기\'로 새 파일을 받아요',
+      '받은 파일 오른쪽 클릭 › 속성 › \'차단 해제\' 체크 뒤 풀어서, 쓰던 폴더에 덮어써요',
+      '폴더 안 \'BoardOn Connector.vbs\'를 두 번 눌러 다시 켜요'
+    ] : [
+      '메뉴 막대의 보드온 아이콘 › \'보드온 연결 끝내기\'',
+      '아래 \'Mac용 받기\'로 새 파일을 받아요',
+      '받은 파일을 두 번 눌러 풀고, \'BoardOn Connector\'를 응용 프로그램 폴더로 옮겨요 — 물으면 \'대치\'',
+      '응용 프로그램 폴더에서 \'BoardOn Connector\'를 다시 열어요'
+    ];
+  }
+  function dlMine() {
+    var a = document.createElement('a'); a.className = 'btn btn--primary btn--sm'; a.setAttribute('download', '');
+    a.href = IS_WIN ? DL.win : DL.mac; a.textContent = IS_WIN ? 'Windows용 받기' : 'Mac용 받기'; return a;
+  }
+  window.BoardonConnector = { dlLinks: dlLinks, launch: launch, verInfo: verInfo, verNote: verNote, verSteps: verSteps };
 
   document.addEventListener('DOMContentLoaded', function () {
     var p = $('aiPanel'), tg = $('aiToggle'), log = $('aiLog'), form = $('aiForm'), inp = $('aiInput'), setup = $('aiSetup');
@@ -80,7 +97,10 @@
     })();
     /* 버전 안내 — 연결됐을 때만, 입력창 위에 */
     var upd = document.createElement('div'); upd.className = 'aip__upd'; upd.hidden = true;
-    var updT = document.createElement('p'); upd.appendChild(updT); upd.appendChild(dlLinks());
+    var updT = document.createElement('p'), updOl = document.createElement('ol');
+    verSteps().forEach(function (t) { var li = document.createElement('li'); li.textContent = t; updOl.appendChild(li); });
+    var updK = document.createElement('p'); updK.className = 'aip__upd-k'; updK.textContent = '연결 키와 설정은 그대로 남아 다시 넣지 않아도 돼요.';
+    upd.appendChild(updT); upd.appendChild(updOl); upd.appendChild(dlMine()); upd.appendChild(updK);
     p.insertBefore(upd, form);
     var blocked = false;
     S = load() || fresh();

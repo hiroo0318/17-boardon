@@ -109,7 +109,10 @@ body.has-aip .page { flex-basis: 0; min-width: 0; }
 .aip__form .btn { align-self: flex-end; }
 .aip__setup { padding: 14px 16px; font-size: var(--fs-md); line-height: 1.6; }
 .aip__upd { margin: 0 16px 10px; padding: 10px 12px; border-radius: var(--radius); background: var(--c-primary-tint); font-size: var(--fs-sm); line-height: 1.5; }
-.aip__upd p { margin: 0 0 8px; }
+.aip__upd p { margin: 0 0 8px; font-weight: var(--fw-bold); }
+.aip__upd ol { margin: 0 0 10px; padding-left: 18px; list-style: decimal; }
+.aip__upd li { margin-bottom: 3px; }
+.aip__upd .aip__upd-k { margin: 8px 0 0; font-weight: normal; color: var(--c-muted); }
 .aip__upd.is-err { background: var(--c-danger-soft); color: var(--c-danger); }
 .aip__setup ol { margin: 6px 0 12px; padding-left: 20px; list-style: decimal; }
 @media (max-width: 900px) {

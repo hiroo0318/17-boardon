@@ -71,6 +71,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!st.online) return;
     var info = window.BoardonConnector.verInfo(st.caps);
     note.hidden = false;
-    note.textContent = window.BoardonConnector.verNote(info) || ('연결돼 있어요 · ' + (st.pc_name || '내 PC') + ' · 버전 ' + info.label + ' (최신)');
+    var msg = window.BoardonConnector.verNote(info);
+    note.textContent = msg ? msg + ' 순서: ' + window.BoardonConnector.verSteps().map(function (t, i) { return (i + 1) + ') ' + t; }).join(' ') + '. 연결 키와 설정은 그대로 남아요.'
+      : ('연결돼 있어요 · ' + (st.pc_name || '내 PC') + ' · 버전 ' + info.label + ' (최신)');
   }).catch(function () {});
 });
