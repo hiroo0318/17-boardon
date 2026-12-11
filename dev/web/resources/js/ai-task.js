@@ -4,8 +4,16 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var MOBILE = window.matchMedia('(max-width: 640px)');
-  var WAIT_MS = 210000, POLL_MS = 1500;
-  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', busy: false, statT: null };
+  var WAIT_MS = 210000, POLL_MS = 1500, CALL_MS = 20000;
+  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, busy: false, statT: null };
+
+  // RPC 하나가 응답 없이 멈춰도 버튼이 묶이지 않게 — 20초 넘으면 실패로 본다
+  function call(fn, args) {
+    return new Promise(function (ok, no) {
+      var t = setTimeout(function () { var e = new Error('응답이 없어요'); e.code = 'TIMEOUT'; no(e); }, CALL_MS);
+      Boardon.rpc(fn, args).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
+    });
+  }
 
   function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); }
   function unlinked() { return A.cards.filter(function (c) { return !c.task_id; }); }
@@ -13,7 +21,7 @@
   function taskName(t) { return '과제 ' + t.seq + ' ' + t.name; }
 
   async function checkPc() {
-    try { var st = await Boardon.rpc('chat_status'); A.online = !!st.online; A.caps = st.caps || ''; }
+    try { var st = await call('chat_status'); A.online = !!st.online; A.caps = st.caps || ''; A.cliOk = st.cli_ok; }
     catch (e) { A.online = false; }
     paint();
   }
@@ -23,9 +31,10 @@
     var n = unlinked().length;
     box.hidden = MOBILE.matches || A.searching || n === 0 || !A.tasks.length;
     if (box.hidden) return;
-    var go = $('#aiTaskGo'), off = $('#aiTaskOff');
-    var ready = A.online === true;
-    go.hidden = !ready; off.hidden = ready || A.online === null;
+    var go = $('#aiTaskGo'), off = $('#aiTaskOff'), noCli = $('#aiTaskNoCli');
+    var noClaude = A.online === true && A.cliOk === false && !A.busy;   // 연결은 됐지만 Claude Code 설치·로그인 안 됨
+    var ready = A.online === true && !noClaude;
+    go.hidden = !ready; off.hidden = A.online !== false; noCli.hidden = !noClaude;
     go.disabled = A.busy;
     go.textContent = A.busy ? 'AI가 과제를 찾고 있어요…' : '미연결 ' + n + '건 · AI로 과제 찾기';
   }
@@ -39,6 +48,21 @@
     if (a < 0 || b < a) throw new Error('결과를 읽지 못했어요');
     var arr = JSON.parse(t.slice(a, b + 1));
     if (!Array.isArray(arr)) throw new Error('결과를 읽지 못했어요');
+    return arr;
+  }
+  // 형식 검사 — 행마다 보낸 카드의 card_id, task_id는 문자열 또는 null, reason은 문자열. 중복·모르는 카드는 형식 오류
+  function check(arr, sent) {
+    var ids = {}, seen = {};
+    sent.forEach(function (c) { ids[c.id] = true; });
+    if (!arr.length) throw new Error('bad');
+    arr.forEach(function (x) {
+      if (!x || typeof x !== 'object' || Array.isArray(x)) throw new Error('bad');
+      if (typeof x.card_id !== 'string' || !ids[x.card_id] || seen[x.card_id]) throw new Error('bad');
+      if (x.task_id != null && typeof x.task_id !== 'string') throw new Error('bad');
+      if (x.reason != null && typeof x.reason !== 'string') throw new Error('bad');
+      seen[x.card_id] = true;
+      if (x.reason) x.reason = x.reason.slice(0, 200);
+    });
     return arr;
   }
 
@@ -74,12 +98,21 @@
     var sel = li.querySelector('select'), btn = li.querySelector('.ai-sug__save');
     if (!c) return false;
     btn.disabled = true;
+    function done(label) { li.classList.add('is-saved'); sel.disabled = true; btn.textContent = label; }
     try {
-      if (sel.value || c.task_id) await Boardon.rpc('save_card', { p_id: c.id, p: { title: c.title, task_id: sel.value || null } });   // 미연결 그대로면 바꿀 것 없음
-      li.classList.add('is-saved'); sel.disabled = true; btn.textContent = '저장됨';
+      // 과제 연결만 바꾼다(제목·내용은 그대로). 미연결로 두면 바꿀 것 없음
+      if (sel.value) await call('set_card_task', { p_id: c.id, p_task: sel.value });
+      done('저장됨');
       if (!quiet) UI.toast('저장했어요');
       return true;
-    } catch (e) { btn.disabled = false; UI.toast(e.message || '저장하지 못했어요'); return false; }
+    } catch (e) {
+      if (e.code === 'CARD_LINKED' || /CARD_LINKED/.test(e.message || '')) {   // 그사이 다른 화면에서 과제를 붙임 — 덮지 않음
+        done('이미 연결됨');
+        if (!quiet) UI.toast('그사이 다른 과제가 연결돼 있어 바꾸지 않았어요');
+        return true;
+      }
+      btn.disabled = false; UI.toast(e.code === 'TIMEOUT' ? '응답이 없어 저장하지 못했어요' : (e.message || '저장하지 못했어요')); return false;
+    }
   }
   function allSaved() { return !document.querySelector('#aiSugList .ai-sug__row:not(.is-saved)'); }
 
@@ -89,37 +122,47 @@
     A.busy = true; paint();
     $('#aiSugList').innerHTML = ''; $('#aiSugAll').hidden = true;
     showBox('미연결 ' + sent.length + '건'); msg('내 PC의 연결 프로그램에 보내는 중이에요…');
+    try { await relay(conv, sent); }
+    catch (e) { msg('문제가 생겨 멈췄어요. 카드는 그대로예요. 다시 눌러 주세요.', true); }
+    finally { A.busy = false; paint(); }   // 어떤 경우에도 버튼을 되돌린다
+  }
+  async function relay(conv, sent) {
     try {
-      await Boardon.rpc('suggest_tasks', { p_conv: conv, p_cards: sent.map(function (c) { return c.id; }) });
+      await call('suggest_tasks', { p_conv: conv, p_cards: sent.map(function (c) { return c.id; }) });
     } catch (e) {
-      A.busy = false;
-      if (e.code === 'PC_OFFLINE') { $('#aiSug').hidden = true; A.online = false; paint(); UI.toast('연결 프로그램이 꺼져 있어요'); return; }
+      if (e.code === 'PC_OFFLINE') { $('#aiSug').hidden = true; A.online = false; UI.toast('연결 프로그램이 꺼져 있어요'); return; }
+      if (e.code === 'PC_NO_CLI') { $('#aiSug').hidden = true; A.cliOk = false; UI.toast('내 PC에서 Claude Code를 쓸 수 없어요'); return; }
       msg(e.code === 'PC_OLD' ? '연결 프로그램이 예전 버전이에요. AI 가져오기 화면에서 새 연결 프로그램을 받아 설치하세요.'
         : e.code === 'NO_TASKS' ? '연결할 과제가 아직 없어요. KPI · 과제에서 과제를 먼저 등록하세요.'
+        : e.code === 'TIMEOUT' ? '사이트 응답이 없어 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.'
         : '보내지 못했어요: ' + (e.message || ''), true);
-      paint(); return;
+      return;
     }
-    var start = Date.now(), done = false;
-    while (!done) {
+    var start = Date.now();
+    var late = function () { return Date.now() - start > WAIT_MS; };
+    var stop = function () { msg('시간이 오래 걸려 멈췄어요. 카드는 그대로예요. 다시 눌러 주세요.', true); };
+    while (true) {
+      if (late()) return stop();
       await new Promise(function (r) { setTimeout(r, POLL_MS); });
-      if (Date.now() - start > WAIT_MS) { msg('시간이 오래 걸려 멈췄어요. 카드는 그대로예요. 다시 눌러 주세요.', true); break; }
+      if (late()) return stop();
       var got;
-      try { got = await Boardon.rpc('chat_poll', { p_conv: conv }); } catch (e) { continue; }
+      try { got = await call('chat_poll', { p_conv: conv }); } catch (e) { continue; }
       for (var i = 0; i < got.length; i++) {
         var g = got[i];
         if (g.kind === 'working') msg(g.text || 'AI가 과제를 찾고 있어요…');
-        else if (g.kind === 'error') { msg((g.text || '과제를 찾지 못했어요') + ' 카드는 그대로예요.', true); done = true; }
+        else if (g.kind === 'error') { msg((g.text || '과제를 찾지 못했어요') + ' 카드는 그대로예요.', true); return; }
         else if (g.kind === 'suggest') {
-          try { renderResult(sent, parse(g.text)); } catch (e) { msg('AI 결과를 읽지 못했어요. 다시 눌러 주세요. 카드는 그대로예요.', true); }
-          done = true;
+          var arr = null;
+          try { arr = check(parse(g.text), sent); } catch (e) { msg('AI 결과를 읽지 못했어요. 다시 눌러 주세요. 카드는 그대로예요.', true); }
+          if (arr) renderResult(sent, arr);
+          return;
         }
       }
-      if (!done && Date.now() - start > 20000 && !(await stillOnline())) { msg('PC 연결이 끊겼어요. 카드는 그대로예요. 연결 프로그램을 켠 뒤 다시 눌러 주세요.', true); break; }
+      if (Date.now() - start > 20000 && !(await stillOnline())) { msg('PC 연결이 끊겼어요. 카드는 그대로예요. 연결 프로그램을 켠 뒤 다시 눌러 주세요.', true); return; }
     }
-    A.busy = false; paint();
   }
   async function stillOnline() {
-    try { return !!(await Boardon.rpc('chat_status')).online; } catch (e) { return true; }
+    try { return !!(await call('chat_status')).online; } catch (e) { return true; }
   }
 
   document.addEventListener('DOMContentLoaded', function () {
