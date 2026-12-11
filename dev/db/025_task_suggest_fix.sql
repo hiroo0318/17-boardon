@@ -42,7 +42,7 @@ declare me uuid := boardon._require(); k text := p_kind; t text := coalesce(p_te
 begin
   if boardon._channel() <> 'mcp' then raise exception 'KEY_ONLY' using errcode = '42501'; end if;
   if k = 'suggest' and length(t) > 60000 then
-    k := 'error'; t := 'AI 결과가 너무 길어 받지 못했어요. 카드 수를 줄여 다시 눌러 주세요.';
+    k := 'error'; t := 'AI 결과가 너무 길어 받지 못했어요. 몇 건은 직접 과제를 골라 저장한 뒤 다시 눌러 주세요.';
   end if;
   insert into boardon.chat_relay(account_id, conv, direction, kind, body)
   values (me, p_conv, 'to_web', k, left(t, case when k = 'suggest' then 60000 else 20000 end));

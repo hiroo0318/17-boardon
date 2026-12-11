@@ -7,10 +7,10 @@
   var WAIT_MS = 210000, POLL_MS = 1500, CALL_MS = 20000;
   var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, busy: false, statT: null };
 
-  // RPC 하나가 응답 없이 멈춰도 버튼이 묶이지 않게 — 20초 넘으면 실패로 본다
-  function call(fn, args) {
+  // RPC 하나가 응답 없이 멈춰도 버튼이 묶이지 않게 — 기본 20초(ms를 주면 그 시간) 넘으면 실패로 본다
+  function call(fn, args, ms) {
     return new Promise(function (ok, no) {
-      var t = setTimeout(function () { var e = new Error('응답이 없어요'); e.code = 'TIMEOUT'; no(e); }, CALL_MS);
+      var t = setTimeout(function () { var e = new Error('응답이 없어요'); e.code = 'TIMEOUT'; no(e); }, ms || CALL_MS);
       Boardon.rpc(fn, args).then(function (v) { clearTimeout(t); ok(v); }, function (e) { clearTimeout(t); no(e); });
     });
   }
@@ -104,12 +104,12 @@
       if (sel.value) await call('set_card_task', { p_id: c.id, p_task: sel.value });
       done('저장됨');
       if (!quiet) UI.toast('저장했어요');
-      return true;
+      return 'saved';
     } catch (e) {
       if (e.code === 'CARD_LINKED' || /CARD_LINKED/.test(e.message || '')) {   // 그사이 다른 화면에서 과제를 붙임 — 덮지 않음
         done('이미 연결됨');
         if (!quiet) UI.toast('그사이 다른 과제가 연결돼 있어 바꾸지 않았어요');
-        return true;
+        return 'linked';
       }
       btn.disabled = false; UI.toast(e.code === 'TIMEOUT' ? '응답이 없어 저장하지 못했어요' : (e.message || '저장하지 못했어요')); return false;
     }
@@ -146,7 +146,9 @@
       await new Promise(function (r) { setTimeout(r, POLL_MS); });
       if (late()) return stop();
       var got;
-      try { got = await call('chat_poll', { p_conv: conv }); } catch (e) { continue; }
+      // 결과를 받아 오는 요청은 20초로 끊지 않는다 — 서버는 돌려준 결과를 바로 지우므로 늦게 와도 버리면 안 된다(남은 대기 시간까지만 기다림)
+      try { got = await call('chat_poll', { p_conv: conv }, Math.max(1000, WAIT_MS - (Date.now() - start))); } catch (e) { continue; }
+      if (late()) return stop();   // 전체 대기(210초)를 넘겨 도착한 결과는 보이지 않는다
       for (var i = 0; i < got.length; i++) {
         var g = got[i];
         if (g.kind === 'working') msg(g.text || 'AI가 과제를 찾고 있어요…');
@@ -179,9 +181,9 @@
       if (allSaved()) { $('#aiSugAll').hidden = true; if (A.reload) A.reload(); }
     });
     $('#aiSugAll').addEventListener('click', async function () {
-      var rows = document.querySelectorAll('#aiSugList .ai-sug__row:not(.is-saved)'), ok = 0;
-      for (var i = 0; i < rows.length; i++) if (await saveRow(rows[i], true)) ok++;
-      UI.toast(ok + '건 저장했어요');
+      var rows = document.querySelectorAll('#aiSugList .ai-sug__row:not(.is-saved)'), ok = 0, skip = 0;
+      for (var i = 0; i < rows.length; i++) { var r = await saveRow(rows[i], true); if (r === 'saved') ok++; else if (r === 'linked') skip++; }
+      UI.toast(ok + '건 저장했어요' + (skip ? ' · ' + skip + '건은 이미 연결돼 건너뛰었어요' : ''));
       if (allSaved()) $('#aiSugAll').hidden = true;
       if (A.reload) A.reload();
     });
