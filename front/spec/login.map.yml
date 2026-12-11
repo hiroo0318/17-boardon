@@ -4,7 +4,6 @@ markers:
   1: "#loginIdField"
   2: "#loginPwField"
   3: "#loginSubmit"
-  4: "#demoAccounts"
   5: "#loginError"
 overlays: {}
 states:

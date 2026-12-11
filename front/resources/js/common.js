@@ -228,11 +228,15 @@
     });
     /* CHG v1.3.0: 연결 프로그램이 없거나 꺼져 있으면 AI 창 안에 켜기·Mac/Windows 받기 버튼과 설치·설정 방법 링크를 보임 */
     function setup(on) {
-      document.getElementById('aiSetup').hidden = !on;
-      log.hidden = on; document.getElementById('aiForm').hidden = on;
+      var which = on === true ? 'off' : on; // 'off' 꺼짐 · 'old' 낮은 버전 · false 대화
+      document.getElementById('aiSetup').hidden = which !== 'off';
+      /* CHG v1.4.0: 연결 프로그램이 최신 버전이 아니면 AI 창 입력을 막고 업데이트 순서와 Mac '열지 않음' 안내를 보임 */
+      document.getElementById('aiUpdate').hidden = which !== 'old';
+      log.hidden = !!which; document.getElementById('aiForm').hidden = !!which;
     }
+    if (/[?&]ai=old\b/.test(location.search)) { set(true); setup('old'); } // DEMO: 주소에 ?ai=old를 붙이면 연결 프로그램 버전이 낮은 모습 | 교체: 연결 프로그램 버전을 최소 버전과 비교
     if (/[?&]ai=off\b/.test(location.search)) { set(true); setup(true); } // DEMO: 주소에 ?ai=off를 붙이면 연결 프로그램이 꺼진 모습, 평소에는 연결된 것으로 연다 | 교체: 연결 프로그램 상태를 확인해 대화 또는 켜기·받기 안내
-    window.aiPanel = function (name) { set(true); setup(name === 'setup'); };
+    window.aiPanel = function (name) { set(true); setup(name === 'setup' ? 'off' : name === 'update' ? 'old' : false); };
   }
   document.addEventListener('DOMContentLoaded', initAiPanel);
 

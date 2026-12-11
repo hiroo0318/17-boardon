@@ -46,6 +46,8 @@ markers:
   44: "#aiLog"
   45: "#aiForm"
   46: "#aiResult"
+  47: "#aiFind"
+  48: "#aiFindRes"
 overlays:
   SW-WB-02-00--card-edit:
     selector: "#cardPanel"

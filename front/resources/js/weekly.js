@@ -107,7 +107,8 @@
       var b = this; b.disabled = true; b.textContent = '만드는 중…';
       setTimeout(function () { b.disabled = false; b.textContent = '다시 만들기'; if ($('#sumMeta')) $('#sumMeta').textContent = '다시 만듦 · 지금'; UI.toast('요약을 다시 만들었어요 — 고친 요약은 새 요약으로 바뀌어요'); }, 1200); // DEMO: 1.2초 뒤 같은 문장 | 교체: 요약 요청 API(팀장이 고친 요약은 새 요약으로 덮어씀)
     });
-    if ($('#retrySum')) $('#retrySum').addEventListener('click', function () { weeklyState('default'); UI.toast('요약을 만들었어요'); });
+    /* CHG v1.4.0: 요약은 요청한 사람의 연결 프로그램이 본인 Claude Code로 만든다 — 요청 전에는 '요약 만들기', 실패 뒤에는 '요약 다시 시도' */
+    if ($('#retrySum')) $('#retrySum').addEventListener('click', function () { weeklyState('default'); UI.toast('요약을 만들었어요'); }); // DEMO: 누르면 바로 만들어진 것으로 보고, 버튼 이름은 늘 '요약 만들기' | 교체: 요청자의 연결 프로그램으로 요약 요청, 실패하면 버튼을 '요약 다시 시도'로
 
     /* 수정 중 — 빼기·되돌리기·저장·취소 */
     if ($('#editList')) {

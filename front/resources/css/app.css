@@ -150,3 +150,7 @@ body.has-aip .page { flex-basis: 0; min-width: 0; }
 .gnb__group { padding: 0 12px 2px; font-size: var(--fs-xs); font-weight: var(--fw-heavy); color: var(--c-faint); }
 /* CHG v1.3.0: 위클리 메뉴가 하나로 합쳐져, 역할에 따라 가는 화면이 달라도 아이콘은 같게 */
 .gnb__link:is([href$="team-weekly.html"], [href$="division-weekly.html"], [href$="company.html"]) { --ico: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5'/%3E%3C/svg%3E"); }
+
+/* CHG v1.4.0: 연결 프로그램이 최신 버전이 아니면 AI 창 입력을 막고 업데이트 순서와 Mac '열지 않음' 안내를 보임 */
+.aip__steps { margin: 8px 0; padding-left: 20px; list-style: decimal; font-size: var(--fs-sm); display: grid; gap: 4px; }
+.aip__note { font-size: var(--fs-sm); }

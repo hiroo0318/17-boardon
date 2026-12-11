@@ -66,12 +66,13 @@
     </section>
 
     <section class="box" id="accountList" data-m="2" aria-labelledby="accT">
-      <!-- CHG v1.2.0: 계정 목록에 데모·비활성 표시와 '다시 활성화', 머리에 비활성 건수와 조직 이름 변경 추가 -->
+      <!-- CHG v1.4.0: 계정 목록에서 '데모' 표시를 뺌(비활성 표시·다시 활성화는 그대로) -->
+      <!-- CHG v1.2.0: 계정 목록에 비활성 표시와 '다시 활성화', 머리에 비활성 건수와 조직 이름 변경 추가 -->
       <div class="box__head"><h2 class="box__title" id="accT">서비스기획팀</h2><span class="box__sub" id="accCount">계정 4 · 비활성 1</span><button type="button" class="btn btn--sm btn--ghost acc-rename" id="orgRename" data-m="13">이름 변경</button></div>
       <div class="tbl-wrap"><table class="tbl"><thead><tr><th scope="col">이름</th><th scope="col">아이디</th><th scope="col">소속</th><th scope="col"><span id="roleCol" data-m="3">역할</span></th><th scope="col"><span class="sr-only">수정</span></th></tr></thead>
         <tbody>
           <tr><td>박도윤</td><td>doyun.park</td><td>서비스기획팀</td><td><span class="chip chip--kpi">팀장</span></td><td><button type="button" class="btn btn--sm btn--ghost" id="accEditFirst" data-acc-edit="박도윤" data-acc-id="doyun.park" data-acc-org="서비스기획팀" data-acc-role="팀장">수정</button></td></tr>
-          <tr><td>김하늘 <span class="chip chip--empty">데모</span></td><td>haneul.kim</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="김하늘" data-acc-id="haneul.kim" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
+          <tr><td>김하늘</td><td>haneul.kim</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="김하늘" data-acc-id="haneul.kim" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
           <tr><td>정유진</td><td>yujin.jung</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="정유진" data-acc-id="yujin.jung" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
           <tr><td>한지호</td><td>jiho.han</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm btn--ghost" data-acc-edit="한지호" data-acc-id="jiho.han" data-acc-org="서비스기획팀" data-acc-role="담당자">수정</button></td></tr>
           <tr class="acc-off-row"><td>최서아 <span class="chip chip--empty">비활성</span></td><td>seoa.choi</td><td>서비스기획팀</td><td><span class="chip">담당자</span></td><td><button type="button" class="btn btn--sm" data-acc-revive="최서아">다시 활성화</button></td></tr>
@@ -128,6 +129,13 @@
     <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
     <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
     <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <!-- CHG v1.4.0: 연결 프로그램이 최신 버전이 아니면 AI 창 입력을 막고 업데이트 순서와 Mac '열지 않음' 안내를 보임 -->
+  <div class="aip__setup ai-conn" id="aiUpdate" hidden>
+    <p>연결 프로그램을 새 버전으로 바꿔야 AI 창을 쓸 수 있어요. <span class="muted">지금 0.2.1 · 최신 0.2.2</span></p>
+    <ol class="aip__steps"><li>연결 프로그램 메뉴에서 끝내기</li><li>새 버전 받기</li><li>바꿔 설치 <span class="muted">— Mac은 응용 프로그램으로 끌어 놓아 바꾸기, Windows는 받은 파일 실행</span></li><li>다시 켜기 <span class="muted">— 연결 키와 설정은 그대로예요</span></li></ol>
+    <div class="ai-conn__btns"><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="muted aip__note">Mac에서 '열지 않음' 창이 뜨면 '완료'를 누르고 시스템 설정 › 개인정보 보호 및 보안에서 '그래도 열기'를 눌러 주세요(새 버전마다 한 번).</p>
   </div>
   <div class="aip__log" id="aiLog" aria-live="polite">
     <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>

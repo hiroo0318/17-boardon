@@ -253,3 +253,14 @@
 @media (max-width: 640px) {
   .carry .carry__keep { text-decoration: none; border-color: var(--c-warm-line); }
 }
+
+/* CHG v1.4.0: 보고 있는 주에 과제 미연결 카드가 있으면 'AI로 과제 찾기' 버튼과, 누르면 펼쳐지는 과제 추천 결과 목록(행마다 저장·모두 저장) */
+.aifind { display: flex; align-items: center; gap: var(--sp-2); }
+.aifind__note { font-size: var(--fs-sm); }
+.aifind__hint { margin: 0 0 8px; font-size: var(--fs-sm); }
+.aifind__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.aifind__row { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 10px; border-radius: var(--radius); background: var(--c-row); }
+.aifind__t { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aifind__row .select { max-width: 240px; }
+.aifind__st { min-width: 64px; font-size: var(--fs-sm); }
+@media (max-width: 640px) { .aifind, .aifind__res { display: none !important; } }

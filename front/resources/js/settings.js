@@ -48,6 +48,9 @@
     list.addEventListener('dragover', function (e) {
       if (!drag) return; e.preventDefault();
       var t = e.target.closest('.fitem'); if (!t || t === drag) return;
+      /* CHG v1.4.0: 기본 항목(맨 위 고정) 사이로는 옮기지 않는다 */
+      if (t.classList.contains('fitem--base')) t = $$('.fitem--base', list).pop().nextElementSibling;
+      if (!t || t === drag || t.classList.contains('fitem--base')) return;
       var r = t.getBoundingClientRect();
       list.insertBefore(drag, (e.clientY - r.top) > r.height / 2 ? t.nextSibling : t);
     });
@@ -96,7 +99,7 @@
       $('#accT').textContent = b.textContent; // DEMO: 목록은 서비스기획팀 예시 그대로 | 교체: 고른 조직의 계정 조회
       $('#orgRename').hidden = !/div|team/.test(b.getAttribute('data-org-kind'));
     });
-    /* CHG v1.2.0: 계정 목록에 데모·비활성 표시와 '다시 활성화', 머리에 비활성 건수와 조직 이름 변경 추가 */
+    /* CHG v1.2.0: 계정 목록에 비활성 표시와 '다시 활성화', 머리에 비활성 건수와 조직 이름 변경 추가 */
     $('#orgAdd').addEventListener('click', function () {
       var cur = $('.org__team[aria-pressed="true"]'), kind = cur && cur.getAttribute('data-org-kind');
       var what = kind === 'co' || kind === 'none' || !cur ? '본부' : '팀';

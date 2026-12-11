@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 — 보드온</title>
+<link rel="stylesheet" href="resources/css/reset.css?v=1.4.0">
+<link rel="stylesheet" href="resources/css/base.css?v=1.4.0">
+<link rel="stylesheet" href="resources/css/app.css?v=1.4.0">
+<link rel="stylesheet" href="resources/css/login.css?v=1.4.0">
+<script src="resources/js/common.js?v=1.4.0" defer></script>
+<script src="resources/js/login.js?v=1.4.0" defer></script>
+</head>
+<body>
+<main class="login">
+  <div class="login__card">
+    <div class="login__brand"><span class="gnb__mark" aria-hidden="true">보</span><b>보드온</b></div>
+    <form class="login__form" id="loginForm" novalidate>
+      <div class="field" id="loginIdField"><label class="field__label" for="loginId">아이디</label><input class="input" id="loginId" autocomplete="username"></div>
+      <div class="field" id="loginPwField"><label class="field__label" for="loginPw">비밀번호</label><input class="input" type="password" id="loginPw" autocomplete="current-password"></div>
+      <p class="field__error login__error" id="loginError" role="alert" hidden>아이디 또는 비밀번호가 맞지 않습니다.</p>
+      <button type="submit" class="btn btn--primary login__submit" id="loginSubmit" disabled>로그인</button>
+    </form>
+    <!-- CHG v1.4.0: 데모 계정 묶음을 기획 요소(마커)에서 빼고 퍼블 시연용으로만 남김 -->
+    <!-- DEMO: 역할별 데모 계정 버튼 — 누르면 그 역할의 첫 화면으로 바로 이동(아이디 hanul·doyun·seojun·minjun·admin, 비밀번호 demo로 로그인해도 같음) | 교체: 이 묶음 전체 삭제 -->
+    <section class="login__demo" id="demoAccounts" aria-labelledby="demoTitle">
+      <h2 class="login__demo-title" id="demoTitle">데모 계정</h2>
+      <div class="login__demo-list">
+        <a class="btn" href="board.html">담당자 · 김하늘</a>
+        <a class="btn" href="team-weekly.html">팀장 · 박도윤</a>
+        <a class="btn" href="division-weekly.html">본부장 · 이서준</a>
+        <a class="btn" href="company.html">대표이사 · 임동찬</a>
+        <a class="btn" href="accounts.html">관리자</a>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

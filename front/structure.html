@@ -66,12 +66,13 @@
   </section>
 
   <section class="box" id="fieldSet" data-m="2" aria-labelledby="fT">
-    <div class="box__head"><h2 class="box__title" id="fT">카드 항목</h2><span class="box__sub">이 순서대로 카드 작성 패널에 보여요</span></div>
+    <div class="box__head"><h2 class="box__title" id="fT">카드 항목</h2><span class="box__sub">기본 항목은 맨 위에 고정 · 아래 항목은 이 순서대로 카드의 '상세 항목'에 보여요</span></div>
+    <!-- CHG v1.4.0: 제목·업무 내역·목표일/완료일은 기본 항목이라 맨 위에 고정, 순서 바꾸기는 업무군별 항목에만 -->
     <ul class="flist" id="fieldList">
-      <li class="fitem" draggable="true" id="fieldGrip" data-m="11"><span class="fitem__grip" aria-hidden="true">⠿</span><b>제목</b><span class="muted">텍스트</span><span class="fitem__fixed">삭제 불가</span></li>
-      <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>업무 내역</b><span class="muted">긴 텍스트</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="업무 내역 항목 빼기">✕</button></li>
-      <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>목표일 · 완료일</b><span class="muted">날짜</span><span class="fitem__fixed">삭제 불가</span></li>
-      <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>대상(협력사·고객사)</b><span class="muted">텍스트</span><span class="fitem__delwrap" id="fieldDel" data-m="12"><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="대상 항목 빼기">✕</button></span></li>
+      <li class="fitem fitem--base"><b>제목</b><span class="muted">텍스트</span><span class="fitem__fixed">삭제 불가</span></li>
+      <li class="fitem fitem--base"><b>업무 내역</b><span class="muted">긴 텍스트</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="업무 내역 항목 빼기">✕</button></li>
+      <li class="fitem fitem--base"><b>목표일 · 완료일</b><span class="muted">날짜</span><span class="fitem__fixed">삭제 불가</span></li>
+      <li class="fitem" draggable="true" id="fieldGrip" data-m="11"><span class="fitem__grip" aria-hidden="true">⠿</span><b>대상(협력사·고객사)</b><span class="muted">텍스트</span><span class="fitem__delwrap" id="fieldDel" data-m="12"><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="대상 항목 빼기">✕</button></span></li>
       <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>처리 건수</b><span class="muted">숫자</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="처리 건수 항목 빼기">✕</button></li>
       <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>반복 업무</b><span class="muted">선택</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="반복 업무 항목 빼기">✕</button></li>
     </ul>
@@ -127,6 +128,13 @@
     <div class="ai-conn__btns"><button type="button" class="btn btn--primary" data-ai-on>연결 프로그램 켜기</button><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
     <p class="ai-conn__msg muted" data-ai-msg aria-live="polite"></p>
     <a class="aip__howto" href="ai-connect.html#aiPanelSetup">설치·설정 방법 보기</a>
+  </div>
+  <!-- CHG v1.4.0: 연결 프로그램이 최신 버전이 아니면 AI 창 입력을 막고 업데이트 순서와 Mac '열지 않음' 안내를 보임 -->
+  <div class="aip__setup ai-conn" id="aiUpdate" hidden>
+    <p>연결 프로그램을 새 버전으로 바꿔야 AI 창을 쓸 수 있어요. <span class="muted">지금 0.2.1 · 최신 0.2.2</span></p>
+    <ol class="aip__steps"><li>연결 프로그램 메뉴에서 끝내기</li><li>새 버전 받기</li><li>바꿔 설치 <span class="muted">— Mac은 응용 프로그램으로 끌어 놓아 바꾸기, Windows는 받은 파일 실행</span></li><li>다시 켜기 <span class="muted">— 연결 키와 설정은 그대로예요</span></li></ol>
+    <div class="ai-conn__btns"><button type="button" class="btn" data-ai-get="Mac">Mac용 받기</button><button type="button" class="btn" data-ai-get="Windows">Windows용 받기</button></div>
+    <p class="muted aip__note">Mac에서 '열지 않음' 창이 뜨면 '완료'를 누르고 시스템 설정 › 개인정보 보호 및 보안에서 '그래도 열기'를 눌러 주세요(새 버전마다 한 번).</p>
   </div>
   <div class="aip__log" id="aiLog" aria-live="polite">
     <div class="aip__msg aip__msg--me"><span class="aip__who">나</span><p>오늘 협력사 회의하고 구독 상품 B 요금안 정리했어. 한 일로 올려 줘.</p></div>

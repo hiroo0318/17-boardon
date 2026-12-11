@@ -56,6 +56,7 @@
     $('#qTodayN').textContent = shown(done).filter(function (c) { return c.dataset.date === today; }).length;
     if (searching) return; // 검색 중에는 위쪽 이번 주 요약 줄을 그대로 둔다
     $('#statPlan').textContent = p; $('#statDone').textContent = d;
+    updateAiFind();
     var on = $$('#cardView .card:not([hidden]) .card__weekly input:checked').length;
     $('#statWeekly').textContent = on + ' / ' + (p + d);
   }
@@ -491,6 +492,7 @@
   /* 검색 — 별도 화면 없이 같은 보드(카드형·리스트형)에서 걸러 보이고, 결과 카드에 속한 주를 표시 */
   function hit(text, kw) { return text.toLowerCase().indexOf(kw.toLowerCase()) > -1; }
   function applySearch(kw) {
+    if (searching) closeAiFind(); // CHG v1.4.0: 주를 옮기거나 검색을 시작하면 과제 추천 결과를 닫는다(저장하지 않은 행은 버림)
     var n = 0;
     $$('#cardView .card').forEach(function (c) {
       var only = c.classList.contains('search-only');
@@ -517,7 +519,7 @@
     var thu = new Date(mon); thu.setDate(mon.getDate() + 3);
     return (thu.getMonth() + 1) + '월 ' + Math.ceil(thu.getDate() / 7) + '주차 (' + md(mon) + '~' + md(sun) + ')';
   }
-  function goWeek(off) { weekOff = off; boardState(off === 0 ? 'default' : 'empty'); } // DEMO: 이번 주가 아니면 빈 주로 보인다 | 교체: 그 주의 카드 조회
+  function goWeek(off) { closeAiFind(); weekOff = off; boardState(off === 0 ? 'default' : 'empty'); } // DEMO: 이번 주가 아니면 빈 주로 보인다 | 교체: 그 주의 카드 조회
   function boardState(name) {
     var isEmpty = name === 'empty';
     if (name === 'search') { searching = true; if (!$('#searchKw').value.trim()) $('#searchKw').value = '구독 상품'; }
@@ -546,6 +548,64 @@
   }
   window.boardState = boardState;
 
+  /* CHG v1.4.0: 보고 있는 주에 과제 미연결 카드가 있으면 'AI로 과제 찾기' 버튼과, 누르면 펼쳐지는 과제 추천 결과 목록(행마다 저장·모두 저장) */
+  var aiBusy = false, aiSkip = {};
+  function unlinked() {
+    return $$('#cardView .card').filter(function (c) { return !c.hidden && $('.card__kpi', c).classList.contains('chip--empty') && !aiSkip[c.dataset.id]; });
+  }
+  function updateAiFind() {
+    var box = $('#aiFind'); if (!box) return;
+    var n = $$('#cardView .card').filter(function (c) { return !c.hidden && $('.card__kpi', c).classList.contains('chip--empty'); }).length;
+    var off = /[?&]ai=off\b/.test(location.search); // DEMO: 주소에 ?ai=off면 연결 프로그램이 꺼진 안내 | 교체: 연결 프로그램·Claude Code·버전 상태에 따라 버튼 대신 안내
+    box.hidden = searching || weekOff !== 0 || n === 0;
+    $('#aiFindN').textContent = n;
+    $('#aiFindBtn').hidden = off; $('#aiFindOff').hidden = !off;
+  }
+  function closeAiFind() { var r = $('#aiFindRes'); if (r) { r.hidden = true; $('#aiFindList').innerHTML = ''; } aiSkip = {}; }
+  function kpiOptions(sel) {
+    var h = '<option value="">과제 미연결</option>';
+    Object.keys(KPI).forEach(function (k) { h += '<option value="' + k + '"' + (k === sel ? ' selected' : '') + '>' + KPI[k] + '</option>'; });
+    return h;
+  }
+  var AI_PICK = { '협력사 정산 문의 회신': 'k1' }; // DEMO: 고정 추천(나머지는 확신 없음으로 비움) | 교체: 연결 프로그램 → 본인 Claude Code가 미연결 카드(최대 40건)와 내 과제 목록을 보고 고름
+  function saveRow(li) {
+    var c = $('#cardView .card[data-id="' + li.getAttribute('data-cid') + '"]'), k = $('select', li).value;
+    if (!c || li.classList.contains('is-saved')) return;
+    if (!$('.card__kpi', c).classList.contains('chip--empty')) { li.classList.add('is-saved'); $('.aifind__st', li).textContent = '이미 연결됨'; return; }
+    if (k) { c.dataset.kpi = k; $('.card__kpi', c).replaceWith(kpiChip(k)); syncRow(c); } else aiSkip[c.dataset.id] = true;
+    li.classList.add('is-saved'); $('select', li).disabled = true; $('.aifind__save', li).hidden = true;
+    $('.aifind__st', li).textContent = k ? '저장했어요' : '미연결로 둠';
+    count();
+  }
+  function initAiFind() {
+    if (!$('#aiFind')) return;
+    $('#aiFindBtn').addEventListener('click', function () {
+      if (aiBusy) return;
+      var b = this, cards = unlinked().slice(0, 40), label = b.innerHTML;
+      aiBusy = true; b.disabled = true; b.textContent = 'AI가 과제를 찾고 있어요…';
+      setTimeout(function () {
+        aiBusy = false; b.disabled = false; b.innerHTML = label; updateAiFind();
+        var list = $('#aiFindList'); list.innerHTML = '';
+        cards.forEach(function (c) {
+          var title = $('.card__title', c).textContent, pick = AI_PICK[title] || '';
+          var li = document.createElement('li'); li.className = 'aifind__row'; li.setAttribute('data-cid', c.dataset.id);
+          li.innerHTML = '<span class="kind kind--' + (c.classList.contains('is-plan') ? 'plan">계획' : 'done">한 일') + '</span><b class="aifind__t"></b>'
+            + '<select class="select select--auto" aria-label="과제">' + kpiOptions(pick) + '</select>'
+            + '<button type="button" class="btn btn--sm aifind__save">저장</button><span class="aifind__st muted"></span>';
+          $('.aifind__t', li).textContent = title;
+          list.appendChild(li);
+        });
+        var all = $$('#cardView .card').filter(function (c) { return !c.hidden && $('.card__kpi', c).classList.contains('chip--empty'); }).length;
+        $('#aiFindOf').textContent = all > 40 ? '40건 중 ' + cards.length + '건' : cards.length + '건';
+        $('#aiFindRes').hidden = false;
+      }, 1200); // DEMO: 1.2초 뒤 고정 결과 | 교체: 요청을 만들고 연결 프로그램이 돌려준 결과를 받아 감(받아 간 요청·결과는 지움)
+    });
+    $('#aiFindList').addEventListener('click', function (e) { var s = e.target.closest('.aifind__save'); if (s) saveRow(s.closest('li')); });
+    $('#aiFindAll').addEventListener('click', function () { $$('#aiFindList li').forEach(saveRow); UI.toast('과제 연결을 저장했어요'); });
+    $('#aiFindClose').addEventListener('click', closeAiFind);
+    updateAiFind();
+  }
+
   function initView() {
     $('#toCard').addEventListener('click', function () { view = 'card'; boardState(searching ? 'search' : 'card'); });
     $('#toList').addEventListener('click', function () { boardState('list'); });
@@ -566,6 +626,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
+    initAiFind();
     board = $('#board'); plan = $('#planCol'); done = $('#doneCol');
     $('#qTodayD').textContent = mdw(TODAY);
     linkRows(); $$('#cardView .card').forEach(setCheck);

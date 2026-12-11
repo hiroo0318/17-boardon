@@ -1,0 +1,154 @@
+@charset "UTF-8";
+/* 업무군·프로젝트, 계정·조직, AI 연동, 업무 가져오기 전용 */
+/* CHG v1.2.0: 워크온 스타일 통일 — 목록 줄은 회색 줄 바탕, 선택 카드는 보라 테두리, 조직 메뉴 줄 높이 40px */
+.st, .ac, .ai, .im { display: flex; flex-direction: column; gap: var(--sp-5); }
+.select--auto { width: auto; }
+.inline-form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+/* 적용 대상 */
+.target { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+
+/* 기본 업무군 */
+.wg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.wg__opt { position: relative; cursor: pointer; }
+.wg__opt input { position: absolute; opacity: 0; }
+.wg__opt > span { display: flex; flex-direction: column; gap: 2px; min-height: 64px; padding: 12px 14px; border-radius: var(--radius-lg); border: 1px solid var(--c-border-strong); background: var(--c-surface); }
+.wg__opt > span b { font-weight: var(--fw-heavy); }
+.wg__opt:hover > span { border-color: var(--c-accent); }
+.wg__opt input:checked + span { border-color: var(--c-primary); background: var(--c-primary-soft); box-shadow: inset 0 0 0 1px var(--c-primary); }
+.wg__opt input:focus-visible + span { box-shadow: 0 0 0 3px var(--c-focus); }
+
+/* 카드 항목 */
+.flist { display: flex; flex-direction: column; gap: 6px; margin: 0 0 var(--sp-3); padding: 0; list-style: none; }
+.fitem { display: flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: 4px 8px 4px 12px; border-radius: var(--radius); background: var(--c-row); cursor: grab; }
+.fitem.is-dragging { opacity: .45; }
+.fitem__grip { color: var(--c-border-dash); }
+.fitem .muted { font-size: var(--fs-sm); }
+.fitem__fixed, .fitem__delwrap, .fitem > .fitem__del { margin-left: auto; }
+.fitem__fixed { padding-right: 6px; font-size: var(--fs-sm); color: var(--c-muted); }
+.fadd { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.fadd .input { flex: 1 1 200px; }
+
+/* 계정·조직 */
+.ac-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.org__root { margin-bottom: var(--sp-2); }
+.org__list, .org__list ul { margin: 0; padding: 0; list-style: none; }
+.org__list > li { margin-bottom: var(--sp-2); }
+.org__div { display: block; padding: 6px 0 4px; font-size: var(--fs-sm); font-weight: var(--fw-heavy); color: var(--c-faint); }
+.org__list ul { padding-left: var(--sp-3); }
+.org__team { width: 100%; min-height: 40px; padding: 6px 12px; border: 0; border-radius: var(--radius); background: none; text-align: left; font: inherit; color: var(--c-text); cursor: pointer; }
+.org__team:hover { background: var(--c-line); }
+.org__team[aria-pressed="true"] { background: var(--c-primary-soft); color: var(--c-primary-text); font-weight: var(--fw-heavy); }
+.org__add { margin-top: var(--sp-2); }
+
+/* AI 연동 */
+.ai .tabs, .im .tabs { align-self: flex-start; }
+.ai-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); align-items: start; }
+.keyrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); }
+.key { display: inline-flex; align-items: center; gap: var(--sp-2); padding: 4px 4px 4px 12px; border-radius: var(--radius-lg); background: var(--c-row); }
+.key code, .code, .tools code, .tbl code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--fs-sm); }
+.code { margin: 0; padding: 12px 14px; border-radius: var(--radius); background: #1e1e23; color: #e9e6fb; overflow-x: auto; line-height: 1.55; }
+.tools { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-md); }
+.tools code { margin-right: 6px; padding: 1px 6px; border-radius: var(--radius-sm); background: var(--c-primary-soft); color: var(--c-primary-text); }
+.tools__note { margin: var(--sp-3) 0 0; font-size: var(--fs-sm); }
+
+/* 업무 가져오기 */
+.pc { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: 12px 16px; border: 1px solid var(--c-border); border-radius: var(--radius-xl); background: var(--c-surface); font-size: var(--fs-md); }
+.pc__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ok-dot); }
+.pc.is-off .pc__dot { background: var(--c-danger); }
+.steps { display: flex; flex-direction: column; gap: 6px; margin: 0 0 var(--sp-3); padding: 0; list-style: none; }
+.steps__i { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); min-height: 44px; padding: 8px 14px; border-radius: var(--radius); background: var(--c-row); }
+.steps__i.is-doing { background: var(--c-primary-soft); color: var(--c-primary-text); font-weight: var(--fw-heavy); }
+.progress__foot, .cand__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--fs-md); }
+.cand td { vertical-align: middle; }
+.cand__dup td { color: var(--c-muted); }
+.stack { display: flex; flex-direction: column; gap: var(--sp-4); }
+#useMode .check { display: flex; margin-bottom: 6px; }
+#useMode .btn { margin-top: var(--sp-2); }
+.ins { font-size: var(--fs-md); line-height: 1.6; }
+.setup__list { margin: 0; padding-left: 22px; list-style: decimal; display: flex; flex-direction: column; gap: var(--sp-2); font-size: var(--fs-md); }
+
+/* CHG v1.1.0: 좁은 폭에서 관리 화면이 가로로 넘치지 않게 1단 칸의 최소 폭을 풂 */
+@media (max-width: 960px) {
+  .wg, .ac-grid, .ai-grid { grid-template-columns: minmax(0, 1fr); }
+}
+/* CHG v1.1.0: 모바일로 들어오면 업무 가져오기 대신 PC 전용 안내만 표시 */
+.im[data-im="mobile"] > :not(.page-head):not(#aiTabs):not(#pcOnly) { display: none; }
+.cand__t { display: block; }
+.cand__task { margin-top: 4px; font-size: var(--fs-sm); }
+
+/* 선택지 입력 · 비활성화 버튼 */
+.fadd .fadd__opts { flex: 1 1 100%; }
+/* CHG v1.2.0: 계정 수정 패널 아래 왼쪽에 비활성화·비밀번호 초기화(새 계정은 없음), 오른쪽에 취소·저장 */
+.panel__foot .acc-left { display: flex; gap: var(--sp-2); margin-right: auto; }
+/* CHG v1.2.0: 계정 목록에 데모·비활성 표시와 '다시 활성화', 머리에 비활성 건수와 조직 이름 변경 추가 */
+.acc-rename { margin-left: auto; }
+.acc-off-row td { color: var(--c-muted); }
+/* CHG v1.2.0: 조직 트리에서 전사·본부·팀을 모두 고를 수 있고 맨 아래 '소속 없음(관리자)' 추가 */
+.org__team--root { font-weight: var(--fw-bold); }
+.org__list .org__div { padding: 6px 10px; }
+.org__none { padding-top: var(--sp-2); border-top: 1px solid var(--c-border); }
+#pwNotice code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: var(--fw-bold); }
+
+/* 업무 가져오기 — 기본이 바뀜 · 이력의 저장 카드 · 이미 카드 있음 */
+.base-changed { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--c-muted); }
+.log-cards__list { margin: 0; padding-left: 18px; font-size: var(--fs-md); }
+.chip--go { text-decoration: none; }
+.log-more { padding: 0; border: 0; background: none; font: inherit; color: var(--c-primary-text); text-align: left; text-decoration: underline; cursor: pointer; }
+/* CHG v1.2.0: 모든 화면의 AI 창을 쓰기 위한 준비 네 단계 추가 */
+.aps-steps { margin: 0; padding-left: 22px; list-style: decimal; display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-md); }
+
+.log-more { padding: 0; border: 0; background: none; font: inherit; color: var(--c-primary-text); font-weight: var(--fw-bold); text-align: left; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+
+/* CHG v1.2.0: 모바일 표 — 줄마다 카드 */
+@media (max-width: 640px) {
+  /* 계정: 1줄 이름·역할·수정, 2줄 아이디·소속 */
+  #accountList .tbl tr { grid-template-columns: minmax(0, 1fr) auto auto; }
+  #accountList .tbl td:nth-child(1) { grid-area: 1 / 1; font-size: var(--fs-base); font-weight: var(--fw-heavy); color: var(--c-text); }
+  #accountList .tbl td:nth-child(4) { grid-area: 1 / 2; }
+  #accountList .tbl td:nth-child(5) { grid-area: 1 / 3 / span 2; }
+  #accountList .tbl td:nth-child(5) .btn { background: var(--c-surface); border-color: var(--c-border); }
+  #accountList .tbl td:nth-child(2) { grid-area: 2 / 1; font-size: var(--fs-sm); color: var(--c-muted); }
+  #accountList .tbl td:nth-child(3) { grid-area: 2 / 2; font-size: var(--fs-sm); color: var(--c-muted); text-align: right; }
+  /* 반복 업무: 1줄 업무명 + 삭제, 2줄 주기·생성 */
+  #recurring .tbl tr { grid-template-columns: auto minmax(0, 1fr) auto; }
+  #recurring .tbl td:nth-child(1) { grid-area: 1 / 1 / auto / 3; font-weight: var(--fw-heavy); color: var(--c-text); }
+  #recurring .tbl td:nth-child(4) { grid-area: 1 / 3 / span 2; }
+  #recurring .tbl td:nth-child(4) .btn { background: var(--c-surface); border-color: var(--c-border); }
+  #recurring .tbl td:nth-child(2) { grid-area: 2 / 1; font-size: var(--fs-sm); color: var(--c-muted); }
+  #recurring .tbl td:nth-child(3) { grid-area: 2 / 2; font-size: var(--fs-sm); color: var(--c-muted); }
+  #recurring .tbl td:nth-child(3)::before { content: "· "; }
+  /* 업로드 이력: 1줄 일시·기능, 2줄 건수, 3줄 출처 */
+  #uploadLog .tbl tr { grid-template-columns: auto minmax(0, 1fr); }
+  #uploadLog .tbl td:nth-child(1) { grid-area: 1 / 1; font-size: var(--fs-sm); color: var(--c-muted); font-variant-numeric: tabular-nums; }
+  #uploadLog .tbl td:nth-child(2) { grid-area: 1 / 2; text-align: right; }
+  #uploadLog .tbl td:nth-child(3) { grid-area: 2 / 1 / auto / -1; font-weight: var(--fw-bold); color: var(--c-text); }
+  #uploadLog .tbl td:nth-child(4) { grid-area: 3 / 1 / auto / -1; font-size: var(--fs-sm); color: var(--c-muted); }
+  #uploadLog .tbl td:nth-child(4)::before { content: "출처 "; font-weight: var(--fw-bold); }
+}
+
+/* CHG v1.2.0: 모바일 업무 구조·관리 — 업무군은 2칸, 입력 줄은 화면 폭 */
+@media (max-width: 640px) {
+  .wg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .target > .seg { display: flex; flex: 1 1 100%; }
+  .target > .seg > * { flex: 1 1 0; }
+  .target > .select { flex: 1 1 100%; width: 100%; }
+  .fadd .select { flex: 1 1 0; width: auto; }
+  .fadd .btn { flex: 1 1 0; }
+  .inline-form > .select { flex: 1 1 0; width: auto; }
+  .ai .tabs, .im .tabs { align-self: stretch; }
+  .keyrow .key { flex: 1 1 100%; justify-content: space-between; }
+  .keyrow > .btn { flex: 1 1 0; height: 40px; }
+  .org__add { width: 100%; height: 40px; }
+}
+/* CHG v1.3.0: 사이트 AI 창 준비를 연결 프로그램 상태·켜기·Mac/Windows 받기와 설치 4단계(받아서 설치·처음 열기·연결 키 넣기·Claude Code 로그인)로 바꿈 */
+.ai-conn__state { margin: 0; font-size: var(--fs-md); }
+.ai-conn__state b { color: var(--c-danger); }
+
+/* CHG v1.4.0: 제목·업무 내역·목표일/완료일은 기본 항목이라 맨 위에 고정, 순서 바꾸기는 업무군별 항목에만 */
+.fitem--base { cursor: default; padding-left: 34px; background: var(--c-surface); border: 1px dashed var(--c-line); }
+/* CHG v1.4.0: 설치를 Mac·Windows 5단계(끌어 놓기·스스로 설치)로 나누고, 연결 프로그램 버전과 업데이트 순서를 보임 */
+.aps-update { margin: 0; font-size: var(--fs-sm); }
+.aps-os { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.aps-os__t { margin: 0 0 6px; font-size: var(--fs-md); }
+@media (max-width: 760px) { .aps-os { grid-template-columns: minmax(0, 1fr); } }

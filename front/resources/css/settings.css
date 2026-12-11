@@ -144,3 +144,11 @@
 /* CHG v1.3.0: 사이트 AI 창 준비를 연결 프로그램 상태·켜기·Mac/Windows 받기와 설치 4단계(받아서 설치·처음 열기·연결 키 넣기·Claude Code 로그인)로 바꿈 */
 .ai-conn__state { margin: 0; font-size: var(--fs-md); }
 .ai-conn__state b { color: var(--c-danger); }
+
+/* CHG v1.4.0: 제목·업무 내역·목표일/완료일은 기본 항목이라 맨 위에 고정, 순서 바꾸기는 업무군별 항목에만 */
+.fitem--base { cursor: default; padding-left: 34px; background: var(--c-surface); border: 1px dashed var(--c-line); }
+/* CHG v1.4.0: 설치를 Mac·Windows 5단계(끌어 놓기·스스로 설치)로 나누고, 연결 프로그램 버전과 업데이트 순서를 보임 */
+.aps-update { margin: 0; font-size: var(--fs-sm); }
+.aps-os { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
+.aps-os__t { margin: 0 0 6px; font-size: var(--fs-md); }
+@media (max-width: 760px) { .aps-os { grid-template-columns: minmax(0, 1fr); } }
