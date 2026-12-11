@@ -144,3 +144,9 @@
 /* CHG v1.3.0: 사이트 AI 창 준비를 연결 프로그램 상태·켜기·Mac/Windows 받기와 설치 4단계(받아서 설치·처음 열기·연결 키 넣기·Claude Code 로그인)로 바꿈 */
 .ai-conn__state { margin: 0; font-size: var(--fs-md); }
 .ai-conn__state b { color: var(--c-danger); }
+
+/* CHG v1.4.0: 기본 항목(제목·업무 내역·날짜) 맨 위 고정, 저장되지 않는 동작은 '준비 중'(기획서 v1.8.0 09) */
+.fitem--base { cursor: default; background: var(--c-surface); border: 1px dashed var(--c-line); }
+#fieldList .fitem:not([draggable]) { cursor: default; }
+.st-ready { margin-top: 4px; font-size: var(--fs-sm); }
+.chip--ready { margin-left: var(--sp-2); }

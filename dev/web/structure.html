@@ -7,13 +7,13 @@
 <link rel="stylesheet" href="resources/css/reset.css?v=1.3.0">
 <link rel="stylesheet" href="resources/css/base.css?v=1.3.0">
 <link rel="stylesheet" href="resources/css/app.css?v=1.3.2">
-<link rel="stylesheet" href="resources/css/settings.css?v=1.3.0">
+<link rel="stylesheet" href="resources/css/settings.css?v=1.3.1">
 <script src="resources/js/common.js?v=1.3.0" defer></script>
 <script src="resources/js/config.js?v=1.3.3" defer></script>
 <script src="resources/js/api.js?v=1.3.0" defer></script>
 <script src="resources/js/shell.js?v=1.3.0" defer></script>
 <script src="resources/js/ai-panel.js?v=1.3.7" defer></script>
-<script src="resources/js/settings.js?v=1.3.0" defer></script>
+<script src="resources/js/settings.js?v=1.3.1" defer></script>
 </head>
 <body>
 <div class="app">
@@ -50,6 +50,7 @@
 <main class="page st" id="st">
   <header class="page-head">
     <h1 class="page-title">업무 구조 설정</h1>
+    <p class="st-ready muted">지금은 보기만 할 수 있어요 — 고치기(저장)는 준비 중이에요.</p>
   </header>
 
   <section class="box target" id="applyTarget" aria-label="적용 대상">
@@ -70,11 +71,11 @@
   </section>
 
   <section class="box" id="fieldSet" aria-labelledby="fT">
-    <div class="box__head"><h2 class="box__title" id="fT">카드 항목</h2><span class="box__sub">이 순서대로 카드 작성 패널에 보여요</span></div>
+    <div class="box__head"><h2 class="box__title" id="fT">카드 항목</h2><span class="box__sub">제목·업무 내역·날짜는 기본 항목이라 맨 위에 고정이에요. 아래 업무군 항목은 이 순서대로 카드의 '상세 항목'에 보여요</span></div>
     <ul class="flist" id="fieldList">
-      <li class="fitem" draggable="true" id="fieldGrip"><span class="fitem__grip" aria-hidden="true">⠿</span><b>제목</b><span class="muted">텍스트</span><span class="fitem__fixed">삭제 불가</span></li>
-      <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>업무 내역</b><span class="muted">긴 텍스트</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="업무 내역 항목 빼기">✕</button></li>
-      <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>목표일 · 완료일</b><span class="muted">날짜</span><span class="fitem__fixed">삭제 불가</span></li>
+      <li class="fitem fitem--base"><b>제목</b><span class="muted">텍스트</span><span class="fitem__fixed">삭제 불가</span></li>
+      <li class="fitem fitem--base"><b>업무 내역</b><span class="muted">긴 텍스트</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="업무 내역 항목 빼기">✕</button></li>
+      <li class="fitem fitem--base"><b>목표일 · 완료일</b><span class="muted">날짜</span><span class="fitem__fixed">삭제 불가</span></li>
       <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>대상(협력사·고객사)</b><span class="muted">텍스트</span><span class="fitem__delwrap" id="fieldDel"><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="대상 항목 빼기">✕</button></span></li>
       <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>처리 건수</b><span class="muted">숫자</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="처리 건수 항목 빼기">✕</button></li>
       <li class="fitem" draggable="true"><span class="fitem__grip" aria-hidden="true">⠿</span><b>반복 업무</b><span class="muted">선택</span><button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="반복 업무 항목 빼기">✕</button></li>

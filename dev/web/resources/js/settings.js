@@ -15,7 +15,7 @@
   };
   function fieldItem(name, type, marker) {
     var li = document.createElement('li');
-    li.className = 'fitem'; li.setAttribute('draggable', 'true');
+    li.className = 'fitem';   // 순서 바꾸기는 저장 기능이 붙을 때까지 준비 중(v1.8.0)
     var del = '<button type="button" class="btn btn--icon btn--sm fitem__del" aria-label="' + esc(name) + ' 항목 빼기">✕</button>';
     if (marker) del = '<span class="fitem__delwrap" id="fieldDel" data-m="12">' + del + '</span>';
     li.innerHTML = '<span class="fitem__grip" aria-hidden="true">⠿</span><b>' + esc(name) + '</b><span class="muted">' + esc(type) + '</span>' + del;
@@ -32,6 +32,7 @@
     $$('.fitem', list).slice(3).forEach(function (it) { list.removeChild(it); });
     var own = REAL && $('#teamSel').value === REAL.team && REAL.fields[g];
     (own || GROUP_FIELDS[g]).forEach(function (f, i) { list.appendChild(fieldItem(f[0], f[1], i === 0)); });
+    lockItems();
   }
   async function loadReal() {
     var me = window.BoardonMe; if (!me || !window.Boardon) return;
@@ -64,6 +65,22 @@
     } catch (e) { /* 읽기 실패 시 예시 그대로 */ }
   }
 
+  /* 저장 기능이 붙기 전까지 저장되지 않는 동작은 누를 수 없게 두고 '준비 중'으로 표시한다(기획서 v1.8.0 09 정책)
+   * — 개인 설정 지우기, 항목 추가·빼기·순서 바꾸기, 반복 업무 등록·삭제 */
+  function lockItems() {
+    $$('#fieldList .fitem__del').forEach(function (b) { b.disabled = true; b.title = '준비 중'; });
+    $$('#fieldList .fitem').forEach(function (it) { it.removeAttribute('draggable'); });
+    $$('#fieldList .fitem__grip').forEach(function (g) { g.remove(); });
+  }
+  function lockStructure() {
+    var sel = '#personDel, #fName, #fType, #fOpts, #fAddBtn, #addRecurring, #recBody .rec-del, #recSave';
+    $$(sel).forEach(function (b) { b.disabled = true; b.title = '준비 중'; });
+    lockItems();
+    ['#fieldSet .box__head', '#recurring .box__head'].forEach(function (s) {
+      var h = $(s); if (h && !$('.chip--ready', h)) { var c = document.createElement('span'); c.className = 'chip chip--ready'; c.textContent = '준비 중'; h.querySelector('.box__title').after(c); }
+    });
+    var pd = $('#personDel'); if (pd) pd.textContent = '개인 설정 삭제 · 준비 중';
+  }
   function initStructure() {
     var scope = $('#applyTarget .seg');
     scope.addEventListener('click', function (e) {
@@ -115,6 +132,7 @@
       if (!window.confirm('“' + tr.cells[0].textContent + '” 반복 업무를 지울까요? 이미 만들어진 카드는 남아요.')) return;
       tr.parentNode.removeChild(tr); UI.toast('반복 업무를 지웠어요 — 다음 주기부터 카드가 생기지 않아요');
     });
+    lockStructure();
     $('#recSave').addEventListener('click', function () {
       var n = $('#recName').value.trim();
       if (!n) { $('#recNameErr').hidden = false; $('#recName').focus(); return; }

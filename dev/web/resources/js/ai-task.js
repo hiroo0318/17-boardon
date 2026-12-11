@@ -5,7 +5,8 @@
   var $ = function (s) { return document.querySelector(s); };
   var MOBILE = window.matchMedia('(max-width: 640px)');
   var WAIT_MS = 210000, POLL_MS = 1500, CALL_MS = 20000;
-  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, old: false, busy: false, statT: null };
+  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, old: false, busy: false, statT: null,
+    week: null, runWeek: null, skip: {} };   // skip: 이번 화면에서 '과제 미연결'로 저장한 카드 — 다음 요청에서 뺀다(v1.8.0)
 
   // RPC 하나가 응답 없이 멈춰도 버튼이 묶이지 않게 — 기본 20초(ms를 주면 그 시간) 넘으면 실패로 본다
   function call(fn, args, ms) {
@@ -17,6 +18,9 @@
 
   function uuid() { return (crypto.randomUUID && crypto.randomUUID()) || 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g, function () { return (Math.random() * 16 | 0).toString(16); }); }
   function unlinked() { return A.cards.filter(function (c) { return !c.task_id; }); }
+  function toSend() { return unlinked().filter(function (c) { return !A.skip[c.id]; }); }
+  /* 주를 옮기거나 검색을 시작하면 결과 목록을 닫는다 — 저장하지 않은 행은 버림(v1.8.0) */
+  function closeResult() { $('#aiSug').hidden = true; $('#aiSugList').innerHTML = ''; $('#aiSugAll').hidden = true; msg(''); }
   function md(d) { return d ? (+d.slice(5, 7)) + '/' + (+d.slice(8, 10)) : ''; }
   function taskName(t) { return '과제 ' + t.seq + ' ' + t.name; }
 
@@ -73,6 +77,7 @@
   }
 
   function renderResult(sent, arr) {
+    if (A.searching || A.runWeek !== A.week) return;   // 그사이 주를 옮기거나 검색함 — 결과를 버림
     var taskIds = {}; A.tasks.forEach(function (t) { taskIds[t.id] = t; });
     var pick = {}; arr.forEach(function (x) { if (x && x.card_id) pick[x.card_id] = x; });
     var list = $('#aiSugList'); list.innerHTML = '';
@@ -93,7 +98,8 @@
       var sv = document.createElement('button'); sv.type = 'button'; sv.className = 'btn btn--sm ai-sug__save'; sv.textContent = '저장';
       li.appendChild(t); li.appendChild(sel); li.appendChild(sv); list.appendChild(li);
     });
-    showBox(sent.length + '건 중 ' + found + '건에 과제를 골랐어요 · 바꾸거나 미연결로 두고 저장하세요');
+    showBox(sent.length + '건 중 ' + found + '건에 과제를 골랐어요 · 바꾸거나 미연결로 두고 저장하세요'
+      + (A.more > 0 ? ' · 저장한 뒤 다시 누르면 남은 ' + A.more + '건으로 이어 가요' : ''));
     msg(found ? '' : 'AI가 분명히 맞는 과제를 찾지 못했어요. 필요하면 직접 골라 저장하세요.');
     $('#aiSugAll').hidden = false;
   }
@@ -108,6 +114,7 @@
     try {
       // 과제 연결만 바꾼다(제목·내용은 그대로). 미연결로 두면 바꿀 것 없음
       if (sel.value) await call('set_card_task', { p_id: c.id, p_task: sel.value });
+      else A.skip[c.id] = true;   // 미연결로 둠 — 다음 요청에서 뺀다
       done('저장됨');
       if (!quiet) UI.toast('저장했어요');
       return 'saved';
@@ -123,7 +130,10 @@
   function allSaved() { return !document.querySelector('#aiSugList .ai-sug__row:not(.is-saved)'); }
 
   async function run() {
-    var sent = unlinked().slice(0, 40); if (!sent.length || A.busy) return;
+    if (A.busy) return;
+    var rest = toSend(), sent = rest.slice(0, 40);
+    if (!sent.length) { UI.toast("남은 미연결 카드는 이번에 '과제 미연결'로 저장한 카드예요"); return; }
+    A.runWeek = A.week; A.more = rest.length - sent.length;
     var conv = uuid();
     A.busy = true; paint();
     $('#aiSugList').innerHTML = ''; $('#aiSugAll').hidden = true;
@@ -201,8 +211,11 @@
   });
 
   window.BoardonAiTask = {
-    update: function (cards, tasks, reload, searching) {
-      A.cards = cards || []; A.tasks = tasks || []; A.reload = reload; A.searching = !!searching; paint();
+    update: function (cards, tasks, reload, searching, week) {
+      var moved = (A.week != null && week !== A.week) || (!!searching && !A.searching);
+      A.cards = cards || []; A.tasks = tasks || []; A.reload = reload; A.searching = !!searching; A.week = week;
+      if (moved) closeResult();
+      paint();
     }
   };
 })();
