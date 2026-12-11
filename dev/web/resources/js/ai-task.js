@@ -177,8 +177,9 @@
     });
     $('#aiSugList').addEventListener('click', async function (e) {
       var b = e.target.closest('.ai-sug__save'); if (!b) return;
-      await saveRow(b.closest('.ai-sug__row'));
-      if (allSaved()) { $('#aiSugAll').hidden = true; if (A.reload) A.reload(); }
+      var r = await saveRow(b.closest('.ai-sug__row'));
+      if (allSaved()) $('#aiSugAll').hidden = true;
+      if (r && A.reload) A.reload();   // 한 건 저장해도 보드 카드에 바로 보이게
     });
     $('#aiSugAll').addEventListener('click', async function () {
       var rows = document.querySelectorAll('#aiSugList .ai-sug__row:not(.is-saved)'), ok = 0, skip = 0;
