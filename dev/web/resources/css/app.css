@@ -108,6 +108,9 @@ body.has-aip .page { flex-basis: 0; min-width: 0; }
 .aip__form { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 16px; border-top: 1px solid var(--c-line); }
 .aip__form .btn { align-self: flex-end; }
 .aip__setup { padding: 14px 16px; font-size: var(--fs-md); line-height: 1.6; }
+.aip__upd { margin: 0 16px 10px; padding: 10px 12px; border-radius: var(--radius); background: var(--c-primary-tint); font-size: var(--fs-sm); line-height: 1.5; }
+.aip__upd p { margin: 0 0 8px; }
+.aip__upd.is-err { background: var(--c-danger-soft); color: var(--c-danger); }
 .aip__setup ol { margin: 6px 0 12px; padding-left: 20px; list-style: decimal; }
 @media (max-width: 900px) {
   .gnb__ai, .aip { display: none !important; }

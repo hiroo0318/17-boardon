@@ -40,7 +40,26 @@
       else if (n >= 8) { clearInterval(t); note.textContent = '켜지지 않았어요. 처음이면 연결 프로그램을 받아 설치하세요.'; }
     }, 2000);
   }
-  window.BoardonConnector = { dlLinks: dlLinks, launch: launch };
+  /* 연결 프로그램 버전(caps의 ver=) — 0.2.1부터 보낸다. 없으면 과제 추천 가능(suggest) 여부로 0.2.0·그 이전을 가늠 */
+  var VC = (window.BOARDON_CONFIG || {}).connector || {};
+  function cmpVer(a, b) {
+    a = String(a).split('.').map(Number); b = String(b).split('.').map(Number);
+    for (var i = 0; i < 3; i++) { var d = (a[i] || 0) - (b[i] || 0); if (d) return d; }
+    return 0;
+  }
+  function verInfo(caps) {
+    caps = caps || '';
+    var m = /(?:^|\s)ver=([\d.]+)/.exec(caps), v = m ? m[1] : (/suggest/.test(caps) ? '0.2.0' : '0.1.0');
+    return { ver: v, known: !!m, label: m ? v : '예전 버전', latest: VC.latest || '',
+             update: !!VC.latest && cmpVer(v, VC.latest) < 0, block: !!VC.min && cmpVer(v, VC.min) < 0 };
+  }
+  function verNote(info) {
+    var now = info.known ? '(' + info.ver + ')' : '';
+    if (info.block) return '연결 프로그램이 예전 버전' + now + '이라 쓸 수 없어요. 새 버전(' + info.latest + ')을 받아 다시 설치하세요.';
+    if (info.update) return '연결 프로그램 새 버전(' + info.latest + ')이 있어요' + (info.known ? ' · 지금 ' + info.ver : '') + '. 받아서 다시 설치하세요.';
+    return '';
+  }
+  window.BoardonConnector = { dlLinks: dlLinks, launch: launch, verInfo: verInfo, verNote: verNote };
 
   document.addEventListener('DOMContentLoaded', function () {
     var p = $('aiPanel'), tg = $('aiToggle'), log = $('aiLog'), form = $('aiForm'), inp = $('aiInput'), setup = $('aiSetup');
@@ -59,6 +78,11 @@
       setup.appendChild(dlLinks());
       var g = el('a', 'aip__guide', '설치·설정 방법 보기'); g.href = 'ai-connect.html#aiPanelSetup'; setup.appendChild(g);
     })();
+    /* 버전 안내 — 연결됐을 때만, 입력창 위에 */
+    var upd = document.createElement('div'); upd.className = 'aip__upd'; upd.hidden = true;
+    var updT = document.createElement('p'); upd.appendChild(updT); upd.appendChild(dlLinks());
+    p.insertBefore(upd, form);
+    var blocked = false;
     S = load() || fresh();
 
     function setVisible(open) {
@@ -81,13 +105,19 @@
       if (!S.msgs.length) { var h = document.createElement('p'); h.className = 'muted'; h.textContent = '한 일·계획을 자유롭게 적고 "정리해서 등록해 줘"라고 하면 바로 카드로 올려요. 내 메일·Jira를 불러와 달라고 할 수도 있어요.'; log.appendChild(h); }
       S.msgs.forEach(bubble);
       if (S.waiting) bubble({ who: 'ai', text: S.waiting.note || '내 PC로 보내는 중…' });
-      sendBtn.disabled = !!S.waiting; inp.disabled = !!S.waiting;
+      sendBtn.disabled = !!S.waiting || blocked; inp.disabled = !!S.waiting || blocked;
       log.scrollTop = log.scrollHeight;
     }
     function showSetup(on) { setup.hidden = !on; log.hidden = on; form.hidden = on; }
 
     async function checkPc() {
-      try { var st = await Boardon.rpc('chat_status'); showSetup(!st.online && !S.waiting); return st.online; }
+      try {
+        var st = await Boardon.rpc('chat_status'); showSetup(!st.online && !S.waiting);
+        var info = verInfo(st.caps), note = st.online ? verNote(info) : '';
+        upd.hidden = !note; updT.textContent = note; upd.classList.toggle('is-err', !!(st.online && info.block));
+        if (blocked !== !!(st.online && info.block)) { blocked = !blocked; render(); }
+        return st.online;
+      }
       catch (e) { return false; }
     }
     async function summarizeUploads(since) {

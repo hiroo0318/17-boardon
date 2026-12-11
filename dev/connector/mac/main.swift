@@ -14,7 +14,7 @@
 import AppKit
 import ServiceManagement
 
-let APP_VERSION = "0.2.0"
+let APP_VERSION = "0.2.1"
 let SITE_URL = "https://17-boardon-web.vercel.app"
 /* 공개 값(사이트 config.js와 같음 — secret key 아님) */
 let DEF_SUPABASE = "https://ultrjuxpudxlfllovcqq.supabase.co"
@@ -399,7 +399,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   func tick() async {
     if Date().timeIntervalSince(lastCliCheck) > (cliOk == true ? 300 : 30) { await checkCli() }
     do {
-      let got = try await rpc("pc_pull", ["p_pc_name": cfg.pcName, "p_cli": "claude", "p_cli_ok": cliOk.map { $0 as Any } ?? NSNull(), "p_caps": "suggest"])
+      let got = try await rpc("pc_pull", ["p_pc_name": cfg.pcName, "p_cli": "claude", "p_cli_ok": cliOk.map { $0 as Any } ?? NSNull(), "p_caps": "suggest ver=\(APP_VERSION) os=mac"])
       if lastErr != nil { log("✓ 사이트에 다시 연결됐어요") }
       if !online || lastErr != nil { if !online && lastErr == nil { log("✓ 사이트에 연결됨") }; online = true; lastErr = nil; refreshIcon() }
       if let arr = got as? [[String: Any]], !arr.isEmpty {

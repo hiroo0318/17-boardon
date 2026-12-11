@@ -5,7 +5,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var MOBILE = window.matchMedia('(max-width: 640px)');
   var WAIT_MS = 210000, POLL_MS = 1500, CALL_MS = 20000;
-  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, busy: false, statT: null };
+  var A = { cards: [], tasks: [], reload: null, searching: false, online: null, caps: '', cliOk: null, old: false, busy: false, statT: null };
 
   // RPC 하나가 응답 없이 멈춰도 버튼이 묶이지 않게 — 기본 20초(ms를 주면 그 시간) 넘으면 실패로 본다
   function call(fn, args, ms) {
@@ -21,7 +21,10 @@
   function taskName(t) { return '과제 ' + t.seq + ' ' + t.name; }
 
   async function checkPc() {
-    try { var st = await call('chat_status'); A.online = !!st.online; A.caps = st.caps || ''; A.cliOk = st.cli_ok; }
+    try {
+      var st = await call('chat_status'); A.online = !!st.online; A.caps = st.caps || ''; A.cliOk = st.cli_ok;
+      A.old = !!(window.BoardonConnector && BoardonConnector.verInfo(A.caps).block);   // 최소 버전보다 낮음
+    }
     catch (e) { A.online = false; }
     paint();
   }
@@ -31,10 +34,12 @@
     var n = unlinked().length;
     box.hidden = MOBILE.matches || A.searching || n === 0 || !A.tasks.length;
     if (box.hidden) return;
-    var go = $('#aiTaskGo'), off = $('#aiTaskOff'), noCli = $('#aiTaskNoCli');
+    var go = $('#aiTaskGo'), off = $('#aiTaskOff'), noCli = $('#aiTaskNoCli'), old = $('#aiTaskOld');
     var noClaude = A.online === true && A.cliOk === false && !A.busy;   // 연결은 됐지만 Claude Code 설치·로그인 안 됨
-    var ready = A.online === true && !noClaude;
-    go.hidden = !ready; off.hidden = A.online !== false; noCli.hidden = !noClaude;
+    var isOld = A.online === true && A.old && !A.busy;                    // 연결 프로그램이 최소 버전보다 낮음
+    var ready = A.online === true && !noClaude && !isOld;
+    go.hidden = !ready; off.hidden = A.online !== false; noCli.hidden = !noClaude || isOld;
+    if (old) old.hidden = !isOld;
     go.disabled = A.busy;
     go.textContent = A.busy ? 'AI가 과제를 찾고 있어요…' : '미연결 ' + n + '건 · AI로 과제 찾기';
   }

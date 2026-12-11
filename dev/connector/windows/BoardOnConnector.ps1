@@ -13,7 +13,7 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$VERSION = '0.2.0'
+$VERSION = '0.2.1'
 $SITE_URL = 'https://17-boardon-web.vercel.app'
 # 공개 값(사이트 config.js와 같음 — secret key 아님)
 $DEF_SUPABASE = 'https://ultrjuxpudxlfllovcqq.supabase.co'
@@ -400,7 +400,7 @@ function Tick {
     $gap = if ($script:cliOk) { 300 } else { 30 }
     if (-not $script:job -and ((Get-Date) - $script:lastCliCheck).TotalSeconds -gt $gap) { Check-Cli; Update-Icon }
     try {
-      $got = Invoke-Rpc 'pc_pull' @{ p_pc_name = (Get-PcName); p_cli = 'claude'; p_cli_ok = $script:cliOk; p_caps = 'suggest' }
+      $got = Invoke-Rpc 'pc_pull' @{ p_pc_name = (Get-PcName); p_cli = 'claude'; p_cli_ok = $script:cliOk; p_caps = ('suggest ver=' + $VERSION + ' os=win') }
       if ($script:lastErr) { Write-Log '✓ 사이트에 다시 연결됐어요' } elseif (-not $script:online) { Write-Log '✓ 사이트에 연결됨' }
       if (-not $script:online -or $script:lastErr) { $script:online = $true; $script:lastErr = $null; Update-Icon }
       foreach ($m in @($got)) { if ($m -and $m.conv) { [void]$script:queue.Add($m) } }

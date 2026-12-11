@@ -67,4 +67,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!window.BoardonConnector || !dl || !btn) return;
   dl.appendChild(window.BoardonConnector.dlLinks());
   btn.addEventListener('click', function () { window.BoardonConnector.launch(note); });
+  Boardon.rpc('chat_status').then(function (st) {   // 연결돼 있으면 버전과 업데이트 여부를 보인다
+    if (!st.online) return;
+    var info = window.BoardonConnector.verInfo(st.caps);
+    note.hidden = false;
+    note.textContent = window.BoardonConnector.verNote(info) || ('연결돼 있어요 · ' + (st.pc_name || '내 PC') + ' · 버전 ' + info.label + ' (최신)');
+  }).catch(function () {});
 });

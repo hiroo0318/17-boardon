@@ -16,7 +16,8 @@ import { readFileSync, writeFileSync, mkdirSync, chmodSync, existsSync } from 'n
 import { homedir, hostname } from 'node:os';
 import { join } from 'node:path';
 
-const VERSION = '0.1.0';
+const VERSION = '0.2.1';
+const CAPS = 'suggest ver=' + VERSION + ' os=node';   // 사이트가 버전을 보고 업데이트를 안내한다
 const HOME = process.env.BOARDON_HOME || join(homedir(), '.boardon');
 const CONFIG_FILE = process.env.BOARDON_CONFIG || join(HOME, 'connector.json');
 
@@ -217,7 +218,7 @@ async function work() {
 let lastErr = '', sumBusy = false;
 async function tick() {
   try {
-    const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: 'suggest' });
+    const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: CAPS });
     if (lastErr) { log('✓ 사이트에 다시 연결됐어요'); lastErr = ''; }
     if (got && got.length) { queue.push(...got); work(); }
     if (C.summaryToken && !sumBusy) {
@@ -237,7 +238,7 @@ async function main() {
   writeMcpConfig();
   await checkCli();
   if (process.argv.includes('--check')) {
-    try { await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: 'suggest' }); await rpc('pc_bye'); log('✓ 사이트 연결·연결 키 확인됨'); }
+    try { await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: CAPS }); await rpc('pc_bye'); log('✓ 사이트 연결·연결 키 확인됨'); }
     catch (e) { log('✗ 사이트 연결 실패: ' + (e.code === 'AUTH_REQUIRED' ? '연결 키 확인' : e.message)); process.exitCode = 1; }
     return;
   }
