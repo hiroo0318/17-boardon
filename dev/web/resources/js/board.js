@@ -165,6 +165,7 @@
     applyView(); render(); loadCarry();
   }
   async function reload() { if (S.searching) await runSearch(); else await loadWeek(); }
+  window.addEventListener('boardon:uploaded', function () { reload().catch(function () {}); });   // AI 창에서 카드를 올리면 바로 다시 불러온다
 
   async function loadCarry() {
     var box = $('#carryNotice');

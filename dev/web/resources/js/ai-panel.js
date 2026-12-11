@@ -110,6 +110,7 @@
           var since = new Date(S.waiting.at - 5000); S.waiting = null;
           S.msgs.push({ who: 'ai', kind: fin.kind, text: fin.text });
           var res = await summarizeUploads(since); if (res) S.msgs.push({ kind: 'result', text: res });
+          if (res) window.dispatchEvent(new CustomEvent('boardon:uploaded'));   // 열려 있는 보드가 새 카드를 바로 보이게
           save(); render(); return;
         }
         if (Date.now() - S.waiting.at > 4 * 60e3) {
