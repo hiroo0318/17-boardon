@@ -22,6 +22,48 @@
     return li;
   }
 
+  /* 실제 팀·사람·우리 팀 카드 항목을 읽어 보여 준다(읽기만 — 저장은 업무 구조 설정 개발 뒤) */
+  var WG_DB = { plan_dev: 'plan', sales: 'sales', ops: 'ops', staff: 'staff' };
+  var TYPE_KO = { text: '텍스트', longtext: '긴 텍스트', number: '숫자', date: '날짜', select: '선택',
+                  multiselect: '여러 선택', checkbox: '체크박스', link: '링크' };
+  var REAL = null;   // { team: 내 팀 id, fields: { plan: [[이름, 방식]], ... }, wg: 'plan' }
+  function showGroupFields(g) {
+    var list = $('#fieldList');
+    $$('.fitem', list).slice(3).forEach(function (it) { list.removeChild(it); });
+    var own = REAL && $('#teamSel').value === REAL.team && REAL.fields[g];
+    (own || GROUP_FIELDS[g]).forEach(function (f, i) { list.appendChild(fieldItem(f[0], f[1], i === 0)); });
+  }
+  async function loadReal() {
+    var me = window.BoardonMe; if (!me || !window.Boardon) return;
+    try {
+      var r = await Promise.all([Boardon.rpc('visible_orgs'), Boardon.rpc('my_structure')]);
+      var teams = r[0].filter(function (o) { return o.level === 'team'; });
+      if (!teams.length) return;
+      var ts = $('#teamSel'); ts.innerHTML = '';
+      teams.forEach(function (o) { ts.appendChild(new Option(o.name, o.id)); });
+      if (me.team_id && teams.some(function (o) { return o.id === me.team_id; })) ts.value = me.team_id;
+      var fields = {};
+      (r[1].fields || []).forEach(function (f) {
+        var g = WG_DB[f.work_group]; if (!g) return;
+        (fields[g] = fields[g] || []).push([f.name, TYPE_KO[f.input_type] || f.input_type]);
+      });
+      REAL = { team: me.team_id, fields: fields, wg: WG_DB[r[1].default_work_group] || 'plan' };
+      var people = async function () {
+        var ps = $('#personSel'); ps.innerHTML = '';
+        try { (await Boardon.rpc('team_members', { p_team: ts.value })).forEach(function (a) { ps.appendChild(new Option(a.name, a.id)); }); }
+        catch (e) { /* 볼 수 없는 팀 */ }
+      };
+      var applyTeam = function () {
+        var own = ts.value === REAL.team;
+        var g = own ? REAL.wg : ($('input[name="wg"]:checked') || {}).value || 'plan';
+        $$('input[name="wg"]').forEach(function (x) { x.checked = x.value === g; });
+        showGroupFields(g); people();
+      };
+      ts.addEventListener('change', applyTeam);
+      applyTeam();
+    } catch (e) { /* 읽기 실패 시 예시 그대로 */ }
+  }
+
   function initStructure() {
     var scope = $('#applyTarget .seg');
     scope.addEventListener('click', function (e) {
@@ -39,8 +81,7 @@
     /* 기본 업무군을 바꾸면 카드 항목을 그 업무군의 항목으로 채운다 */
     $$('input[name="wg"]').forEach(function (r) {
       r.addEventListener('change', function () {
-        $$('.fitem', list).slice(3).forEach(function (it) { list.removeChild(it); });
-        GROUP_FIELDS[r.value].forEach(function (f, i) { list.appendChild(fieldItem(f[0], f[1], i === 0)); });
+        showGroupFields(r.value);
       });
     });
     list.addEventListener('dragstart', function (e) { drag = e.target.closest('.fitem'); if (drag) { drag.classList.add('is-dragging'); e.dataTransfer.setData('text/plain', 'f'); } });
@@ -155,7 +196,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    if ($('#st')) initStructure();
+    if ($('#st')) { initStructure(); loadReal(); }
     if ($('#ac')) initAccounts();
     if ($('#ai')) initAi();
   });

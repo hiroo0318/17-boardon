@@ -403,7 +403,7 @@
     var s = $('#fApSel'); s.innerHTML = ''; s.appendChild(new Option('Action plan (선택)', ''));
     var t = S.tasks.find(function (x) { return x.id === taskId; });
     (t ? t.action_items : []).forEach(function (a, i) { s.appendChild(new Option((i + 1) + '. ' + a.text, a.id)); });
-    s.value = sel || ''; s.hidden = !t || !t.action_items.length;
+    s.value = sel || ''; $('#fAp').hidden = !t || !t.action_items.length;
   }
   function renderLinks(c) {
     var box = $('#fLinkList'); box.innerHTML = '';
