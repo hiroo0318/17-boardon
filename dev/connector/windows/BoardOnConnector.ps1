@@ -44,10 +44,35 @@ $DEF_TOOLS = @(
   'mcp__mcp-atlassian-skmns__confluence_create_page', 'mcp__mcp-atlassian-skmns__confluence_update_page', 'mcp__mcp-atlassian-skmns__confluence_add_comment'
 )
 
+# 설치 위치 — 처음 켜면 여기로 스스로 설치(시작 메뉴·설정 › 앱 목록). 연결 키·설정은 %USERPROFILE%\.boardon에 따로 남는다
+$INSTALL_DIR = Join-Path $env:LOCALAPPDATA 'Programs\BoardOn Connector'
+$UNINSTALL_KEY = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\BoardOnConnector'
+$START_LNK = Join-Path ([Environment]::GetFolderPath('Programs')) '보드온 연결.lnk'
+$IS_INSTALLED = ($SCRIPT_DIR.TrimEnd('\') -ieq $INSTALL_DIR)
+$IS_DEV = ($SCRIPT_DIR -like '*\dev\connector\windows*')
+
+# 제거(설정 › 앱 › 보드온 연결 › 제거) — 켜져 있는 것을 끄고 등록·바로가기·설치 폴더를 지운다. 연결 키·설정(.boardon)은 남긴다
+if ($args -contains '-Uninstall') {
+  $ok = [System.Windows.Forms.MessageBox]::Show("보드온 연결을 이 PC에서 지울까요?`n`n연결 키와 설정(.boardon 폴더)은 남겨 둬요. 다시 설치하면 그대로 써요.", '보드온 연결 제거', 'YesNo', 'Question')
+  if ($ok -ne 'Yes') { exit }
+  try { Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like '*BoardOnConnector.ps1*' -and $_.CommandLine -notlike '*-Uninstall*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force } } catch {}
+  Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'BoardOnConnector' -ErrorAction SilentlyContinue
+  Remove-Item -Path 'HKCU:\Software\Classes\boardon' -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item -Path $UNINSTALL_KEY -Recurse -Force -ErrorAction SilentlyContinue
+  Remove-Item -Path $START_LNK -Force -ErrorAction SilentlyContinue
+  Start-Process cmd.exe -ArgumentList ('/c timeout /t 2 /nobreak >nul & rmdir /s /q "' + $INSTALL_DIR + '"') -WindowStyle Hidden
+  [void][System.Windows.Forms.MessageBox]::Show('보드온 연결을 지웠어요.', '보드온 연결 제거', 'OK', 'Information')
+  exit
+}
+
 # 한 번에 하나만 실행
 $created = $false
 $script:mutex = New-Object System.Threading.Mutex($true, 'Local\BoardOnConnector', [ref]$created)
-if (-not $created) { exit }
+if (-not $created) {
+  # 받은 새 버전을 눌렀는데 설치된 것이 켜져 있으면 — 조용히 끝나지 않고 알려 준다
+  if (-not $IS_INSTALLED -and -not ($args -match '^boardon:')) { [void][System.Windows.Forms.MessageBox]::Show("보드온 연결이 이미 켜져 있어요.`n`n새 버전으로 바꾸려면 작업 표시줄 오른쪽 아래 보드온 아이콘 › '보드온 연결 끝내기'를 누른 뒤 다시 눌러 주세요.", '보드온 연결', 'OK', 'Information') }
+  exit
+}
 
 # ───── 기록(대화 내용은 남기지 않고 글자 수만) ─────
 function Write-Log([string]$s) {
@@ -412,7 +437,7 @@ function Check-Version {
 }
 function Get-Update {
   Start-Process ($SITE_URL + '/downloads/boardon-connector-windows.zip')
-  $t = "1. 이 프로그램을 끝내요('예')`n2. 받은 파일을 오른쪽 클릭 › 속성 › '차단 해제' 체크 뒤 풀어요`n3. 풀린 파일을 쓰던 폴더에 덮어써요`n4. 폴더 안 'BoardOn Connector.vbs'를 두 번 눌러 다시 켜요`n`n연결 키와 설정은 그대로 남아 다시 넣지 않아도 돼요.`n`n지금 끝낼까요?"
+  $t = "1. 이 프로그램을 끝내요('예')`n2. 받은 파일을 오른쪽 클릭 › 속성 › '차단 해제' 체크 뒤 풀어요`n3. 풀린 폴더의 'BoardOn Connector.vbs'를 두 번 눌러요`n4. '설치할까요?'에 '예' — 새 버전으로 바뀌고 다시 켜져요`n`n받은 파일은 지워도 돼요. 연결 키와 설정은 그대로 남아요.`n`n지금 끝낼까요?"
   if ([System.Windows.Forms.MessageBox]::Show($t, ('새 버전 ' + $script:latest + '을 받고 있어요'), 'YesNo', 'Information') -eq 'Yes') { Stop-App }
 }
 
@@ -581,9 +606,45 @@ function Build-Menu($menu) {
   [void](Add-Item $menu '보드온 연결 끝내기' { Stop-App })
 }
 
+# ───── 설치 — 설치 위치가 아닌 곳(받은 폴더)에서 켜면 묻고 스스로 설치한 뒤 거기서 다시 켠다 ─────
+function Install-Self {
+  New-Item -ItemType Directory -Path $INSTALL_DIR -Force | Out-Null
+  foreach ($f in @('BoardOnConnector.ps1', 'BoardOn Connector.vbs')) { Copy-Item -LiteralPath (Join-Path $SCRIPT_DIR $f) -Destination (Join-Path $INSTALL_DIR $f) -Force }
+  try { Get-ChildItem -Path $INSTALL_DIR -File | Unblock-File } catch {}
+  $vbs = Join-Path $INSTALL_DIR 'BoardOn Connector.vbs'
+  $wsh = New-Object -ComObject WScript.Shell
+  $l = $wsh.CreateShortcut($START_LNK); $l.TargetPath = (Join-Path $env:WINDIR 'System32\wscript.exe'); $l.Arguments = '"' + $vbs + '"'
+  $l.WorkingDirectory = $INSTALL_DIR; $l.Description = '보드온 연결 — 사이트 AI 창을 내 PC의 Claude Code로'; $l.IconLocation = (Join-Path $env:WINDIR 'System32\shell32.dll') + ',13'; $l.Save()
+  New-Item -Path $UNINSTALL_KEY -Force | Out-Null
+  $ps = Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe'
+  @{ DisplayName = '보드온 연결'; DisplayVersion = $VERSION; Publisher = '보드온'; InstallLocation = $INSTALL_DIR
+     UninstallString = ('"' + $ps + '" -NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + (Join-Path $INSTALL_DIR 'BoardOnConnector.ps1') + '" -Uninstall')
+     DisplayIcon = (Join-Path $env:WINDIR 'System32\shell32.dll') + ',13' }.GetEnumerator() | ForEach-Object { New-ItemProperty -Path $UNINSTALL_KEY -Name $_.Key -Value $_.Value -PropertyType String -Force | Out-Null }
+  foreach ($n in @('NoModify', 'NoRepair')) { New-ItemProperty -Path $UNINSTALL_KEY -Name $n -Value 1 -PropertyType DWord -Force | Out-Null }
+  if (Test-AutoStart) { Set-ItemProperty -Path $RUN_KEY -Name 'BoardOnConnector' -Value ('wscript.exe "' + $vbs + '"') }   # 자동으로 켜기도 설치 위치로
+  Write-Log ('설치함: ' + $INSTALL_DIR)
+  return $vbs
+}
+
 # ───── 시작 ─────
 [System.Windows.Forms.Application]::EnableVisualStyles()
 try { Get-ChildItem -Path $SCRIPT_DIR -File | Unblock-File } catch {}   # 내려받은 파일 표시 해제(다음 실행부터 경고 없음)
+if (-not $IS_INSTALLED -and -not $IS_DEV) {
+  $q = "보드온 연결을 이 PC에 설치할까요?`n`n설치하면 시작 메뉴와 설정 › 앱 목록에 '보드온 연결'이 생겨요. 설치한 뒤에는 받은 파일과 이 폴더를 지워도 돼요. 연결 키와 설정은 그대로 남아요.`n`n'아니요'를 누르면 설치하지 않고 이 자리에서 켜요."
+  if ([System.Windows.Forms.MessageBox]::Show($q, '보드온 연결 설치', 'YesNo', 'Question') -eq 'Yes') {
+    try {
+      $vbs = Install-Self
+      $script:mutex.ReleaseMutex(); $script:mutex.Dispose()   # 설치된 쪽이 바로 켜지게
+      Start-Process (Join-Path $env:WINDIR 'System32\wscript.exe') -ArgumentList ('"' + $vbs + '"')
+      [void][System.Windows.Forms.MessageBox]::Show("설치했어요. 작업 표시줄 오른쪽 아래에 보드온 아이콘이 보여요.`n`n받은 파일과 이 폴더는 지워도 돼요.", '보드온 연결 설치', 'OK', 'Information')
+      exit
+    } catch {
+      Write-Log ('✗ 설치 실패: ' + $_.Exception.Message)
+      [void][System.Windows.Forms.MessageBox]::Show('설치하지 못했어요 — 이 자리에서 켜요. ' + $_.Exception.Message, '보드온 연결 설치', 'OK', 'Warning')
+    }
+  }
+}
+if ($IS_INSTALLED) { try { Set-ItemProperty -Path $UNINSTALL_KEY -Name 'DisplayVersion' -Value $VERSION -ErrorAction Stop } catch {} }   # 덮어쓴 새 버전을 앱 목록에 반영
 Register-UrlScheme
 Write-Log ('보드온 연결 ' + $VERSION + ' 시작 (Windows)')
 

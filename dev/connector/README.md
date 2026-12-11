@@ -20,11 +20,11 @@
 사이트 > AI 연동 > '사이트 AI 창 준비'의 안내와 같습니다.
 
 1. **받기·설치**
-   - Mac: 'Mac용 받기' → 풀고 'BoardOn Connector'를 응용 프로그램 폴더로
-   - Windows: 받은 zip 오른쪽 클릭 > 속성 > '차단 해제' → 풀어서 지울 일 없는 폴더에
+   - Mac: 'Mac용 받기'(.dmg) → 열린 창에서 'BoardOn Connector'를 '응용 프로그램'으로 끌어 놓기. 다운로드 폴더·DMG에서 바로 켜도 앱이 응용 프로그램 폴더로 옮길지 묻습니다(개발 빌드는 묻지 않음)
+   - Windows: 받은 zip 오른쪽 클릭 > 속성 > '차단 해제' → 풀고 'BoardOn Connector.vbs' 두 번 클릭(경고가 뜨면 '실행') → '설치할까요?' '예'. `%LOCALAPPDATA%\Programs\BoardOn Connector`에 설치되고 시작 메뉴·설정 > 앱 목록(제거 가능)에 생깁니다. '아니요'면 그 자리에서 켭니다
+   - 설치한 뒤 받은 파일은 지워도 됩니다. 연결 키·설정은 `~/.boardon`(Windows `%USERPROFILE%\.boardon`)에 따로 남습니다(제거해도 남김)
 2. **처음 열기**
-   - Mac: '확인되지 않은 개발자' → 시스템 설정 > 개인정보 보호 및 보안 > '그래도 열기'
-   - Windows: 'BoardOn Connector.vbs' 두 번 클릭 → 경고가 뜨면 '실행'
+   - Mac: '확인되지 않은 개발자' → 시스템 설정 > 개인정보 보호 및 보안 > '그래도 열기'(정식 서명이 없어 새 버전마다 한 번)
 3. **연결 키 넣기** — 사이트 > AI 연동 > '내 연결 키'에서 발급·복사해 붙여 넣기. 자동으로 켜기를 켜 두면 편합니다.
 4. **Claude Code 설치·로그인** — 앱이 확인해서 알아서 묻습니다.
    - 없으면 "Claude Code를 설치할까요?" → 설치(Windows '예'): 터미널(Windows는 PowerShell) 창에서 공식 설치 → (Windows) 경로 등록 → 브라우저 로그인
@@ -102,10 +102,11 @@ $bin = "$env:USERPROFILE\.local\bin"; $u = (([Environment]::GetEnvironmentVariab
 ## 받기 파일 만들기 (개발)
 
 ```bash
-cd dev/connector/mac && ./build.sh
-ditto -c -k --keepParent "build/BoardOn Connector.app" ../../web/downloads/boardon-connector-mac.zip
+cd dev/connector/mac && ./build.sh && ./make-dmg.sh   # → web/downloads/boardon-connector-mac.dmg
 # Windows: 'BoardOn Connector' 폴더에 BoardOnConnector.ps1(UTF-8 BOM)·BoardOn Connector.vbs를 넣어 zip
 ```
+
+연결 프로그램을 바꿔 내보낼 때는 세 곳(main.swift APP_VERSION·Info.plist, BoardOnConnector.ps1 $VERSION, boardon-connector.mjs VERSION)의 버전을 올리고 `web/downloads/version.json`의 latest·min도 같이 올립니다(최신이 아니면 무조건 업데이트 — 2026-12-11 결정).
 
 Mac 앱은 임시 서명이라 처음 열 때 '그래도 열기'가 필요합니다. Windows는 Windows PowerShell 5.1 기준입니다.
 

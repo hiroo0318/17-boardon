@@ -258,6 +258,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     if let id = Bundle.main.bundleIdentifier, NSRunningApplication.runningApplications(withBundleIdentifier: id).count > 1 {
       NSApp.terminate(nil); return
     }
+    if offerMove() { return }
     installEditMenu()
     let m = NSMenu(); m.delegate = self; item.menu = m
     signal(SIGTERM, SIG_IGN)
@@ -269,6 +270,37 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
       await prepareEnv()
       if cfg.problem != nil && cfg.key == nil { showSetup() } else { start() }
     }
+  }
+
+  /* 응용 프로그램 폴더가 아닌 곳(다운로드·DMG)에서 켜면 옮길지 묻는다. 옮기면 그쪽에서 다시 켜고 true.
+     연결 키·설정은 ~/.boardon에 있어 그대로 남는다. 개발 빌드(dev/connector/mac/build)는 묻지 않는다 */
+  func offerMove() -> Bool {
+    let src = Bundle.main.bundlePath, home = NSHomeDirectory()
+    if src.hasPrefix("/Applications/") || src.hasPrefix(home + "/Applications/") || src.contains("/dev/connector/mac/build/") { return false }
+    let a = NSAlert(); a.messageText = "응용 프로그램 폴더로 옮길까요?"
+    a.informativeText = "보드온 연결은 응용 프로그램 폴더에 두고 써요. 그래야 사이트의 '연결 프로그램 켜기'와 '로그인할 때 자동으로 켜기'가 잘 동작해요.\n\n옮긴 뒤에는 받은 파일을 지워도 돼요. 연결 키와 설정은 그대로 남아요."
+    a.addButton(withTitle: "옮기기"); a.addButton(withTitle: "그대로 쓰기")
+    NSApp.activate(ignoringOtherApps: true)
+    guard a.runModal() == .alertFirstButtonReturn else { return false }
+    for dir in ["/Applications", home + "/Applications"] {
+      let dst = dir + "/BoardOn Connector.app"
+      do {
+        try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+        if fm.fileExists(atPath: dst) { try fm.trashItem(at: URL(fileURLWithPath: dst), resultingItemURL: nil) }   // 예전 버전은 휴지통으로
+        try fm.copyItem(atPath: src, toPath: dst)
+        // 다운로드 폴더에서 바로 켠 원본은 휴지통으로(macOS가 임시 위치에서 켠 경우·DMG는 남는다 — 직접 지우면 됨)
+        if !src.contains("/AppTranslocation/") && !src.hasPrefix("/Volumes/") { try? fm.trashItem(at: URL(fileURLWithPath: src), resultingItemURL: nil) }
+        log("응용 프로그램 폴더로 옮김: \(dst)")
+        // 이미 '그래도 열기'로 연 앱이라 옮긴 쪽은 다시 묻지 않게 받은 파일 표시를 지우고 1초 뒤 다시 켠다
+        let p = Process(); p.executableURL = URL(fileURLWithPath: "/bin/sh")
+        p.arguments = ["-c", "/usr/bin/xattr -dr com.apple.quarantine \"$0\" 2>/dev/null; sleep 1; /usr/bin/open \"$0\"", dst]
+        try p.run()
+        quitting = true; NSApp.terminate(nil); return true
+      } catch { log("✗ \(dir)로 옮기지 못함: \(error.localizedDescription)") }
+    }
+    let f = NSAlert(); f.messageText = "옮기지 못했어요"
+    f.informativeText = "Finder에서 'BoardOn Connector'를 응용 프로그램 폴더로 직접 끌어 옮겨 주세요. 지금은 이 자리에서 켜요."
+    f.runModal(); return false
   }
 
   /* 사이트의 '연결 프로그램 켜기'(boardon://open) — 꺼져 있으면 macOS가 앱을 켜고, 켜져 있으면 바로 다시 연결 */
@@ -626,9 +658,9 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   @objc func openSite() { NSWorkspace.shared.open(URL(string: SITE_URL)!) }
   /* 새 버전 받기 — 브라우저로 받고, 바꿔 설치하는 순서를 보여 준다. 연결 키·설정은 ~/.boardon에 남는다 */
   @objc func getUpdate() {
-    NSWorkspace.shared.open(URL(string: SITE_URL + "/downloads/boardon-connector-mac.zip")!)
+    NSWorkspace.shared.open(URL(string: SITE_URL + "/downloads/boardon-connector-mac.dmg")!)
     let a = NSAlert(); a.messageText = "새 버전 \(latest ?? "")을 받고 있어요"
-    a.informativeText = "1. 이 앱을 끝내요(아래 '지금 끝내기')\n2. 다운로드 폴더에서 받은 파일을 두 번 눌러 풀어요\n3. 'BoardOn Connector'를 응용 프로그램 폴더로 옮겨요 — 물으면 '대치'\n4. 응용 프로그램 폴더에서 열어요. '열지 않음'이 뜨면 '완료'를 누르고 시스템 설정 › 개인정보 보호 및 보안 아래쪽의 '그래도 열기'\n\n연결 키와 설정은 그대로 남아 다시 넣지 않아도 돼요."
+    a.informativeText = "1. 이 앱을 끝내요(아래 '지금 끝내기')\n2. 다운로드 폴더에서 받은 파일(.dmg)을 열어요\n3. 열린 창에서 'BoardOn Connector'를 '응용 프로그램'으로 끌어 놓아요 — 물으면 '대치'\n4. 응용 프로그램 폴더에서 열어요. '열지 않음'이 뜨면 '완료'를 누르고 시스템 설정 › 개인정보 보호 및 보안 아래쪽의 '그래도 열기'\n\n받은 파일은 지워도 돼요. 연결 키와 설정은 그대로 남아요."
     a.addButton(withTitle: "지금 끝내기"); a.addButton(withTitle: "나중에")
     NSApp.activate(ignoringOtherApps: true)
     if a.runModal() == .alertFirstButtonReturn { quit() }

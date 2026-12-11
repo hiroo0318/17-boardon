@@ -20,7 +20,7 @@
   if (nav && nav.type === 'reload') sessionStorage.removeItem(KEY);
 
   /* 연결 프로그램 받기·켜기 — AI 창 준비 안내와 AI 연동 화면이 같이 쓴다 */
-  var DL = { mac: 'downloads/boardon-connector-mac.zip', win: 'downloads/boardon-connector-windows.zip' };
+  var DL = { mac: 'downloads/boardon-connector-mac.dmg', win: 'downloads/boardon-connector-windows.zip' };
   var IS_WIN = /win/i.test(navigator.platform || '') || /windows/i.test(navigator.userAgent);
   function dlLinks() {
     var w = document.createElement('span'); w.className = 'aip__dl';
@@ -67,12 +67,12 @@
     return IS_WIN ? [
       '작업 표시줄 오른쪽의 보드온 아이콘을 오른쪽 클릭 › \'보드온 연결 끝내기\'',
       '아래 \'Windows용 받기\'로 새 파일을 받아요',
-      '받은 파일 오른쪽 클릭 › 속성 › \'차단 해제\' 체크 뒤 풀어서, 쓰던 폴더에 덮어써요',
-      '폴더 안 \'BoardOn Connector.vbs\'를 두 번 눌러 다시 켜요'
+      '받은 파일 오른쪽 클릭 › 속성 › \'차단 해제\' 체크 뒤 풀고, 폴더 안 \'BoardOn Connector.vbs\'를 두 번 눌러요',
+      '\'설치할까요?\'에 \'예\' — 새 버전으로 바뀌고 다시 켜져요. 받은 파일은 지워도 돼요'
     ] : [
       '메뉴 막대의 보드온 아이콘 › \'보드온 연결 끝내기\'',
       '아래 \'Mac용 받기\'로 새 파일을 받아요',
-      '받은 파일을 두 번 눌러 풀고, \'BoardOn Connector\'를 응용 프로그램 폴더로 옮겨요 — 물으면 \'대치\'',
+      '받은 파일(.dmg)을 열고, 창 안의 \'BoardOn Connector\'를 \'응용 프로그램\'으로 끌어 놓아요 — 물으면 \'대치\'',
       '응용 프로그램 폴더에서 \'BoardOn Connector\'를 열어요 — \'열지 않음\' 안내가 뜨면 \'완료\'를 누르고, 시스템 설정 › 개인정보 보호 및 보안 아래쪽의 \'그래도 열기\'를 눌러요(새 버전마다 한 번)'
     ];
   }
