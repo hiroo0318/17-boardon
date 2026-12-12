@@ -16,22 +16,23 @@ import { readFileSync, writeFileSync, mkdirSync, chmodSync, existsSync } from 'n
 import { homedir, hostname } from 'node:os';
 import { join } from 'node:path';
 
-const VERSION = '0.2.2';
+const VERSION = '0.2.3';
 const CAPS = 'suggest ver=' + VERSION + ' os=node';   // 사이트가 버전을 보고 업데이트를 안내한다
 const HOME = process.env.BOARDON_HOME || join(homedir(), '.boardon');
 const CONFIG_FILE = process.env.BOARDON_CONFIG || join(HOME, 'connector.json');
 
 /* 공개 값(사이트 config.js와 같음 — secret key 아님) */
 const DEFAULTS = {
-  supabaseUrl: 'https://ultrjuxpudxlfllovcqq.supabase.co',
-  publishableKey: 'sb_publishable_972WNRyatAa2xYoRhKlc_A_uKxewYnB',
+  supabaseUrl: 'https://hzzfjsgaajlrflnezcmk.supabase.co',
+  publishableKey: 'sb_publishable_WEKt2QYNWtPWzQNkWbmypA_NR8LXWq-',
   mcpUrl: 'https://17-boardon-web.vercel.app/mcp',
   cli: 'claude',
   claudePath: 'claude',
   pcName: hostname(),
   allowedTools: ['mcp__boardon'],
   model: null,
-  pollMs: 2000,
+  pollMs: 2000,        // 대화·추천이 오가는 동안(최근 1분) 묻는 간격
+  idlePollMs: 10000,   // 0.2.3: 평소 묻는 간격 — 사이트 '연결됨' 기준(20초) 안
   timeoutSec: 180,
   keepTurns: 10,
   summaryToken: null   // 위클리 AI 요약을 맡는 시연 PC만 — 관리자가 발급한 연결 프로그램 토큰
@@ -212,17 +213,18 @@ async function work() {
       await rpc('pc_reply', { p_conv: m.conv, p_kind: a.kind, p_text: a.text }).catch(e => log('✗ 답 보내기 실패:', e.message));
       log('→ 답 보냄 (' + a.kind + ')');
     }
-  } finally { busy = false; }
+  } finally { busy = false; activeUntil = Date.now() + 60e3; }
 }
 
-let lastErr = '', sumBusy = false;
+function idleMs() { return Math.max(C.pollMs, C.idlePollMs || 10000); }
+let lastErr = '', sumBusy = false, activeUntil = 0, lastSum = 0;
 async function tick() {
   try {
     const got = await rpc('pc_pull', { p_pc_name: C.pcName, p_cli: C.cli, p_cli_ok: cliOk, p_caps: CAPS });
     if (lastErr) { log('✓ 사이트에 다시 연결됐어요'); lastErr = ''; }
-    if (got && got.length) { queue.push(...got); work(); }
-    if (C.summaryToken && !sumBusy) {
-      sumBusy = true;
+    if (got && got.length) { activeUntil = Date.now() + 60e3; queue.push(...got); work(); }
+    if (C.summaryToken && !sumBusy && Date.now() - lastSum >= idleMs() - 500) {
+      sumBusy = true; lastSum = Date.now();
       try { const job = await rpc('connector_claim_job', {}, true); if (job) await summarize(job); }
       catch (e) { if (e.code === 'CONNECTOR_AUTH') log('✗ summaryToken이 맞지 않아요 — 위클리 요약은 건너뛰어요'); }
       finally { sumBusy = false; }
@@ -258,7 +260,7 @@ async function main() {
   }
   setInterval(checkCli, 5 * 60e3).unref();
   checkVersion(); setInterval(checkVersion, 30 * 60e3).unref();
-  const loop = async () => { await tick(); setTimeout(loop, C.pollMs); };
+  const loop = async () => { await tick(); setTimeout(loop, (busy || queue.length || Date.now() < activeUntil) ? C.pollMs : idleMs()); };
   loop();
   log('실행 중 — 사이트의 AI 창에서 말을 보내 보세요. 끄려면 Ctrl+C');
   const bye = async () => { log('끄는 중…'); await rpc('pc_bye').catch(() => {}); process.exit(0); };

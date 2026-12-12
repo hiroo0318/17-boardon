@@ -13,11 +13,11 @@ Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$VERSION = '0.2.2'
+$VERSION = '0.2.3'
 $SITE_URL = 'https://17-boardon-web.vercel.app'
 # 공개 값(사이트 config.js와 같음 — secret key 아님)
-$DEF_SUPABASE = 'https://ultrjuxpudxlfllovcqq.supabase.co'
-$DEF_PUBLISHABLE = 'sb_publishable_972WNRyatAa2xYoRhKlc_A_uKxewYnB'
+$DEF_SUPABASE = 'https://hzzfjsgaajlrflnezcmk.supabase.co'
+$DEF_PUBLISHABLE = 'sb_publishable_WEKt2QYNWtPWzQNkWbmypA_NR8LXWq-'
 $DEF_MCP = 'https://17-boardon-web.vercel.app/mcp'
 
 $BOARDON_HOME = if ($env:BOARDON_HOME) { $env:BOARDON_HOME } else { Join-Path $env:USERPROFILE '.boardon' }
@@ -387,7 +387,7 @@ function Finish-Summary($j, [string]$out, [string]$err) {
 $script:cfg = Load-Config
 $script:online = $false; $script:lastErr = $null; $script:cliOk = $null; $script:claudeExe = $null
 $script:queue = New-Object System.Collections.ArrayList
-$script:job = $null; $script:convs = @{}; $script:imported = @(); $script:sumErr = $null
+$script:job = $null; $script:activeUntil = [datetime]::MinValue; $script:lastSum = [datetime]::MinValue; $script:convs = @{}; $script:imported = @(); $script:sumErr = $null
 $script:lastCliCheck = [DateTime]::MinValue; $script:ticking = $false; $script:running = $false
 $script:askedSetup = $false; $script:installing = $false
 
@@ -453,18 +453,25 @@ function Tick {
       $got = Invoke-Rpc 'pc_pull' @{ p_pc_name = (Get-PcName); p_cli = 'claude'; p_cli_ok = $script:cliOk; p_caps = ('suggest ver=' + $VERSION + ' os=win') }
       if ($script:lastErr) { Write-Log '✓ 사이트에 다시 연결됐어요' } elseif (-not $script:online) { Write-Log '✓ 사이트에 연결됨' }
       if (-not $script:online -or $script:lastErr) { $script:online = $true; $script:lastErr = $null; Update-Icon }
-      foreach ($m in @($got)) { if ($m -and $m.conv) { [void]$script:queue.Add($m) } }
+      foreach ($m in @($got)) { if ($m -and $m.conv) { [void]$script:queue.Add($m); $script:activeUntil = (Get-Date).AddSeconds(60) } }
     } catch {
       $e = $_.Exception.Message
       Set-Fail $(if ($e -eq 'AUTH_REQUIRED') { '연결 키가 맞지 않거나 폐기됐어요' } elseif ($e -eq 'NETWORK') { '사이트에 연결하지 못했어요 — 인터넷 연결을 확인하세요' } else { $e })
     }
     if (-not $script:job -and $script:queue.Count) { $m = $script:queue[0]; $script:queue.RemoveAt(0); if ($m.kind -eq 'suggest') { Start-Suggest $m } else { Start-Chat $m }; Update-Icon }
-    elseif (-not $script:job -and $script:online -and (CfgStr 'summaryToken')) {
+    elseif (-not $script:job -and $script:online -and (CfgStr 'summaryToken') -and ((Get-Date) - $script:lastSum).TotalMilliseconds -ge ($script:idleMs - 500)) {
+      $script:lastSum = Get-Date
       try { $jb = Invoke-Rpc 'connector_claim_job' @{} -Connector; $script:sumErr = $null; if ($jb -and $jb.id) { Start-Summary $jb; Update-Icon } }
       catch { $e = $_.Exception.Message; if ($e -ne $script:sumErr) { Write-Log $(if ($e -eq 'CONNECTOR_AUTH') { '✗ 위클리 요약 토큰이 맞지 않아요 — 요약은 건너뛰어요' } else { '✗ 요약 요청 확인 실패: ' + $e }) }; $script:sumErr = $e }
     }
   } catch { Write-Log ('✗ ' + $_.Exception.Message) }
-  finally { $script:ticking = $false }
+  finally {
+    # 0.2.3: 대화·추천·요약이 오가는 동안(최근 1분)은 빠르게, 평소엔 천천히 묻는다
+    if ($script:job) { $script:activeUntil = (Get-Date).AddSeconds(60) }
+    $want = if ($script:job -or $script:queue.Count -or (Get-Date) -lt $script:activeUntil) { $script:fastMs } else { $script:idleMs }
+    if ($script:timer -and $script:timer.Interval -ne $want) { $script:timer.Interval = $want }
+    $script:ticking = $false
+  }
 }
 
 # ───── 트레이 아이콘·메뉴 ─────
@@ -656,7 +663,9 @@ $script:tray.ContextMenuStrip = $menu
 $script:tray.Add_MouseClick({ param($s, $e) if ($e.Button -eq 'Left') { $m = [System.Windows.Forms.NotifyIcon].GetMethod('ShowContextMenu', [Reflection.BindingFlags]'Instance,NonPublic'); $m.Invoke($script:tray, $null) } })
 
 $script:timer = New-Object System.Windows.Forms.Timer
-$script:timer.Interval = [Math]::Max(1000, (CfgNum 'pollMs' 2000))
+$script:fastMs = [Math]::Max(1000, (CfgNum 'pollMs' 2000))
+$script:idleMs = [Math]::Max($script:fastMs, (CfgNum 'idlePollMs' 10000))
+$script:timer.Interval = $script:idleMs
 $script:timer.Add_Tick({ Tick })
 
 $boot = New-Object System.Windows.Forms.Timer; $boot.Interval = 300
@@ -665,6 +674,7 @@ $boot.Add_Tick({
   if (-not (CfgStr 'key')) { Show-Setup }
   if (-not $script:running) { Start-Connector }
   $script:timer.Start()
+  Tick   # 0.2.3: 평소 간격이 10초라 첫 확인은 바로 한다
 })
 $boot.Start()
 Update-Icon

@@ -14,11 +14,11 @@
 import AppKit
 import ServiceManagement
 
-let APP_VERSION = "0.2.2"
+let APP_VERSION = "0.2.3"
 let SITE_URL = "https://17-boardon-web.vercel.app"
 /* 공개 값(사이트 config.js와 같음 — secret key 아님) */
-let DEF_SUPABASE = "https://ultrjuxpudxlfllovcqq.supabase.co"
-let DEF_PUBLISHABLE = "sb_publishable_972WNRyatAa2xYoRhKlc_A_uKxewYnB"
+let DEF_SUPABASE = "https://hzzfjsgaajlrflnezcmk.supabase.co"
+let DEF_PUBLISHABLE = "sb_publishable_WEKt2QYNWtPWzQNkWbmypA_NR8LXWq-"
 let DEF_MCP = "https://17-boardon-web.vercel.app/mcp"
 
 let ENV = ProcessInfo.processInfo.environment
@@ -79,7 +79,8 @@ struct Config {
   var summaryToken: String? { s("summaryToken") }
   var allowedTools: [String] { let a = (raw["allowedTools"] as? [String]) ?? []; return a.isEmpty ? DEF_TOOLS : a }
   var importMcp: [String] { (raw["importMcp"] as? [String]) ?? DEF_IMPORT }
-  var pollMs: Int { max(1000, n("pollMs", 2000)) }
+  var pollMs: Int { max(1000, n("pollMs", 2000)) }          // 대화·추천이 오가는 동안(최근 1분) 묻는 간격
+  var idlePollMs: Int { max(pollMs, n("idlePollMs", 10000)) }  // 0.2.3: 평소 묻는 간격 — 사이트 '연결됨' 기준(20초) 안
   var timeoutSec: Int { max(30, n("timeoutSec", 180)) }
   var keepTurns: Int { max(1, n("keepTurns", 10)) }
 
@@ -228,6 +229,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
   var loop: Task<Void, Never>?
   var queue: [(conv: String, text: String, kind: String)] = []
   var busy = false, sumBusy = false
+  var activeUntil = Date.distantPast   // 0.2.3: 이 시각까지는 빠르게(pollMs) 묻는다
+  var lastSumCheck = Date.distantPast
   var sumErr: String?
   var convs: [String: (turns: [(u: String, a: String)], at: Date)] = [:]
   var lastCliCheck = Date.distantPast
@@ -365,7 +368,8 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
       await checkCli()
       while !Task.isCancelled {
         await tick()
-        try? await Task.sleep(nanoseconds: UInt64(cfg.pollMs) * 1_000_000)
+        let fast = busy || !queue.isEmpty || Date() < activeUntil
+        try? await Task.sleep(nanoseconds: UInt64(fast ? cfg.pollMs : cfg.idlePollMs) * 1_000_000)
       }
     }
   }
@@ -461,10 +465,13 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
       if lastErr != nil { log("✓ 사이트에 다시 연결됐어요") }
       if !online || lastErr != nil { if !online && lastErr == nil { log("✓ 사이트에 연결됨") }; online = true; lastErr = nil; refreshIcon() }
       if let arr = got as? [[String: Any]], !arr.isEmpty {
+        activeUntil = Date().addingTimeInterval(60)
         for m in arr { if let c = m["conv"] as? String, let t = m["text"] as? String { queue.append((c, t, m["kind"] as? String ?? "text")) } }
         Task { await work() }
       }
-      if cfg.summaryToken != nil && !sumBusy { sumBusy = true; Task { await summaryTick(); sumBusy = false } }
+      if cfg.summaryToken != nil && !sumBusy && Date().timeIntervalSince(lastSumCheck) * 1000 >= Double(cfg.idlePollMs) - 500 {
+        lastSumCheck = Date(); sumBusy = true; Task { await summaryTick(); sumBusy = false }
+      }
     } catch let e as RpcError {
       fail(e.code == "AUTH_REQUIRED" ? "연결 키가 맞지 않거나 폐기됐어요" : e.message)
     } catch {
@@ -514,7 +521,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
       log("→ 답 보냄 (\(a.kind))")
       working -= 1; refreshIcon()
     }
-    busy = false
+    busy = false; activeUntil = Date().addingTimeInterval(60)   // 답한 뒤 이어지는 말도 빨리 받는다
   }
 
   func ask(_ conv: String, _ text: String) async -> (kind: String, text: String) {

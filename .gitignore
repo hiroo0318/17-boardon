@@ -17,3 +17,6 @@
 !/.living/tools/
 !/.living/tools/**/node_modules/
 # living:end
+
+# 보드온 옮기기 — 옛 DB에서 뽑은 가져오기 SQL(계정·해시 포함)은 저장소에 넣지 않는다
+dev/db/move/*.local.sql
