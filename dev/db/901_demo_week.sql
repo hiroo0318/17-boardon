@@ -1,5 +1,6 @@
 -- 보드온 데모 업무 내역·위클리 채우기(가상 데이터) — 데모 계정만 건드린다. 실제 계정·AX기획팀은 손대지 않는다.
--- 지난 주(이번 주 월요일 - 7일): 한 일 카드 + 4개 데모 팀 위클리 확정 + 플랫폼사업본부 위클리 확정 + 요약
+-- 지난 주(이번 주 월요일 - 7일): 한 일 카드 + 개발팀·정산팀·고객운영팀 위클리 확정 + 요약
+--   서비스기획팀·플랫폼사업본부는 '확정 전 + AI 요약 준비됨'(시연: 팀장 확정 → 본부장 확정)
 -- 이번 주: 오늘까지 한 일 몇 건 + 이번·다음 주 계획 카드
 -- 다시 실행해도 된다: 이 파일이 넣은 카드(import_request_id 표시)와 데모 팀·본부의 지난 주 위클리를 지우고 다시 만든다.
 -- 운영지원본부는 AX기획팀(실제 팀)이 지난 주를 확정하지 않아 본부 확정을 하지 않는다(규칙 그대로).
@@ -146,9 +147,10 @@ begin
                             then ((w0 + 4) + time '10:00') at time zone 'Asia/Seoul'
                            else (d + time '09:30') at time zone 'Asia/Seoul' end as ts from r) x;
 
-  -- ④ 지난 주 팀 위클리 확정(데모 4개 팀) — confirm_team_weekly 와 같은 방식
+  -- ④ 지난 주 팀 위클리: 서비스기획팀은 확정 전으로 열어만 둠, 나머지 3개 팀은 확정 — confirm_team_weekly 와 같은 방식
+  insert into boardon.team_weekly(team_id, week_start) values (t1, w0);
   for t in select o.id, (select id from boardon.account where org_unit_id = o.id and role = 'team_lead' and is_demo limit 1) lead
-             from boardon.org_unit o where o.id in (t1, t2, t3, t4) loop
+             from boardon.org_unit o where o.id in (t2, t3, t4) loop
     insert into boardon.team_weekly(team_id, week_start) values (t.id, w0);
     insert into boardon.team_weekly_item(team_id, week_start, card_id, author_id, section, title, excluded, detail,
       personal_task_id, team_task_id, division_task_id, company_task_id, post_close_changed)
@@ -179,15 +181,9 @@ begin
   ) as x(tid, s)
   where team_id = x.tid and week_start = w0;
 
-  -- ⑤ 플랫폼사업본부 위클리 확정 — confirm_division_weekly 와 같은 방식
+  -- ⑤ 플랫폼사업본부 위클리: 확정 전 + 요약 준비됨(서비스기획팀 확정 뒤 본부장이 확정)
   insert into boardon.division_weekly(division_id, week_start) values (d1, w0);
-  insert into boardon.division_weekly_item(division_id, week_start, item_ref, team_id, section, title, excluded,
-    division_task_id, company_task_id)
-  select d1, w0, l.item_ref, l.team_id, l.section, l.title, false, l.division_task_id, l.company_task_id
-    from boardon._division_live(d1, w0) l;
-  update boardon.division_weekly set confirmed_at = conf + interval '2 hours',
-    confirmed_by = (select id from boardon.account where login_id = 'div1'),
-    summary_status = 'done', summary_at = conf + interval '2 hours 20 minutes',
+  update boardon.division_weekly set summary_status = 'done', summary_at = conf + interval '2 hours 20 minutes',
     summary = s, summary_original = s
   from (select jsonb_build_array(
       jsonb_build_object('task_id', (select id from boardon.kpi_task where level='division' and org_unit_id=d1 and year=yr and name='신규 구독 상품 2건 출시'),
